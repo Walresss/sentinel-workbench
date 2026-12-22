@@ -107,7 +107,9 @@ def tool_folder(sandbox_dir: Path, name: str) -> Path:
     return tools / name
 
 
-def install(toolchain: Toolchain, name: str, tool: LockedTool, cache: Path, opener: Opener = open_https) -> str:
+def install(
+    toolchain: Toolchain, name: str, tool: LockedTool, cache: Path, opener: Opener = open_https, *, keep: bool = True
+) -> str:
     """Install one tool under a temporary name and rename it only if all of its files are the pinned ones."""
     archives = [(fetch(download, cache, opener), download) for download in tool.downloads]
     new = tool_folder(toolchain.tools.parent, f"{name}.{uuid.uuid4().hex}")
@@ -126,6 +128,8 @@ def install(toolchain: Toolchain, name: str, tool: LockedTool, cache: Path, open
         if target.exists():
             shutil.rmtree(target)
         new.rename(target)
+        for archive, _ in archives if not keep else ():
+            archive.unlink()
         return digest
     finally:
         shutil.rmtree(new, ignore_errors=True)

@@ -72,7 +72,7 @@ Then:
 
 1. **Small projects** → "Find projects". Choose the range of TVL and how many projects to look at. New ones without an audit come first.
 2. The worker looks up the contracts, fetches their source and scans the text. For a proxy it also fetches the logic behind it. Reload the page after a minute.
-3. Open the name of a contract to read its source, or the number of warnings to see what the scanner noticed. A warning is a hint, not a fault. Slither works for source of solc 0.8.30; Claude can read a whole version if you connected it.
+3. Open the name of a contract to read its source, or the number of warnings to see what the scanner noticed. A warning is a hint, not a fault. Slither works for source of solc 0.8; Claude can read a whole version if you connected it.
 
 Without key and acknowledgement the search still works, only without source. The next search catches up.
 
@@ -84,7 +84,7 @@ You need two accounts: an analyst who works and a lead who approves. Nobody can 
 
 1. **Protocols** → add the protocol. **Contracts** → add the contract with chain and address. Linking the two is an API call (KL-082).
 2. **Contract page** → upload the source you are allowed to use and say why you are allowed to.
-3. The worker scans the text by itself. The run is under **Analysis runs**, the findings under **Findings**. With the sandbox you can also start Slither on the page of the source version, if the source was compiled with solc 0.8.30.
+3. The worker scans the text by itself. The run is under **Analysis runs**, the findings under **Findings**. With the sandbox you can also start Slither on the page of the source version, if the source was compiled with a solc release from 0.8.0 to 0.8.39. If no release is recorded, the `pragma` lines decide: 0.8.30 if they allow it, otherwise the newest release that fits. The command of the run names the compiler.
 4. **Finding page** → read the line, then move the finding to "needs review" and "needs validation", or reject it with a reason.
 5. **Programmes** → write down the rules of the bug bounty programme from its official page. A lead compares them with the page and approves. Read the page again at least every seven days.
 6. **Finding page** → ask for a local test. On this computer it is stored as BLOCKED with the reason.
@@ -106,6 +106,18 @@ backend\.venv\Scripts\python.exe -m sentinel.cli sandbox-check
 ```
 
 It must end with "every attempt to get out was refused".
+
+Slither needs the release of solc that a source was compiled with. 0.8.30 is always there. Add one more, or all from 0.8.0 to 0.8.39 (about 360 MB):
+
+```powershell
+.\Demo.cmd -Compiler 0.8.20
+```
+
+```powershell
+.\Demo.cmd -Compiler all
+```
+
+If a release is missing, Sentinel shows the command for it. No restart is needed.
 
 On **Validation** you can now request the twelve demonstration contracts. A test of a real finding is still stored as BLOCKED. A warning of Slither is a hint, and no warning does not mean that the code is safe.
 

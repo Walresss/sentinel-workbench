@@ -44,7 +44,7 @@ Not in this repository. The scripts fetch the original, unmodified files from th
 | Program | Licence | Fetched by |
 |---|---|---|
 | Slither 0.11.6, crytic-compile, solc-select | AGPL-3.0 | `Demo.cmd` |
-| solc 0.8.30 | GPL-3.0 | `Demo.cmd` |
+| solc 0.8.30; on request the other releases from 0.8.0 to 0.8.39 | GPL-3.0 | `Demo.cmd` |
 | Foundry 1.10.1 | MIT or Apache-2.0 | `Demo.cmd` |
 | Python 3.13.17 (embeddable) | PSF-2.0 | `Demo.cmd` |
 | PostgreSQL 18.7, build of EnterpriseDB | PostgreSQL Licence; the terms of the bundled libraries were not reviewed | `Install.cmd` |

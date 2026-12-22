@@ -11,6 +11,7 @@ import os
 import subprocess
 import uuid
 from collections.abc import Callable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -18,12 +19,16 @@ import pytest
 from sqlalchemy.orm import Session, sessionmaker
 
 from sentinel import demo as demo_command
-from sentinel.analysis.adapters import SLITHER, ParsedOutput, detect_slither
+from sentinel.analysis.adapters import SLITHER, ParsedOutput, detect_slither, slither_command
 from sentinel.analysis.engines import engine_statuses
+from sentinel.analysis.external import LIMITS, write_input
 from sentinel.core.config import BACKEND_ROOT, REPO_ROOT, Settings
 from sentinel.core.errors import SentinelError
 from sentinel.sandbox import build_sandbox_runner
 from sentinel.sandbox.appcontainer import AppContainerRunner
+from sentinel.sandbox.argv import ArgvProfile
+from sentinel.sandbox.runner import SandboxSpec
+from sentinel.sandbox.toolchain import approved_compilers, solc_tool
 from sentinel.validation.fixtures import load_fixtures
 
 from . import test_findings_integration as findings
@@ -133,21 +138,59 @@ def test_slither_finds_the_known_weakness_and_the_result_is_traceable(
     assert (again["result"]["output"]["reused"], again["result"]["output"]["tool_run_id"]) == (True, run["id"])
 
 
+@pytest.mark.parametrize("version", ["v0.8.20+commit.a1b79de6", None])
+def test_a_source_gets_its_own_compiler(analyst: Person, settings: Settings, version: str | None) -> None:
+    if not (runner(settings).toolchain.tools / solc_tool("0.8.20")).is_dir():
+        pytest.skip("needs Demo.cmd -Compiler 0.8.20")
+    text = (DEMOS / "vault" / "Vulnerable.sol").read_text(encoding="utf-8")
+    source = text.replace("pragma solidity 0.8.30;", "pragma solidity 0.8.20;")
+    job, run = analyse(analyst, upload(analyst, {"src/Demo.sol": source}, version)[1])
+    assert (job["state"], run["status"]) == ("SUCCEEDED", "COMPLETED"), run["status_reason"]
+    assert run["image_digest"] == runner(settings).image_digest("slither-0.8.20")
+    assert "/tools/solc-0.8.20/solc.exe" in run["argv"]
+    warnings = analyst.get(f"/tool-runs/{run['id']}/warnings", limit=100)["items"]
+    assert "reentrancy-eth" in {w["detector_id"] for w in warnings}
+
+
+def test_slither_works_with_every_installed_release(settings: Settings, tmp_path: Path) -> None:
+    """Straight through the runner; the compiler itself would refuse a source that names another release."""
+    sandbox = runner(settings)
+    installed = [r for r in approved_compilers() if (sandbox.toolchain.tools / solc_tool(r)).is_dir()]
+    text = (DEMOS / "vault" / "Vulnerable.sol").read_text(encoding="utf-8")
+    assert "pragma solidity 0.8.30;" in text
+
+    def checks(release: str) -> set[str]:
+        folder, command = tmp_path / release, slither_command(release)
+        folder.mkdir()
+        write_input({"A.sol": text.replace("pragma solidity 0.8.30;", f"pragma solidity {release};")}, {}, folder)
+        digest = sandbox.image_digest(command[0])
+        spec = SandboxSpec(profile_id="analyze", image_digest=digest, argv=command, **LIMITS)
+        done = sandbox.run(spec, ArgvProfile.exact("analyze", command), input_dir=folder)
+        assert done.exit_code == 0 and done.network_isolated, (release, done.stdout[-400:])
+        return {w["check"] for w in json.loads(done.stdout)["results"]["detectors"]}
+
+    with ThreadPoolExecutor(4) as pool:
+        for release, found in zip(installed, pool.map(checks, installed), strict=True):
+            assert "reentrancy-eth" in found, release
+
+
 def test_slither_failures_are_not_clean_results(analyst: Person) -> None:
     broken = {"A.sol": "pragma solidity 0.8.30; contract A { uint x = ; }"}
     missing = {"A.sol": 'pragma solidity 0.8.30; import "./B.sol"; contract A {}'}
-    older = {"A.sol": "pragma solidity 0.8.20; contract A {}"}
+    older = {"A.sol": "pragma solidity 0.7.6; contract A {}"}
     for files, version, reason in (
         (broken, "0.8.30", "Expected primary expression"), (missing, "0.8.30", "Slither:"),
-        (older, None, "different compiler version"),
+        (older, "0.8.30", "different compiler version"),
     ):  # fmt: skip
         job, run = analyse(analyst, upload(analyst, files, version)[1])
         assert (job["state"], run["status"], run["finding_count"]) == ("FAILED", "FAILED", 0), job
         assert reason in run["status_reason"], run["status_reason"]
-    _, snapshot = upload(analyst, older, "0.8.20")
-    refused = analyst.post(f"/snapshots/{snapshot}/analyses", {"engine": "slither"})
-    assert (refused["job"]["state"], refused["unavailable_run"]["status"]) == ("BLOCKED", "TOOL_UNAVAILABLE")
-    assert "only solc 0.8.30 is approved" in refused["unavailable_run"]["status_reason"]
+    blocked: list[tuple[str | None, str]] = [("0.7.6", "with solc 0.7.6"), (None, "no compiler fits all pragma lines")]
+    for recorded, reason in blocked:
+        _, snapshot = upload(analyst, older, recorded)
+        refused = analyst.post(f"/snapshots/{snapshot}/analyses", {"engine": "slither"})
+        assert (refused["job"]["state"], refused["unavailable_run"]["status"]) == ("BLOCKED", "TOOL_UNAVAILABLE")
+        assert reason in refused["unavailable_run"]["status_reason"]
 
 
 def test_all_demonstrations_give_the_expected_result(analyst: Person, settings: Settings) -> None:

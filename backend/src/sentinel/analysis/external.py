@@ -1,13 +1,12 @@
 """Slither over one stored snapshot, in the isolated runner (ADR-045).
 
-Slither compiles the snapshot with the pinned solc and reads the result; no code of the snapshot is executed. The
-input holds the stored files only. Nothing is fetched, and settings that do not change the compiled code are dropped.
+Slither compiles the snapshot with a pinned release of solc and reads the result; no code of the snapshot is executed.
+The input holds the stored files only. Nothing is fetched; settings that do not change the compiled code are dropped.
 """
 
 from __future__ import annotations
 
 import json
-import re
 import tempfile
 import uuid
 from collections.abc import Callable
@@ -16,7 +15,8 @@ from typing import Any
 
 from sqlalchemy.orm import Session, sessionmaker
 
-from sentinel.analysis.adapters import SLITHER, SLITHER_COMMAND, detect_slither
+from sentinel.analysis.adapters import SLITHER, detect_slither, slither_command
+from sentinel.analysis.compilers import choose, number, recorded
 from sentinel.analysis.process import ProcessResult
 from sentinel.analysis.service import EXTERNAL_PROFILE, AnalysisService, RunOutcome
 from sentinel.contracts.sources import write_files
@@ -26,9 +26,34 @@ from sentinel.db.models import SourceSnapshot
 from sentinel.db.session import transaction
 from sentinel.sandbox.argv import ArgvProfile
 from sentinel.sandbox.runner import SandboxResult, SandboxRunner, SandboxSpec
+from sentinel.sandbox.toolchain import approved_compilers, solc_tool
 
 LIMITS: dict[str, Any] = {"timeout_s": 600, "cpus": 2.0, "memory_mb": 4096, "pids": 32, "work_tmpfs_mb": 256}
 _SETTINGS = ("optimizer", "evmVersion", "viaIR", "remappings", "libraries")
+
+
+def compiler_for(snapshot: SourceSnapshot) -> str:
+    """The pinned release of solc for this source. Raises TOOL_UNAVAILABLE with the reason if there is none."""
+    preferred, *_ = releases = approved_compilers()
+    first, *_, last = sorted(releases, key=number)
+    approved = f"Slither is approved for solc {first} to {last}"
+    if snapshot.compiler_version:
+        release = recorded(snapshot.compiler_version)
+        if release in releases:
+            return release
+        # With another compiler the result would describe other code than the one that was deployed.
+        shown = snapshot.compiler_version[:60]
+        raise SentinelError(ErrorClass.TOOL_UNAVAILABLE, f"the source was compiled with solc {shown}; {approved}")
+    files = (snapshot.dependency_graph or {}).get("files") or {}
+    fitting = choose((f["pragma"] for f in files.values() if f.get("pragma")), releases, preferred)
+    if fitting is None:
+        raise SentinelError(ErrorClass.TOOL_UNAVAILABLE, f"no compiler fits all pragma lines of the source; {approved}")
+    return fitting
+
+
+def command_for(snapshot: SourceSnapshot) -> tuple[str, ...]:
+    release = compiler_for(snapshot)
+    return slither_command(None if release == approved_compilers()[0] else release)
 
 
 def not_runnable(sandbox: SandboxRunner, snapshot: SourceSnapshot) -> tuple[ErrorClass, str] | None:
@@ -38,18 +63,12 @@ def not_runnable(sandbox: SandboxRunner, snapshot: SourceSnapshot) -> tuple[Erro
         return ErrorClass.SANDBOX_UNAVAILABLE, status.reason
     try:
         sandbox.installed(SLITHER)
-        compiler = sandbox.installed("solc")
+        if snapshot.language != "solidity":
+            return ErrorClass.TOOL_UNAVAILABLE, "Slither is set up for Solidity source only"
+        release = compiler_for(snapshot)
+        sandbox.installed("solc" if release == approved_compilers()[0] else solc_tool(release))
     except SentinelError as exc:
         return exc.error_class, exc.safe_message
-    if snapshot.language != "solidity":
-        return ErrorClass.TOOL_UNAVAILABLE, "Slither is set up for Solidity source only"
-    wanted = re.match(r"v?(\d+\.\d+\.\d+)", snapshot.compiler_version or "")
-    if wanted is not None and wanted[1] != compiler:
-        # With another compiler the result would describe other code than the one that was deployed.
-        return (
-            ErrorClass.TOOL_UNAVAILABLE,
-            f"the source was compiled with solc {wanted[1]}; only solc {compiler} is approved on this computer",
-        )
     return None
 
 
@@ -85,12 +104,13 @@ def run_slither(
             )
             return RunOutcome(run.id, run.status, False, 0, run.status_reason, refused[0])
         settings, files = dict(snapshot.compiler_settings), service.files(snapshot_id)
-    digest = sandbox.image_digest(SLITHER)
+        command = command_for(snapshot)
+    digest = sandbox.image_digest(command[0])
     version = detect_slither(sandbox)
     with transaction(factory) as session:
         run, reused = AnalysisService(session, artifacts).start(
             snapshot_id, job_id=job_id, usage_mode=usage_mode, tool=SLITHER, version=version, profile=EXTERNAL_PROFILE,
-            argv=SLITHER_COMMAND, isolation=isolation(sandbox), limits=LIMITS, image_digest=digest,
+            argv=command, isolation=isolation(sandbox), limits=LIMITS, image_digest=digest,
         )  # fmt: skip
         if reused:
             return RunOutcome(run.id, run.status, True, run.finding_count, run.status_reason)
@@ -100,8 +120,8 @@ def run_slither(
     try:
         with tempfile.TemporaryDirectory(prefix="sentinel-analysis-") as directory:
             write_input(files, settings, Path(directory))
-            spec = SandboxSpec(profile_id="analyze", image_digest=str(digest), argv=SLITHER_COMMAND, **LIMITS)
-            profile = ArgvProfile.exact("analyze", SLITHER_COMMAND)
+            spec = SandboxSpec(profile_id="analyze", image_digest=str(digest), argv=command, **LIMITS)
+            profile = ArgvProfile.exact("analyze", command)
             result = _observed(sandbox.run(spec, profile, input_dir=Path(directory), should_abort=should_abort))
     except SentinelError as exc:
         error = exc

@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict
 from sqlalchemy.orm import Session
 
 from sentinel.analysis.adapters import ASSESSMENT, SLITHER
-from sentinel.analysis.external import not_runnable, run_slither
+from sentinel.analysis.external import command_for, not_runnable, run_slither
 from sentinel.analysis.lexical import ENGINE_ID, ENGINE_VERSION
 from sentinel.analysis.service import AnalysisService, RunOutcome, engine_health, run_builtin
 from sentinel.compliance.policy import UsageMode
@@ -70,7 +70,10 @@ def request_analysis(
     snapshot = service.snapshot(snapshot_id)  # NOT_FOUND before a job is created
     builtin = engine == ENGINE_ID
     blocked = None if builtin else not_runnable(sandbox, snapshot)
-    version = ENGINE_VERSION if builtin else (sandbox.image_digest(engine) if blocked is None else None) or "auto"
+    if builtin:
+        version = ENGINE_VERSION
+    else:  # the digest names the tools and the release of the compiler
+        version = (sandbox.image_digest(command_for(snapshot)[0]) if blocked is None else None) or "auto"
     result = JobService(session, queue_app=queue_app, sandbox=sandbox).submit(
         job_type="analysis.builtin" if builtin else "analysis.external",
         idempotency_key=key or f"analysis:{engine}:{version}:{snapshot_id}",

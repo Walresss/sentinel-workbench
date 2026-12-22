@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
+import io
 import subprocess
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
@@ -12,8 +15,19 @@ from sentinel.analysis.engines import EngineStatus, engine_statuses
 from sentinel.analysis.lexical import scan
 from sentinel.core.config import Settings
 from sentinel.core.errors import ErrorClass, SentinelError
+from sentinel.core.platform import IS_WINDOWS
 from sentinel.sandbox import DisabledSandboxRunner, SandboxSpec, build_sandbox_runner
 from sentinel.sandbox.argv import ArgvProfile, validate_argv
+from sentinel.sandbox.install import install
+from sentinel.sandbox.toolchain import (
+    COMMANDS,
+    LockedTool,
+    SolcRelease,
+    Toolchain,
+    ToolchainLock,
+    approved_compilers,
+    load_lock,
+)
 
 PROFILE = ArgvProfile(
     profile_id="analyze",
@@ -21,6 +35,7 @@ PROFILE = ArgvProfile(
     arg_patterns=(r"/input/[A-Za-z0-9_./-]{1,200}", r"--json", r"/work/out\.json"),
 )
 DIGEST = "sha256:" + "a" * 64
+windows_only = pytest.mark.skipif(not IS_WINDOWS, reason="access lists of Windows")
 
 
 def spec(**kw: object) -> SandboxSpec:
@@ -90,6 +105,51 @@ def test_network_is_not_representable() -> None:
         spec(network="bridge")
     with pytest.raises(ValidationError):
         spec(image_digest="latest")
+
+
+def test_every_release_of_the_compiler_is_pinned_like_a_tool() -> None:
+    lock = load_lock()
+    assert lock.tools["solc"].version not in lock.solc_releases
+    for release in lock.solc_releases:
+        tool, main = lock.tools[f"solc-{release}"], lock.tools["solc"]
+        (download,) = tool.downloads
+        assert download.url.startswith(
+            f"https://binaries.soliditylang.org/windows-amd64/solc-windows-amd64-v{release}+"
+        )
+        assert (tool.version, tool.license, download.unpack) == (release, main.license, main.downloads[0].unpack)
+    assert len({tool.digest for tool in lock.tools.values()}) == len(lock.tools)
+
+
+def test_a_release_changes_the_compiler_of_a_command_and_nothing_else(tmp_path: Path) -> None:
+    tools = Toolchain(tmp_path)
+    slither, solc = tools.command("slither-0.8.20"), tools.command("solc-0.8.20")
+    assert (slither.program, slither.arguments) == (COMMANDS["slither"].program, COMMANDS["slither"].arguments)
+    assert slither.needs == ("slither", "python", "solc-0.8.20") and slither.registry
+    assert (solc.program, solc.needs, solc.registry) == ("solc-0.8.20/solc.exe", ("solc-0.8.20",), False)
+    names = ["slither", *(f"slither-{release}" for release in approved_compilers()[1:])]
+    assert len({tools.digest(name) for name in names}) == 40  # a result always names the compiler behind it
+    for name in ("forge-0.8.20", "slither-0.7.6", "solc-0.8.30", "solc-0.8.20/..", "solc-", "python"):
+        with pytest.raises(SentinelError, match="not allowed in the sandbox"):
+            tools.command(name)
+    with pytest.raises(SentinelError, match=r"not installed.*Demo\.cmd -Compiler 0\.8\.20"):
+        tools.verify("solc-0.8.20")
+    with pytest.raises(SentinelError, match=r"not installed for the sandbox$"):
+        tools.verify("solc")
+
+
+@windows_only
+@pytest.mark.parametrize("keep", [True, False])
+def test_an_installed_release_is_checked_again(tmp_path: Path, keep: bool) -> None:
+    content = b"stands for a compiler"
+    release = SolcRelease(commit="0" * 8, sha256=hashlib.sha256(content).hexdigest())
+    lock = ToolchainLock(schema_version=1, solc_releases={"0.8.99": release}, tools={})
+    tools, cache = Toolchain(tmp_path / "sandbox", lock), tmp_path / "cache"
+    tool: LockedTool = lock.tools["solc-0.8.99"]
+    assert install(tools, "solc-0.8.99", tool, cache, lambda url: io.BytesIO(content), keep=keep) == tool.digest
+    assert tools.verify("solc-0.8.99") == tool.digest and len(list(cache.iterdir())) == keep
+    (tools.tools / "solc-0.8.99" / "solc.exe").write_bytes(b"another compiler")
+    with pytest.raises(SentinelError, match="differ from the pinned ones"):
+        tools.verify("solc-0.8.99")
 
 
 def test_engine_statuses_are_honest() -> None:

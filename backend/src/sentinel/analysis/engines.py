@@ -7,6 +7,7 @@ is informational. With one, only its own pinned and checked tools count (ADR-045
 
 from __future__ import annotations
 
+import contextlib
 import shutil
 from dataclasses import dataclass
 from enum import StrEnum
@@ -15,6 +16,7 @@ from sentinel.analysis.lexical import ENGINE_VERSION
 from sentinel.analysis.process import limited_process_available
 from sentinel.core.errors import SentinelError
 from sentinel.sandbox import SandboxRunner
+from sentinel.sandbox.toolchain import approved_compilers, solc_tool
 
 
 class EngineStatus(StrEnum):
@@ -48,10 +50,20 @@ _EXTERNAL: tuple[tuple[str, str, str, str], ...] = (
 
 
 _USE = {
-    "slither": "Only for source of the pinned solc. Its output is an unvalidated warning.",
+    "slither": "Only for source of a pinned solc release. Its output is an unvalidated warning.",
     "solc": "Started by Slither and Foundry only.",
     "forge": "Runs only the demonstration contracts of this project.",
 }
+
+
+def _further_compilers(sandbox: SandboxRunner) -> str:
+    _, *further = approved_compilers()
+    present = 0
+    for release in further:
+        with contextlib.suppress(SentinelError):
+            sandbox.installed(solc_tool(release))
+            present += 1
+    return f" {present} of {len(further)} further releases are installed for Slither."
 
 
 def engine_statuses(sandbox: SandboxRunner) -> list[EngineInfo]:
@@ -79,6 +91,8 @@ def engine_statuses(sandbox: SandboxRunner) -> list[EngineInfo]:
             else:
                 status = EngineStatus.AVAILABLE
                 detail = f"version {version}, pinned; runs without network in the isolated runner. {_USE[engine_id]}"
+                if engine_id == "solc":
+                    detail += _further_compilers(sandbox)
         else:
             status = EngineStatus.DISABLED_REQUIRES_ISOLATED_EXECUTION
             detail = f"runs only in the isolated execution tier; sandbox: {sandbox_status.reason}. " + (

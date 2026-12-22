@@ -20,9 +20,11 @@ from sentinel.analysis.adapters import (
     fingerprint,
     parse_lexical,
     parse_slither,
+    slither_command,
     slither_error,
 )
-from sentinel.analysis.external import not_runnable, write_input
+from sentinel.analysis.compilers import choose, number, recorded
+from sentinel.analysis.external import command_for, not_runnable, write_input
 from sentinel.analysis.lexical import ENGINE_VERSION, scan
 from sentinel.analysis.process import Limits, ProcessResult, run_python
 from sentinel.analysis.service import CHILD_CODE, engine_health
@@ -31,6 +33,7 @@ from sentinel.core.platform import IS_WINDOWS
 from sentinel.db.models import SourceSnapshot
 from sentinel.sandbox.argv import ArgvProfile, validate_argv
 from sentinel.sandbox.runner import DisabledSandboxRunner
+from sentinel.sandbox.toolchain import approved_compilers
 
 from .validation_support import ScriptedRunner, result
 
@@ -244,7 +247,10 @@ def test_the_input_of_slither_holds_the_files_and_only_known_settings(tmp_path: 
     [
         ("solidity", "0.8.30+commit.73712a01", {"slither": "0.11.6", "solc": "0.8.30"}, None),
         ("solidity", None, {"slither": "0.11.6", "solc": "0.8.30"}, None),  # the pragma of the source decides
-        ("solidity", "0.8.3", {"slither": "0.11.6", "solc": "0.8.30"}, "only solc 0.8.30"),
+        ("solidity", "v0.8.3+commit.8d00100c", {"slither": "0.11.6", "solc-0.8.3": "0.8.3"}, None),
+        ("solidity", "0.8.3", {"slither": "0.11.6", "solc": "0.8.30"}, "solc-0.8.3 is not installed"),
+        ("solidity", "0.7.6", {"slither": "0.11.6", "solc": "0.8.30"}, "Slither is approved for solc 0.8.0 to 0.8.39"),
+        ("solidity", "0.8.30-nightly.2025.5.1", {"slither": "0.11.6", "solc": "0.8.30"}, "compiled with solc 0.8.30-n"),
         ("vyper", "0.4.0", {"slither": "0.11.6", "solc": "0.8.30"}, "Solidity source only"),
         ("solidity", "0.8.30", {"slither": "0.11.6"}, "solc is not installed"),
         ("solidity", "0.8.30", {"solc": "0.8.30"}, "slither is not installed"),
@@ -256,6 +262,52 @@ def test_what_slither_may_analyse(
     snapshot = SourceSnapshot(language=language, compiler_version=compiler)
     refused = not_runnable(ScriptedRunner(tools=tools), snapshot)
     assert (refused is None) if reason is None else (refused is not None and reason in refused[1])
+
+
+@pytest.mark.parametrize(
+    ("pragmas", "release"),
+    [
+        ([], "0.8.30"),
+        (["^0.8.0"], "0.8.30"),  # the usual one, although there are newer releases
+        ([">=0.4.22 <0.9.0", "0.8.x", "*"], "0.8.30"),
+        (["0.8.20"], "0.8.20"),
+        (["=0.8.20", "^0.8.0"], "0.8.20"),
+        ([">=0.8.0 <0.8.20"], "0.8.19"),
+        ([">=0.8.0<0.8.20"], "0.8.19"),
+        (["0.8.1 - 0.8.5"], "0.8.5"),
+        (["<=0.8.4"], "0.8.4"),
+        (["0.7.6 || 0.8.7"], "0.8.7"),
+        (["not a version"], "0.8.30"),  # the compiler has the last word on it
+        (["0.8.1", "0.8.2"], None),
+        (["^0.7.0"], None),
+        (["~0.7.6"], None),
+        (["^0.9"], None),
+    ],
+)
+def test_the_pragma_lines_choose_the_compiler(pragmas: list[str], release: str | None) -> None:
+    releases = approved_compilers()
+    assert releases[0] == "0.8.30" and len(set(releases)) == len(releases) == 40
+    assert choose(pragmas, releases, releases[0]) == release
+    files = {f"{n}.sol": {"pragma": pragma} for n, pragma in enumerate(pragmas)}
+    snapshot = SourceSnapshot(language="solidity", compiler_version=None, dependency_graph={"files": files})
+    if release is None:
+        with pytest.raises(SentinelError, match="no compiler fits all pragma lines"):
+            command_for(snapshot)
+    else:
+        assert command_for(snapshot) == slither_command(None if release == "0.8.30" else release)
+
+
+def test_pragmas_and_records_are_read_as_versions() -> None:
+    newest = max(approved_compilers(), key=number)
+    assert choose([">0.8.30"], approved_compilers(), "0.8.30") == newest
+    assert recorded("v0.8.20+commit.a1b79de6") == recorded("0.8.20") == "0.8.20"
+    assert recorded("0.8.20-nightly.2023.5.1+commit.a1b79de6") is None and recorded("vyper:0.3.7") is None
+
+
+def test_another_compiler_changes_only_the_compiler_of_the_command() -> None:
+    command = slither_command("0.8.20")
+    changed = [(a, b) for a, b in zip(SLITHER_COMMAND, command, strict=True) if a != b]
+    assert changed == [("slither", "slither-0.8.20"), ("/tools/solc/solc.exe", "/tools/solc-0.8.20/solc.exe")]
 
 
 def test_slither_is_unavailable_and_says_why() -> None:

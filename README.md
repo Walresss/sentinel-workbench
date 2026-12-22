@@ -53,6 +53,7 @@ It fetches PostgreSQL (390 MB, checked against a fixed SHA-256), installs pinned
 |---|---|
 | `Install.cmd` | Installs. Safe to run again after an update or an error |
 | `Demo.cmd` | Fetches the sandbox tools once (165 MB), turns the sandbox on and shows it at work |
+| `Demo.cmd -Compiler all` | Adds the other solc releases from 0.8.0 to 0.8.39 (360 MB); `-Compiler 0.8.20` adds only that one |
 | `Sentinel.cmd` | Starts everything and opens the browser. The first start asks for a password |
 
 ## What it does
@@ -69,7 +70,7 @@ It fetches PostgreSQL (390 MB, checked against a fixed SHA-256), installs pinned
 ## What it cannot do
 
 - **It does not prove vulnerabilities.** A finding is a hint for a person.
-- **Slither only accepts source written for solc 0.8.30.** Other releases are refused, not guessed.
+- **Slither only accepts source for solc 0.8.0 to 0.8.39.** Any other release is refused, not guessed.
 - **Foundry only runs the demonstration contracts of this repository.** Contracts of other people are read, never executed.
 - **An AppContainer is weaker than a virtual machine.** It shares the Windows kernel. For code you believe to be malicious, use a separate machine.
 - **Windows only** for the sandbox and the scripts.

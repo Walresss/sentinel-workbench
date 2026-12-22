@@ -8,12 +8,18 @@
   3. lets a program inside the sandbox try to get out, then runs Slither and Foundry on demonstration contracts of this project
   Safe to run again. To turn the sandbox off, set SENTINEL_SANDBOX_RUNTIME=disabled and take "exec" out of the queues.
 
+  Slither needs the release of solc that a source was compiled with. 0.8.30 is always there; -Compiler adds others of
+  the 0.8 series: one, several (0.8.19,0.8.20), or "all" (about 360 MB). Nothing else happens then.
+
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts\Enable-Sandbox.ps1
+.EXAMPLE
+  .\Demo.cmd -Compiler 0.8.20
 #>
 [CmdletBinding()]
 param(
-    [string]$Downloads   # a folder with the tool files from an earlier run
+    [string]$Downloads,  # a folder with the tool files from an earlier run
+    [string[]]$Compiler  # further releases of solc, e.g. 0.8.20, or all
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
@@ -33,10 +39,12 @@ foreach ($name in $settings.Keys) { [Environment]::SetEnvironmentVariable($name,
 
 $options = @('-m', 'sentinel.cli', 'sandbox-install')
 if ($Downloads) { $options += '--downloads', $Downloads }
+foreach ($release in @($Compiler -split ',' | Where-Object { $_ })) { $options += '--compiler', $release.Trim() }
 Push-Location $repo
 try {
     & $python @options
     if ($LASTEXITCODE -ne 0) { exit 1 }
+    if ($Compiler) { exit 0 }
     Write-Host ''
     & $python -m sentinel.cli demo
     if ($LASTEXITCODE -ne 0) { Write-Host 'The sandbox stays off.' -ForegroundColor Red; exit 1 }

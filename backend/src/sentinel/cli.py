@@ -126,20 +126,24 @@ def _contract_command(args: argparse.Namespace, factory: sessionmaker[Session], 
 def _sandbox_command(args: argparse.Namespace, settings: Settings) -> int:
     """Only ``sandbox-install`` uses the network, and it starts nothing that it fetched."""
     from sentinel.sandbox.install import install
+    from sentinel.sandbox.toolchain import solc_tool
 
     sandbox = build_sandbox_runner(settings)
     if not isinstance(sandbox, AppContainerRunner) or settings.sandbox_dir is None:
         raise SentinelError(ErrorClass.NOT_CONFIGURED, "SENTINEL_SANDBOX_RUNTIME is not appcontainer")
     tools = sandbox.toolchain
     if args.command == "sandbox-install":
-        for name in args.tool or tools.lock.tools:
+        further = {solc_tool(release): release for release in tools.lock.solc_releases}
+        asked = further if "all" in args.compiler else [solc_tool(release) for release in args.compiler]
+        for name in [*args.tool, *asked] or [tool for tool in tools.lock.tools if tool not in further]:
             tools.expected(name)  # a clear message for a name that is not pinned
             tool = tools.lock.tools[name]
             try:
                 tools.verify(name)
                 print(f"{name} {tool.version}: already installed")
             except SentinelError:
-                install(tools, name, tool, args.downloads or settings.sandbox_dir / "downloads")
+                keep = args.downloads is not None or name not in further  # these would only be stored twice
+                install(tools, name, tool, args.downloads or settings.sandbox_dir / "downloads", keep=keep)
                 print(f"{name} {tool.version}: installed, sha256 {tool.digest}")
         return 0
     if args.command == "demo":
@@ -147,6 +151,8 @@ def _sandbox_command(args: argparse.Namespace, settings: Settings) -> int:
         print("Done. Nothing left the sandbox, and no contract of anybody else was executed.")
         return 0
     for name in tools.lock.tools:
+        if name.startswith(solc_tool("")) and not (tools.tools / name).is_dir():
+            continue  # further releases of the compiler are a choice of the operator
         print(f"{name} {tools.expected(name)[0]}: files match, sha256 {tools.verify(name)}")
     print(json.dumps(sandbox.self_check(), indent=1))
     print("isolation: every attempt to get out was refused")
@@ -339,7 +345,11 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("analyzers-check", help="ask every integrated analyzer for its version")
     sub.add_parser("findings-ingest", help="turn the warnings of every completed tool run into findings (repeatable)")
     s_install = sub.add_parser("sandbox-install", help="fetch, check and store the pinned tools of the AppContainer")
-    s_install.add_argument("--tool", action="append", help="only this tool (repeatable)")
+    s_install.add_argument("--tool", action="append", default=[], help="only this tool (repeatable)")
+    s_install.add_argument(
+        "--compiler", action="append", default=[], metavar="RELEASE",
+        help='only this further release of solc, e.g. 0.8.20 (repeatable), or "all" (about 360 MB)',
+    )  # fmt: skip
     s_install.add_argument("--downloads", type=Path, help="folder that keeps the downloads (default: beside the tools)")
     sub.add_parser("sandbox-check", help="check the pinned tools and try to get out of the AppContainer")
     sub.add_parser("demo", help="show the sandbox, Slither and Foundry at work on demonstration contracts")

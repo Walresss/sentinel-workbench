@@ -2,6 +2,49 @@
 # sha256: checksum of the download as its publisher states it. digest: over the names and contents of all files that
 # are installed from it. Both are checked at installation; the digest again before every run.
 schema_version: 1
+# Further releases of the Solidity compiler, for source that was compiled with them. Slither uses them; Foundry does
+# not. Each becomes the tool "solc-<release>". Commit and checksum: binaries.soliditylang.org/windows-amd64/list.json,
+# read on 2026-12-23.
+solc_releases:
+  "0.8.0": {commit: "c7dfd78e", sha256: ed74a625bd67dbb74f616aec64f771060df3376f38ef068bd17fd5a5fe19d98c}
+  "0.8.1": {commit: "df193b15", sha256: de87d174b8858fb9cad0d10710009b65b7ac98b333522e82f555dfe62b42bc1d}
+  "0.8.2": {commit: "661d1103", sha256: 4cf71f8ba00ebc278f3e36f4ddf2074e91e4786ba1278b778cbc05453c4b6c71}
+  "0.8.3": {commit: "8d00100c", sha256: 4ccebf8ffe5ce997fd983183042967be5eabdb835319426a324b334ebcbcc139}
+  "0.8.4": {commit: "c7e474f2", sha256: 6bd9bb0a601e791692358037b5558deba15f970d82de56d030c6eab0d1e28d67}
+  "0.8.5": {commit: "a4f2e591", sha256: c29e39d296c6e6dc51f89e347715cb62176aa78b12f450583c4b2cb735c8a1ce}
+  "0.8.6": {commit: "11564f7e", sha256: e52b42739da41dfe8c902b0e65daf1447928af3311860abbb165acbb840df8fc}
+  "0.8.7": {commit: "e28d00a7", sha256: 82db83111c6e2c892179486cb7050d85f1517bf851027607eb7f4e589e714bc5}
+  "0.8.8": {commit: "dddeac2f", sha256: 2f712e94502d6477ecc592f42ea865022f4f313767bcfdc6d08840769020baf6}
+  "0.8.9": {commit: "e5eed63a", sha256: 7990f118fcda426e18fe67766942c29ebe77817d2a59b1a983a69d11bf2d5aa8}
+  "0.8.10": {commit: "fc410830", sha256: ec9feb83ff291ae74805b38cc6834502fb31be690f325de59dff8e60d8432d66}
+  "0.8.11": {commit: "d7f03943", sha256: aabdd5d5dd2148e9e107e3dccd09c92c9600c3c8190edf02c223495b49867c19}
+  "0.8.12": {commit: "f00d7308", sha256: 42dbf39bb01ce6052040ca846081cfa47ce133c77c7600a25e91cc259687177f}
+  "0.8.13": {commit: "abaa5c0e", sha256: cd01ed57421c125ff6a9e41b193b0d3bfd8b1fe0be265ab0a14e0ea2eb29ee66}
+  "0.8.14": {commit: "80d49f37", sha256: 70a5a7eaa9135d13bd036ca55735f489559368af819c5810cfaf0315df56ab53}
+  "0.8.15": {commit: "e14f2714", sha256: 2efa5adabd3589ba61361030a5df596562fb4b8e2c69b8a6e88d7891c327ee0a}
+  "0.8.16": {commit: "07a7930e", sha256: 84976fb1fc2b29267020d2ca0a3a877f0ec6f88018307d32bfbb43bece865767}
+  "0.8.17": {commit: "8df45f5f", sha256: 7615e019666f29c7e77b20f9c506dda839a875fbc9baf3322d21348c88c05c69}
+  "0.8.18": {commit: "87f61d96", sha256: 3413d777e5a08e7240c5dc7e6a61afbc5fb78949ba0aa81ca3c9e9ad31d03490}
+  "0.8.19": {commit: "7dd6d404", sha256: 00d3b5ca64b097964ed6d70d9805a63fdd27113b07c1b2559dbfdd579f994508}
+  "0.8.20": {commit: "a1b79de6", sha256: a0fa8eb77805c530cfb6962f400643dbe83991387d27b319efd6b89482061946}
+  "0.8.21": {commit: "d9974bed", sha256: 8d9f82566d978ca9d6682a0a03e0238f92ac021710be41c6ed22daa8a9e9949f}
+  "0.8.22": {commit: "4fc1097e", sha256: a67dd61933385163053a5f3c61de140648bcb58560ad1578368d0aacbc860afa}
+  "0.8.23": {commit: "f704f362", sha256: ef1c4ade86699d9ad68cf9add61c93d0701411bb6050229fc0339148efa46414}
+  "0.8.24": {commit: "e11b9ed9", sha256: 580ee56b61bbcaad953117e1e4a0874d90e6af5cb4ce4359571d7da25f6620e9}
+  "0.8.25": {commit: "b61c2a91", sha256: 5f2947705f3db7c8e267742038f5c7e43009ba1e63a27a0b6fd4bdb1ccc25a5c}
+  "0.8.26": {commit: "8a97fa7a", sha256: 537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67}
+  "0.8.27": {commit: "40a35a09", sha256: 8474166f631caa0c51618fddb89ca149080f69c27db06f94bd323eb69f87ffd8}
+  "0.8.28": {commit: "7893614a", sha256: 76a71001309810aafd0462d9b2f2612bf19b89550c866140edca26e533de06bc}
+  "0.8.29": {commit: "ab55807c", sha256: 0786ed6d289e3ca23c0aa183e574c6ed08dbee34abdd9e0d2762f4bb137d253d}
+  "0.8.31": {commit: "fd3a2265", sha256: d8880cf29e58f695269569c338219b8a67543b9f8d5edbd0f0d6f929f172173d}
+  "0.8.32": {commit: "ebbd65e5", sha256: 32201099838029a4d43e2ac27a6985f86831398d2e7c1642ab0228345fa7ffd8}
+  "0.8.33": {commit: "64118f21", sha256: f542ec5df68c577911ca75738f642eb536ac892308b5519fa6d25d257c00de8e}
+  "0.8.34": {commit: "80d5c536", sha256: 98657c736ca36c8baf6cedef028d0e74e6af3efcf32e08f16788d061350a0981}
+  "0.8.35": {commit: "47b9dedd", sha256: 80e7c896cf5de05ecf0e009a624a2d7c0e05fb8daa9da10a4c447f5bc40c6eb7}
+  "0.8.36": {commit: "8a079791", sha256: 38cf5df656da822cf88b854cf736475a196c679f4f5f3f15ddd8c85ce5dbb36a}
+  "0.8.37": {commit: "f401782d", sha256: 967743b2d12155f59a0ddf9410afe25c7deaa73f4fe3d33c4dc0739f627d9ec9}
+  "0.8.38": {commit: "1835d247", sha256: 3fb6699791d7eb9d8cb28168116cc9b5eca9f2bec1ec356f7d66034d91035e9b}
+  "0.8.39": {commit: "ce47f2c8", sha256: a769165dc9e2f8d006e8ff2b57bf3caf5d905530f7a3fc0e98218a8fabd892e9}
 tools:
   python:
     version: "3.13.17"

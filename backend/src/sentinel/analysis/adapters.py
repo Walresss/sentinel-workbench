@@ -19,6 +19,7 @@ from sentinel.analysis.lexical import ENGINE_ID, ENGINE_VERSION, RULE_CATEGORIES
 from sentinel.core.errors import ErrorClass, SentinelError
 from sentinel.sandbox.argv import ArgvProfile
 from sentinel.sandbox.runner import SandboxRunner, SandboxSpec
+from sentinel.sandbox.toolchain import solc_tool
 
 ASSESSMENT = "unvalidated_tool_warning"
 MAX_WARNINGS = 5000
@@ -124,6 +125,16 @@ SLITHER_COMMAND = (
     "--json", "-",
 )  # fmt: skip
 SLITHER_VERSION = ("slither", "--version")
+
+
+def slither_command(release: str | None = None) -> tuple[str, ...]:
+    """The same command with another pinned release of the compiler."""
+    if release is None:
+        return SLITHER_COMMAND
+    program = f"/tools/{solc_tool(release)}/solc.exe"
+    return (f"slither-{release}", *(program if a == "/tools/solc/solc.exe" else a for a in SLITHER_COMMAND[1:]))
+
+
 _SLITHER_LEVELS = {"High", "Medium", "Low", "Informational", "Optimization"}
 
 

@@ -66,6 +66,8 @@ Found on the way:
 - `forge` cannot start the compiler without the right to read machine settings (`registryRead`).
 - Foundry makes solc look at the root of the drive. A wrapper of one line prevents that.
 
+Later the other solc releases from 0.8.0 to 0.8.39 were added for Slither, because another compiler would describe other code than the deployed one. Each is pinned by the checksum in the publisher's list and checked like every other tool. They are fetched only on request, because all of them together are larger than the rest of the sandbox. Foundry stays with 0.8.30.
+
 Rejected: rights on the root of the drive (weaker boundary), a changed `forge.exe` (no longer the published file), Windows Sandbox and Hyper-V (need administrator rights).
 
 ## ADR-046: Claude reads whole source versions

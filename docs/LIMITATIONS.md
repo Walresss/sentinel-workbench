@@ -4,7 +4,7 @@ The `KL-...` numbers appear in the code.
 
 ## Analysis
 
-- **KL-061** Slither works for source of solc 0.8.30 only. Everything else is refused with that reason. Most deployed contracts use another release.
+- **KL-061** Slither works for source of solc 0.8.0 to 0.8.39. Older, newer and nightly releases are refused with that reason. Apart from 0.8.30, a release has to be added once with `Demo.cmd -Compiler`. Foundry uses 0.8.30 only.
 - **KL-062** The built-in scanner matches text. It knows nothing about control flow. No warning says nothing about safety.
 - **KL-098** Slither misses things: it does not report the missing access control in `fixtures/validation/fee_settings/Vulnerable.sol`, and it warns about harmless calls in the repaired versions.
 - **KL-063, KL-065** Contract and function names come from a tokenizer. Renaming or editing the line ends the link to an earlier finding.
