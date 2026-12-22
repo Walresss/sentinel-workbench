@@ -122,7 +122,8 @@ def test_nothing_gets_out_and_the_probe_would_notice(runner: AppContainerRunner,
     assert free["token"]["container"] is False and free["child"]["container"] is False
     assert {*free["read"].values(), *free["write"].values(), *free["network"].values()} == {"open"}
     assert (free["process"], free["scheduler"]) == ("open", "open")
-    assert free["registry"] == {"user environment": "open", "user programs": "open", "write": "denied"}
+    machine = "open" if ctypes.windll.shell32.IsUserAnAdmin() else "denied"  # settings of the computer
+    assert free["registry"] == {"user environment": "open", "user programs": "open", "write": machine}
     assert len(free["environment"]) > len(answers["environment"])
 
 
@@ -165,7 +166,7 @@ def test_the_token_is_a_container_without_capabilities_of_windows(inside: Inside
         assert inside("print('ok')").exit_code == 0
     first, second = seen
     assert first.app_container and first.less_privileged and first.integrity == 0x1000
-    assert first.without_user
+    assert first.without_user and first.without_admins
     assert first.container_sid != second.container_sid  # one run cannot open the folder of another
     named = {win32.capability_sid("sentinelToolchain"), win32.capability_sid("registryRead")}
     assert set(first.capabilities) == named
@@ -466,7 +467,7 @@ def test_requests_outside_the_list_are_refused(echo: AppContainerRunner, tmp_pat
 @pytest.mark.parametrize(
     "wrong",
     [{"app_container": False}, {"less_privileged": False}, {"integrity": 0x2000}, {"container_sid": "S-1-15-2-1"},
-     {"without_user": False},
+     {"without_user": False}, {"without_admins": False},
      {"capabilities": ("S-1-15-3-1",)}, "job"],
 )  # fmt: skip
 def test_an_unexpected_token_never_runs(

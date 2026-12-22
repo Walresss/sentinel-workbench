@@ -33,7 +33,9 @@ _USE_FOR_DENY_ONLY = 0x10
 _PROCESS_DUP_HANDLE = 0x0040
 _MOVE_WITH_SAME_ACCESS = 0x1 | 0x2
 _TOKEN_USE = 0x0001 | 0x0002 | 0x0080 | _TOKEN_QUERY  # start a process with it, copy it, set defaults, read it
-_TOKEN_DEFAULT_DACL = 6
+_TOKEN_GROUPS, _TOKEN_OWNER, _TOKEN_DEFAULT_DACL = 2, 4, 6
+# Administrators, and "local account that is an administrator". Windows opens the user's registry to them as well.
+_ADMINISTRATORS = ("S-1-5-32-544", "S-1-5-114")
 _TOKEN_USER, _TOKEN_INTEGRITY, _TOKEN_LOGON, _TOKEN_IS_APPCONTAINER = 1, 25, 28, 29
 _TOKEN_CAPABILITIES, _TOKEN_APPCONTAINER_SID, _TOKEN_SECURITY_ATTRIBUTES = 30, 31, 39
 _LESS_PRIVILEGED = "WIN://NOALLAPPPKG"  # the mark of a container without the rights of "all application packages"
@@ -266,6 +268,13 @@ class TokenFacts:
     container_sid: str
     capabilities: tuple[str, ...]
     without_user: bool  # the user's identity can only be refused access
+    without_admins: bool  # the same for the groups of administrators
+
+
+def _entries(buffer: Any) -> Any:
+    """A list of identities as Windows lays it out: a count, then the entries. They point into the buffer."""
+    count = ctypes.c_uint32.from_buffer(buffer).value
+    return (_SidAndAttributes * count).from_buffer(buffer, ctypes.sizeof(ctypes.c_void_p)) if count else ()
 
 
 def token_facts(process: int) -> TokenFacts:
@@ -278,21 +287,23 @@ def token_facts(process: int) -> TokenFacts:
         integrity = int(_dll().advapi.GetSidSubAuthority(sid, last)[0])
         user = _SidAndAttributes.from_buffer(_query(token, _TOKEN_USER)).attributes
         without_user = bool(user & _USE_FOR_DENY_ONLY)
+        groups = _query(token, _TOKEN_GROUPS)
+        without_admins = not any(
+            entry.attributes & _SE_GROUP_ENABLED and _text(entry.sid) in _ADMINISTRATORS for entry in _entries(groups)
+        )
         if not is_container:
-            return TokenFacts(False, False, integrity, "", (), without_user)
+            return TokenFacts(False, False, integrity, "", (), without_user, without_admins)
         package = _query(token, _TOKEN_APPCONTAINER_SID)
         package_sid = ctypes.c_void_p.from_buffer(package).value
-        groups = _query(token, _TOKEN_CAPABILITIES)
-        count = ctypes.c_uint32.from_buffer(groups).value
-        first = ctypes.sizeof(ctypes.c_void_p)
-        entries = (_SidAndAttributes * count).from_buffer(groups, first) if count else ()
+        capabilities = _query(token, _TOKEN_CAPABILITIES)
         return TokenFacts(
             app_container=True,
             less_privileged=_LESS_PRIVILEGED.encode("utf-16-le") in _attributes(token),
             integrity=integrity,
             container_sid=_text(package_sid),
-            capabilities=tuple(sorted(_text(entry.sid) for entry in entries)),
+            capabilities=tuple(sorted(_text(entry.sid) for entry in _entries(capabilities))),
             without_user=without_user,
+            without_admins=without_admins,
         )
     finally:
         _dll().kernel.CloseHandle(token)
@@ -447,15 +458,21 @@ def _attribute_list(wanted: Sequence[tuple[int, Any]]) -> Iterator[int | None]:
 
 
 def _nobody(token: ctypes.c_void_p) -> ctypes.c_void_p:
-    """The same token without the user: the user's identity can only be refused access, never given it.
+    """The same token without the user and without administrators: they can only be refused access, never given it.
 
     What is readable for the user alone (profile, registry, project files) is then closed twice: for the container
     and for the identity behind it. Access has to come from the logon session or from a group like "Users".
     """
     user, out = _query(token, _TOKEN_USER), ctypes.c_void_p()
-    disabled = _SidAndAttributes(_SidAndAttributes.from_buffer(user).sid, 0)
+    owner = ctypes.c_void_p(_SidAndAttributes.from_buffer(user).sid)
+    # Started as administrator, new objects would belong to that group, which can own nothing once it is disabled.
+    if not _dll().advapi.SetTokenInformation(token, _TOKEN_OWNER, ctypes.byref(owner), ctypes.sizeof(owner)):
+        raise refused("naming the owner of new objects")
+    admins = [_sid(sid) for sid in _ADMINISTRATORS]  # Windows ignores an identity that the token does not hold
+    entries = [_SidAndAttributes(sid.value, 0) for sid in (owner, *admins)]
+    disabled = (_SidAndAttributes * len(entries))(*entries)
     if not _dll().advapi.CreateRestrictedToken(
-        token, _DISABLE_MAX_PRIVILEGE, 1, ctypes.byref(disabled), 0, None, 0, None, ctypes.byref(out)
+        token, _DISABLE_MAX_PRIVILEGE, len(entries), disabled, 0, None, 0, None, ctypes.byref(out)
     ):
         raise refused("taking the user out of the token")
     return out

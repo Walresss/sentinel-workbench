@@ -502,6 +502,7 @@ def _confirm(facts: win32.TokenFacts, sid: str, capabilities: tuple[str, ...], i
         container_sid=sid,
         capabilities=capabilities,
         without_user=True,
+        without_admins=True,
     )
     if facts != expected or not in_job:
         raise SentinelError(ErrorClass.SANDBOX_UNAVAILABLE, "Windows did not isolate the process as requested")

@@ -60,7 +60,7 @@ def test_terms_are_enforced_per_usage_mode(ready: sessionmaker[Session], setting
         assert not policy.evaluate(COMPONENT, "commercial", "fetch").allowed  # needs written consent
         assert not policy.evaluate(COMPONENT, "evaluation", "fetch").allowed
         # components without personal terms are held to their commercial status (no relaxation is assumed)
-        assert not policy.evaluate("api:blockscout-universal", PERSONAL, "fetch").allowed
+        assert not policy.evaluate("data:l2beat", PERSONAL, "fetch").allowed
         # Etherscan and CoinGecko allow private, non-commercial use; anything else needs a paid plan (ADR-047)
         for component_id in ("api:etherscan-v2", "api:coingecko"):
             assert policy.evaluate(component_id, PERSONAL, "fetch").allowed

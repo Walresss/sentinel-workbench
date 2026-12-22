@@ -52,11 +52,18 @@ def registry() -> dict[str, str]:
         except OSError as exc:
             return "denied" if exc.winerror in (2, ACCESS_DENIED) else f"error {exc.winerror}"
 
+    def create() -> winreg.HKEYType:
+        # CreateKey would ask for "whatever is allowed" and call a key open that can only be read.
+        machine, name = winreg.HKEY_LOCAL_MACHINE, "SOFTWARE\\SentinelProbe"
+        key = winreg.CreateKeyEx(machine, name, 0, winreg.KEY_WRITE)
+        winreg.DeleteKey(machine, name)
+        return key
+
     user = winreg.HKEY_CURRENT_USER
     return {
         "user environment": answer(winreg.OpenKey, user, "Environment"),
         "user programs": answer(winreg.OpenKey, user, "Software"),
-        "write": answer(winreg.CreateKey, winreg.HKEY_LOCAL_MACHINE, "SOFTWARE\\SentinelProbe"),
+        "write": answer(create),
     }
 
 

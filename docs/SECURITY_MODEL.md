@@ -6,7 +6,7 @@ There has been no independent review. The controls were tested by breaking them 
 
 ## The sandbox
 
-Every command runs in its own AppContainer with a random identity, as a "less privileged" container at low integrity. Your user is disabled in its token.
+Every command runs in its own AppContainer with a random identity, as a "less privileged" container at low integrity. Your user and the administrators group are disabled in its token, so it makes no difference if Sentinel was started as administrator.
 
 | What could go wrong | Control | Test (`backend/tests/test_sandbox_appcontainer.py`) |
 |---|---|---|
