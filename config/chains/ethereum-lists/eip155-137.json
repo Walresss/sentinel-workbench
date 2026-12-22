@@ -1,0 +1,33 @@
+{
+  "name": "Polygon Mainnet",
+  "chain": "Polygon",
+  "icon": "polygon",
+  "faucets": [],
+  "nativeCurrency": {
+    "name": "POL",
+    "symbol": "POL",
+    "decimals": 18
+  },
+  "infoURL": "https://polygon.technology/",
+  "shortName": "pol",
+  "chainId": 137,
+  "networkId": 137,
+  "slip44": 966,
+  "explorers": [
+    {
+      "name": "polygonscan",
+      "url": "https://polygonscan.com",
+      "standard": "EIP3091"
+    },
+    {
+      "name": "oklink",
+      "url": "https://www.oklink.com/polygon",
+      "standard": "EIP3091"
+    },
+    {
+      "name": "Codex Scan",
+      "url": "https://scan.codex.io/polygon",
+      "standard": "EIP3091"
+    }
+  ]
+}

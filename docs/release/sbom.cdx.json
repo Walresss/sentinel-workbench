@@ -1,0 +1,7147 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:fd5c1af1-64af-562b-beaf-3d61cdbabd34",
+ "version": 1,
+ "metadata": {
+  "component": {
+   "type": "application",
+   "bom-ref": "sentinel",
+   "name": "project-sentinel",
+   "version": "0.11.0"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40acemir/cssom@0.9.33",
+   "name": "@acemir/cssom",
+   "version": "0.9.33",
+   "purl": "pkg:npm/%40acemir/cssom@0.9.33",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "e7620c9ab06c22c0d92e9fca14cf8a99a30b27c1938f5d772be8851850a83a3b2d65265bb00c4c244f0a62dc1aa3b6f3d4bb041bcd74b6cd66e70be4544a8f96"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40adobe/css-tools@4.5.0",
+   "name": "@adobe/css-tools",
+   "version": "4.5.0",
+   "purl": "pkg:npm/%40adobe/css-tools@4.5.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "e8ecdd7713e2a3d52259309e9a9e0df1c60b57664dd677119d5d5c546b6f7bb7613ceb51925791cb1df61900984b00d881a1d4dd448c9bce2d36cbcacd109ad5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40asamuzakjp/css-color@5.1.11",
+   "name": "@asamuzakjp/css-color",
+   "version": "5.1.11",
+   "purl": "pkg:npm/%40asamuzakjp/css-color@5.1.11",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "295c3aa888824d44210727d377bf21db20f5ff4d306939a6f6ecbf47b0a4fdcb54c803e3f801032e44087495b44fcfaa1a08f78f96e934a2bb4371be2de7495a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40asamuzakjp/dom-selector@6.8.1",
+   "name": "@asamuzakjp/dom-selector",
+   "version": "6.8.1",
+   "purl": "pkg:npm/%40asamuzakjp/dom-selector@6.8.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "32f473d670aa5b47eccbc433e1d9cb22f84e94ccea0d505a6d9c7a947f98cb01437635e1318dfb4a6a55d57157dc9cc6e465879fade3e875fa40faf79595c7bd"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40asamuzakjp/generational-cache@1.0.1",
+   "name": "@asamuzakjp/generational-cache",
+   "version": "1.0.1",
+   "purl": "pkg:npm/%40asamuzakjp/generational-cache@1.0.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c1a8df07c2aaccc08dd8a18d15d2e445e7879dc77402c9544abbc756fbd85ae53c8219dc449a00e74913df33fd3152f4fbd838ffaec7f9c76f06c923f531cfce"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40asamuzakjp/nwsapi@2.3.9",
+   "name": "@asamuzakjp/nwsapi",
+   "version": "2.3.9",
+   "purl": "pkg:npm/%40asamuzakjp/nwsapi@2.3.9",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "9fc1ae612ac8f5b17b14567f4a38707af94773cc5a5656ffec79877a59dcfcf657043d99478f4d9cdf6c30cb8374418f79e450e5dd21aa54a51298025f75a5d1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/code-frame@7.29.17",
+   "name": "@babel/code-frame",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/code-frame@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "21d955a5c0dea03013b4dd9c7e69d59340385c92a1bbb4a5a46b926a2385764a34f580b5303d3b5a891651211dc39476a38a3c54e6d7d8bcd58905ba5579f390"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/compat-data@7.29.17",
+   "name": "@babel/compat-data",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/compat-data@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "a42fc708d0759685d808b07d4bb14389e58a2625c7f0b25350616f5409beee15942818cbd3b11cbd5213347f4a957752fd34d26c28591d9098c7fc9a83a2db47"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/core@7.29.17",
+   "name": "@babel/core",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/core@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "74fe20d14a404cbbe2c0411be3a6c169e2f93325b7abb2f0a86a1a409be35c64bcb5da717242ed0d323d141c00e62a151e76284769d1a827f506694cc1b655e4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/generator@7.29.17",
+   "name": "@babel/generator",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/generator@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c633545483567b1eece14d2f1126306bc0a10819e6be1090ea790076784cf1660f9615ef53d0fd7cfbab3926102d5e05c1c35769c0e437f31620f347b1323638"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/helper-compilation-targets@7.29.17",
+   "name": "@babel/helper-compilation-targets",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/helper-compilation-targets@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "eae16a919b2d070d25491684affec736ea94447b9b5f806f9cdd056db2013456b9fe751c28ba79005b9b09c5256e293d988fd9b6ccf799d8e3a6aa05ddd56aac"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/helper-globals@7.29.17",
+   "name": "@babel/helper-globals",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/helper-globals@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "49e414c05947f211f5be35260457aac31b7a36c8e9d3530a1193ad64f27cea5a40e0605d6ffa347528630be0307fbbfbe3ffbce0a20bd51889e133898fa814f8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/helper-module-imports@7.29.17",
+   "name": "@babel/helper-module-imports",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/helper-module-imports@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6cbc647ef5041de59285b69d2939bb11f0c2928b17661e8f8d611af5b6220aea1bdb87349e6dfcf1aadad87cfa2a2b066977be5c2b22e95c9f24d4898de514c2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/helper-module-transforms@7.29.17",
+   "name": "@babel/helper-module-transforms",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/helper-module-transforms@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "798fe9018955ee90b96e23e65b433b7c3aafd43fa8a6a2342286ba3907a0d00577e3ae5bf0af20f48f5fbd9215d75bb7e5fee353aab9457625503ea4e102c2df"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/helper-string-parser@7.29.17",
+   "name": "@babel/helper-string-parser",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/helper-string-parser@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "898e65bea1617e0317a78a38cd669db3836f4195e2cc1c730a80033ce80531c3309355de7c074125b73d8b5cbde1a7e5639ee5a248ce8d14dadc038e5bd47b05"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/helper-validator-identifier@7.29.17",
+   "name": "@babel/helper-validator-identifier",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/helper-validator-identifier@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "006fa894b07eb5e2a1910d9660979a66a27034b8ed593cf5c1a4083ffb446084f3573a5d1cb3fb217c7673f6c7d894ec34282f5a592a742bfdd7171bf25ba5f1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/helper-validator-option@7.29.17",
+   "name": "@babel/helper-validator-option",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/helper-validator-option@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "3ebf9b8df6dde136156b1d7a2b21d5c849539e27799db590590bc0fdd3e5112a0a559f01e1e4c0521a2aba0fe6b43f6158012021020ecaf8d404c23d1e376b1b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/helpers@7.29.17",
+   "name": "@babel/helpers",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/helpers@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "43b2d126322214088eb5f9150735dee28a75b50f1d5d8b11b1da232b32df1119dd9d7726cb29fd459201952273168d0edc2a2e5d5dd3bdbf001a895a0ebd4cec"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/parser@7.29.18",
+   "name": "@babel/parser",
+   "version": "7.29.18",
+   "purl": "pkg:npm/%40babel/parser@7.29.18",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "e0545e16585880d58c3f44ed25a44a75a68044a6a423a1b2ea3e3b78e5f97c4a950cedd4c9fb5ac4cf6f1d6bc62e059c5fcf2c609f30fb7a1f1ee053aeba570c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/runtime@7.29.17",
+   "name": "@babel/runtime",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/runtime@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "0af959769103e5db2edb5c8ad037e95e4b095add73796d3d958e3d869ecff5c03941e771fd093012cd4f7e5b922638a31fd8bde284fd2e6b6019694f63c212cf"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/template@7.29.17",
+   "name": "@babel/template",
+   "version": "7.29.17",
+   "purl": "pkg:npm/%40babel/template@7.29.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "0f89ce2ca3b3201c27eff67bf21dd43c4c3314e6e63d54ee90127dfbadc18a380c55e2e3ea643bec525be98099e10068e958c093fca3e109e92aeb13701cbabc"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/traverse@7.29.18",
+   "name": "@babel/traverse",
+   "version": "7.29.18",
+   "purl": "pkg:npm/%40babel/traverse@7.29.18",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "e1df5b106049a9698902287bf9f9124102337279b3857864e18eecde204d8fe10c04dfc89265ffff7c1ad071b4847e2fcdfd2825f6ea8341560a6567eeb4c501"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40babel/types@7.29.18",
+   "name": "@babel/types",
+   "version": "7.29.18",
+   "purl": "pkg:npm/%40babel/types@7.29.18",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "984ec29da0f0f1de9865e002bbd37a395008fd72741b842658605f4348c2fb550ebd985e0303deca02e10d9d6c09c7bd951e2afcdb827dae2be89aacf3a32072"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40bramus/specificity@2.4.5",
+   "name": "@bramus/specificity",
+   "version": "2.4.5",
+   "purl": "pkg:npm/%40bramus/specificity@2.4.5",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "4d68e8c4c09be73d63d7d640565188911928ab6d85f45d7eb3eb13709730dc637eb048ff661583f8f3f2a25d1f79a4466726a3380db61530aff793b0dba8ba88"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40cacheable/memory@2.2.0",
+   "name": "@cacheable/memory",
+   "version": "2.2.0",
+   "purl": "pkg:npm/%40cacheable/memory@2.2.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "0932caa8b22d442122c4401ec03dff8fd0c1dffa3dea0a533c3e1e275bfe0c63a5c594599dc45090662aaa70060ac71877a44d7977c67a2b82a61b0fb6ac887d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40cacheable/utils@2.5.0",
+   "name": "@cacheable/utils",
+   "version": "2.5.0",
+   "purl": "pkg:npm/%40cacheable/utils@2.5.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6ee8a980e5439243d7351e7ec41a43c3b664da7d44bd4eea04908d51c2fbae143ffe47e93973c0bd0e75d4eb34be92d8275a599efb9d372b6442dda1b2ddf0a8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40csstools/color-helpers@6.1.3",
+   "name": "@csstools/color-helpers",
+   "version": "6.1.3",
+   "purl": "pkg:npm/%40csstools/color-helpers@6.1.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT-0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "73a0a95f91b5a6fb8e2935e2445279e0bcdcf3342b677a948e9e38402e4324db753a6035be67d4c4e30270a743aacbdf7d50c6d3f3079d8eb727e327d2799d52"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40csstools/css-calc@3.4.4",
+   "name": "@csstools/css-calc",
+   "version": "3.4.4",
+   "purl": "pkg:npm/%40csstools/css-calc@3.4.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "270a3567c0d4b19f3154e2c174b31f863245bd60faa6a6944e504d419faa201da2f60ef21bc91dfd40498f673d27d4f0afebbcedc8f2f418e499fbcc6f23a4dd"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40csstools/css-color-parser@4.2.8",
+   "name": "@csstools/css-color-parser",
+   "version": "4.2.8",
+   "purl": "pkg:npm/%40csstools/css-color-parser@4.2.8",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "24bb0a05e7bd7669c0dcbf87faf60ae2543a9f90a8637c849e1df7cdd94cbad45fad3c6daadfa115ea19d6668746de6f2f0ebb86e0cba4e9036f7ae5f40e7531"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40csstools/css-parser-algorithms@4.0.3",
+   "name": "@csstools/css-parser-algorithms",
+   "version": "4.0.3",
+   "purl": "pkg:npm/%40csstools/css-parser-algorithms@4.0.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "12909f503689b70a213c70bb7a0a17c4f193fd1d7f5b2c80870f3b30a07fec13cf66f654f88704aa8e1eaf91692e76f2d86bf0b7d2e9c72f963440f2163a17b4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40csstools/css-syntax-patches-for-csstree@1.1.17",
+   "name": "@csstools/css-syntax-patches-for-csstree",
+   "version": "1.1.17",
+   "purl": "pkg:npm/%40csstools/css-syntax-patches-for-csstree@1.1.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT-0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "20fc7d5b7dfeb7462de5355bf98ee8202ad384e22bcb44d8e86b977d21ce6adc40d2e887a9bce2f7c19a8bdd399690405f59bf2c7ee223de9ef63708ec392fc7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40csstools/css-tokenizer@4.0.3",
+   "name": "@csstools/css-tokenizer",
+   "version": "4.0.3",
+   "purl": "pkg:npm/%40csstools/css-tokenizer@4.0.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "81d9057bf678294d6af18e52dc661271719c3a73b9e9d816c08b39fbdec88f5548288488b4e2149425d4ab854b6dd9d172517e492438f6c2ec9f729e575d7500"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40eslint-community/eslint-utils@4.10.1",
+   "name": "@eslint-community/eslint-utils",
+   "version": "4.10.1",
+   "purl": "pkg:npm/%40eslint-community/eslint-utils@4.10.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "72e69d73154513cb032ba89625bb3c4a7d1abf636b8764121908559415bd01a007a87c235ac6474fc2c9e211463e1ec048157675e15d33b1ff0cf8ee96687cae"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40eslint-community/regexpp@4.12.4",
+   "name": "@eslint-community/regexpp",
+   "version": "4.12.4",
+   "purl": "pkg:npm/%40eslint-community/regexpp@4.12.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "d6a1f759e2125c7152f0fdd0234967b4794cae57d387539aaf19516cf343124482aa8c970b76a9044ecc0f244a38bf07a6e5b8f1a42d7dfdf4c2f105c30ff8c3"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40eslint/config-array@0.23.7",
+   "name": "@eslint/config-array",
+   "version": "0.23.7",
+   "purl": "pkg:npm/%40eslint/config-array@0.23.7",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "231d6d9998c0eff3a613b44e01f3917bcde1567aa50f32e96551c58c742de66bcb9b5534dea31ec696b12aa1482f7eb6415df64a83da66a98a42bded76a158db"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40eslint/config-helpers@0.7.0",
+   "name": "@eslint/config-helpers",
+   "version": "0.7.0",
+   "purl": "pkg:npm/%40eslint/config-helpers@0.7.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "0ce6ddfca294b14f85685bf83cbc5245e9e95df41698f5d73f7a4f67afcad4f0ab32edaf42930332e41efc1a987a82dccfcae8d1b54317547138981f54476153"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40eslint/core@1.2.1",
+   "name": "@eslint/core",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40eslint/core@1.2.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "330704d4ff806780ba0d69698a7fce98e039e2698867ffb166e26241de12c81dbda00263377d145bdc2428da6d5b672da78704b2f8652d8fc2b10d6ea070e5a1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40eslint/js@10.0.1",
+   "name": "@eslint/js",
+   "version": "10.0.1",
+   "purl": "pkg:npm/%40eslint/js@10.0.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "cde47d939a5de20c6367469b46821ac5d73b2379c392da17664daa3aff6008d5b1de6570127df65518722da46c0e22634ecd31abf4fc99f3edcae5eeec658170"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40eslint/object-schema@3.0.5",
+   "name": "@eslint/object-schema",
+   "version": "3.0.5",
+   "purl": "pkg:npm/%40eslint/object-schema@3.0.5",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "bea4da504831ce6f980d274495a77a3e24685f8b7c5460e30adb74e739f89d4f35d14231fee34457bfe5649e8ac054e12993b33b1cd7cb8f1d6be368ec765a33"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40eslint/plugin-kit@0.7.3",
+   "name": "@eslint/plugin-kit",
+   "version": "0.7.3",
+   "purl": "pkg:npm/%40eslint/plugin-kit@0.7.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "2243befca114bf06d5a62511660f8fef317be33e49c5ed14809c559e2f91b681d0e8866279768ed3692669da266a9feafa5e9b73f8dd3c61aa4e386e667bb3d5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40exodus/bytes@1.16.0",
+   "name": "@exodus/bytes",
+   "version": "1.16.0",
+   "purl": "pkg:npm/%40exodus/bytes@1.16.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "21ca56f38b849f737b113b4d64c9712a17e5e8f79cf2b50d18e4c1b566cad452a1271205029b59c95aef5515418a6009c490a07373f17a9c64756586e035737c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40humanfs/core@0.19.2",
+   "name": "@humanfs/core",
+   "version": "0.19.2",
+   "purl": "pkg:npm/%40humanfs/core@0.19.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5215cd9be08531671b0a15f2c05c249a1aa3b373d10a67126bf85f0602c86fba10e4735bd704b489c5ac1ad48050d81e7c7788f9e06b03c2357f199b1ec19dbc"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40humanfs/node@0.16.8",
+   "name": "@humanfs/node",
+   "version": "0.16.8",
+   "purl": "pkg:npm/%40humanfs/node@0.16.8",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "804d5e40d67747efa44f3154a5d1a5a66cbc903643fcc2f21ea0f0aa3915408d0931d2350f9d6ccb51fde7c3cd5d890cdab01a73b7b9fc29c8299ac7b4f87705"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40humanfs/types@0.15.0",
+   "name": "@humanfs/types",
+   "version": "0.15.0",
+   "purl": "pkg:npm/%40humanfs/types@0.15.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "659d70d1aa10930b94b82ed87feeec75e68d7ea42288b71245b7c8d3ca00c6a2eda5742bf402155fb032ec72c3ba22d801a14fbbca0160dabf4088bd5111c9dd"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40humanwhocodes/module-importer@1.0.1",
+   "name": "@humanwhocodes/module-importer",
+   "version": "1.0.1",
+   "purl": "pkg:npm/%40humanwhocodes/module-importer@1.0.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6f1bde57857cbf961be277054d3deb3d281904ea429237cad32e28555549c08b8354144c0d7acfc9744bf7cf22e5aa7d9bd6e7c8412359f9b95a4066b5f7cb7c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40humanwhocodes/retry@0.4.3",
+   "name": "@humanwhocodes/retry",
+   "version": "0.4.3",
+   "purl": "pkg:npm/%40humanwhocodes/retry@0.4.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6d5d13828f4ae217cf09e93e68c027f35469a452afdb248341e328499baf4c04b2c0d4e7549080ac2644d855aaa6f21ab4abbb54c44b5a547511acef5610f285"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0",
+   "name": "@isaacs/nonrecursive-glob-match",
+   "version": "1.1.0",
+   "purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BlueOak-1.0.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "18f9bf0dbbe4e512e68519f15c86bb9d3a4ad31b65e04d308f432c96cb8d889d45211394fb6fbd960502fdd805ec4cb84025a17c4b20c6294c44c09d1cf7c37f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40jridgewell/gen-mapping@0.3.13",
+   "name": "@jridgewell/gen-mapping",
+   "version": "0.3.13",
+   "purl": "pkg:npm/%40jridgewell/gen-mapping@0.3.13",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "da492dffb9e227a32010fc45d1b61d43a7ad65a03e7d0bc370b29c921cb5c8840ecdaa0a8c10634a3eb7fda2d58d8137aa146de5dbccfae5327c283a50a0816c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40jridgewell/remapping@2.3.5",
+   "name": "@jridgewell/remapping",
+   "version": "2.3.5",
+   "purl": "pkg:npm/%40jridgewell/remapping@2.3.5",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "2c8f6effe95a606e03b354c3292256d983eb22571560ec22d9f502eb1078de5b9e0a383157895f7ce0990ad605887e9334e5feb50297c7ded3e082876e1c8711"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40jridgewell/resolve-uri@3.1.3",
+   "name": "@jridgewell/resolve-uri",
+   "version": "3.1.3",
+   "purl": "pkg:npm/%40jridgewell/resolve-uri@3.1.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "9614ed8eda0402b5818e2b26b5f4bbeb54bd1e5ca7fa7219a8e6556286755e7f363cc34c56793e8e3fcd842e1f017193b3bc9d38d709891e6fc90053303bb6ee"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0",
+   "name": "@jridgewell/sourcemap-codec",
+   "version": "1.6.0",
+   "purl": "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "4fb8dffb9ce0b191f0349e25bd0eff69ecdbca4d27357fb32555a998703b558b04c7b6bbaabe5183921bb4916a920cdee58dacaeeab545463c43cdfb39dee217"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40jridgewell/trace-mapping@0.3.31",
+   "name": "@jridgewell/trace-mapping",
+   "version": "0.3.31",
+   "purl": "pkg:npm/%40jridgewell/trace-mapping@0.3.31",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "cf3351f9275048327373c8e869e3fc410a0242bf0db98c76748232b65d507811191c9f6e5ba85e6ecad881bcfc849c1441aa374d608cb667d5f0dbb5b7038b03"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40keyv/bigmap@1.3.1",
+   "name": "@keyv/bigmap",
+   "version": "1.3.1",
+   "purl": "pkg:npm/%40keyv/bigmap@1.3.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "59bcc4f6c76642d2b2f2facd3daf41467c19879505e2cd4a4e648ad0a5152e8dde7dfe4195034d5839c53a8b8da4a7cf2839e6b3dc729c98ec3188cc693fda15"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40keyv/serialize@1.1.1",
+   "name": "@keyv/serialize",
+   "version": "1.1.1",
+   "purl": "pkg:npm/%40keyv/serialize@1.1.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "7579f715984fbf4512fbb76d26c222d91f9ceea5988917a8121e73527b5609fe284a930d89bf050e14a879dea6dd0c99771e612bb88b164624deb371c2df2f4c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40oxc-project/types@0.161.0",
+   "name": "@oxc-project/types",
+   "version": "0.161.0",
+   "purl": "pkg:npm/%40oxc-project/types@0.161.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "f6f25dc1686696603f6eaca44b87dd44423b683bc28e862e717001f0046c2195852f1ff535e3578533e041a6fa66e0e9f7d7b1257065635998fe825feeb5d8aa"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40redocly/ajv@8.11.2",
+   "name": "@redocly/ajv",
+   "version": "8.11.2",
+   "purl": "pkg:npm/%40redocly/ajv@8.11.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "8a8d49a67c2d21cbe88d5ed028351222e30dfe291d39477545e12752730a19f0d5ae2750677d49d0c988baac2e46358365f9afafe43432a09c7c73368138af3a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40redocly/config@0.22.0",
+   "name": "@redocly/config",
+   "version": "0.22.0",
+   "purl": "pkg:npm/%40redocly/config@0.22.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "800cbddc3768d356776c7b9574f59f0b0ce07da62031d6993dc7cbec967b8562682bd5749570db8a04d692188f14068b5b36ce27e91b5101b5f97c089b429119"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40redocly/openapi-core@1.34.25",
+   "name": "@redocly/openapi-core",
+   "version": "1.34.25",
+   "purl": "pkg:npm/%40redocly/openapi-core@1.34.25",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "7f85f4e3962f33e1f6abb0b7cb27b2352c415ed022a6a0343d50f3b55e7f4e005322bbe2d87c07c590785cad7d62e73eaba569931e3b7a314d3831a649deb7d6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40remix-run/route-pattern@0.22.1",
+   "name": "@remix-run/route-pattern",
+   "version": "0.22.1",
+   "purl": "pkg:npm/%40remix-run/route-pattern@0.22.1",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "733746256874f4b6a9bdcaaded56f4f4a96b5363e1449f3141a23e008b53b83f5a0c9e4c020c674b7f259f2b3a2e5fba44912a3e2694a93c0842154bc05beffb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.4.0",
+   "name": "@rolldown/binding-android-arm-eabi",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5efa2e3a60b0895e9eacb867e2ede0b734f7444fed5e6b46fb41d2e2beedd6c6d49922f32b8654b22f3f75ec5f6ff8c61209a3761fbdbd68ec3b3ea98e91f0d1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-android-arm64@1.4.0",
+   "name": "@rolldown/binding-android-arm64",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-android-arm64@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "629fa2559de33f296370b8c7fb4b89bdc599e069fddbe852a16c8427be982fb2e53d3d43e63c487618bbb4574025cb335551e7d1b1375e78d6b6878cad09c68c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-darwin-arm64@1.4.0",
+   "name": "@rolldown/binding-darwin-arm64",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "bd1386c4b6de870a442739f3a15980b7aba702bad10815535c06819e57711c20120e17a73142e83e3a99ce45b09d0dffdb40bfa44463fda7534ebf4f4329e5eb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-darwin-x64@1.4.0",
+   "name": "@rolldown/binding-darwin-x64",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-darwin-x64@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "035d8d847a4d6140509facf24370e2e7c56f19d709203d8a9ddd3e7e33a2100f409ce625fc0e03eb5b2473f27fd83354e17501eafe7d00b86e250c0f505c575f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-freebsd-x64@1.4.0",
+   "name": "@rolldown/binding-freebsd-x64",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-freebsd-x64@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "2501066c2232877262399c16778478009512a3483a7f88ddb092248058b356ac3fe7badcf23e1add5030f202547a14974c7d190cf4942564efb9ec6a663eb795"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.4.0",
+   "name": "@rolldown/binding-linux-arm-gnueabihf",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "b88a8839a54bf9f5dea67f78e7abc27dcea477555e8fd8ee0a24073f9e6d89f8ed28ebe5ea4e3355378450d7095075c249298381c4eebccb5053ca3d49a0d0ad"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.4.0",
+   "name": "@rolldown/binding-linux-arm64-gnu",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "38b2c88dbb615dd576e6dbedd2dfc983594e41bdc1208051777170069211f30e692c95b94645b010453a8b372687c9130453b3efd30aba4a8daede4136e60b0b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.4.0",
+   "name": "@rolldown/binding-linux-arm64-musl",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "9bcd9cabff1e5631303478aa639d0f5a53141fb1f8d4f255ba3e01e62ea81e344bbecb79b9e96a7c4e2cb1dfa939c456d1b167e1ccb3679d205e29998219704a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.4.0",
+   "name": "@rolldown/binding-linux-ppc64-gnu",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "3c4d1ce05d1848512ef027b44270a823ade0b4542a4f65ab24cd8f18dde5711d225cbe8234b331f61d8dac67f89ce5aeac8be3281531f12274a25d758cdbe3f9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.4.0",
+   "name": "@rolldown/binding-linux-s390x-gnu",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "759772cfa268a6eb3e1cfa0652716efb2db326805db9e5b0f965750779ce68a8bffec527c69ea08cb35895bfecadf3e7151fda497e27dc96dd85c9736600d10c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.4.0",
+   "name": "@rolldown/binding-linux-x64-gnu",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "39184ee36abafaf1e6a6ef639ecd960775a805818b24b258aad1492d1a30d09f96a9d1a5b345ba5937d820f4ba534fe3e0947391c747fca1008b53daf3799c8d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.4.0",
+   "name": "@rolldown/binding-linux-x64-musl",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "eef7c5755004c4615fd8a87d44324ab480ff33fa7f043a215e35971e89c036616ef9c3e062aa53163b26eca80190a9c1a352d8733e324e7d5021297e5bd186cf"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.4.0",
+   "name": "@rolldown/binding-openharmony-arm64",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c51f5c3e4e4eacf625bd57db9c8f5576899e786c1e7ae54095c67e29ea699648519261b7fb24965bbb40bdd3c27c7d2a5e9ad9512614acae737861fcfd8b3213"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-wasm32-wasi@1.4.0",
+   "name": "@rolldown/binding-wasm32-wasi",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-wasm32-wasi@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "062eea73f549cf876ec9e5d32759c8d073bf0fe99aa2735c227ac2171de5957596549bd95915a95943cd9c671d99ff57f9c66d5f4bc9685582edd5542851a9bf"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.4.0",
+   "name": "@rolldown/binding-win32-arm64-msvc",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "fcc31babc322fa3b8f99b4b6f0406e185f5e84fde2376131cb1b9915a7bc9ac5875746ceb31183e3ff464bf6b0393cb7e7509a9133d43015911c55dd2988c583"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.4.0",
+   "name": "@rolldown/binding-win32-x64-msvc",
+   "version": "1.4.0",
+   "purl": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "e68f6b96161a71326383a9665bf1710cdcd55215e36b4388b0467479ec53e5a6ae09a1655aee1bbf9cc2b7665c5eadd6ab60ba4564841e305e9a5766c083a3e0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40rolldown/pluginutils@1.1.1",
+   "name": "@rolldown/pluginutils",
+   "version": "1.1.1",
+   "purl": "pkg:npm/%40rolldown/pluginutils@1.1.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "825148243bcb343b49853f6aacc1562cf6ef4beb24c60b782f42bc122d98b6784fcac0099ec23b9f2c522712a3e000de297d0e2e30b89ed464c292cea12debc0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40tanstack/query-core@5.108.7",
+   "name": "@tanstack/query-core",
+   "version": "5.108.7",
+   "purl": "pkg:npm/%40tanstack/query-core@5.108.7",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c6d285f620e77ec840bfd3c2cad18b023b7b0a664048f8432dafbb09a72baefbc0a3864433222563133485c5c7b168e83336cbb8f96a720ba781089ba5a0ecc8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40tanstack/react-query@5.108.7",
+   "name": "@tanstack/react-query",
+   "version": "5.108.7",
+   "purl": "pkg:npm/%40tanstack/react-query@5.108.7",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "bccdd45a7ed0fb41985ab625de28f024cafa33beed6d97f13598e7b204f6c9801baf70f98cbec9a9f2d2ff25822027807374d62c222fb214f11f48b7fafa8be4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40testing-library/dom@10.4.2",
+   "name": "@testing-library/dom",
+   "version": "10.4.2",
+   "purl": "pkg:npm/%40testing-library/dom@10.4.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "cb3af64bd1f2008761cf6ffaa8781bb3aeb943b3ca55c0c5d39bec3a51cfc46d66a37ea02957ac75855e0cb9d781f8c9d370ab291934f249dcebe13ff66f2fd9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40testing-library/jest-dom@8.0.0",
+   "name": "@testing-library/jest-dom",
+   "version": "8.0.0",
+   "purl": "pkg:npm/%40testing-library/jest-dom@8.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "36ee3928478580fff2742322a678ac31b96ae981d58aa1058b77ca3746b8d2cfb374a0c30fbbc43c211abd2d22ee2e11c6672570420bf2ada8e36a6ef9680d82"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40testing-library/react@16.3.3",
+   "name": "@testing-library/react",
+   "version": "16.3.3",
+   "purl": "pkg:npm/%40testing-library/react@16.3.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "528d7ddcd8106cf333ea5aeb86d45040570c0ba45efc42cb15b6ee54bdf4583959c65a597fdfe53074c05713d12f0d6ad62bbd389991d5cd812e210d46cb5d06"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40testing-library/user-event@14.6.14",
+   "name": "@testing-library/user-event",
+   "version": "14.6.14",
+   "purl": "pkg:npm/%40testing-library/user-event@14.6.14",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "37622e247ac52dae2e1295733aa323c28149dba3cb8db1199d7fbca2068329170ac8a19be56be2656e08675cce4192732191a9074112906e104e3278562898b4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40types/aria-query@5.0.4",
+   "name": "@types/aria-query",
+   "version": "5.0.4",
+   "purl": "pkg:npm/%40types/aria-query@5.0.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "adf4fddee8f9b343d12fb13371c18cb376eba6585cae08670e8576e8da8a842012d61568f9674db0fbc4ff26fa8a57ebe618b630493a77911625329dc60f2357"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40types/chai@5.2.3",
+   "name": "@types/chai",
+   "version": "5.2.3",
+   "purl": "pkg:npm/%40types/chai@5.2.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "330e79f28780f5f15bbfae7fcb8987b570ecf5b3e714c6402ff8f174f154a4e1c72175fdd667201076d2e4b6a1afea7064547c03b19095e456788e9c1850b650"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40types/deep-eql@4.0.2",
+   "name": "@types/deep-eql",
+   "version": "4.0.2",
+   "purl": "pkg:npm/%40types/deep-eql@4.0.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "73d87d75554c8a030f7386f04ef0b9771aada8967040f78fb168cf96948e9e88dba2bea91aa764e78d657c0ec0a8542be6907505176ad23b98f5d6fcd41c3217"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40types/esrecurse@4.3.1",
+   "name": "@types/esrecurse",
+   "version": "4.3.1",
+   "purl": "pkg:npm/%40types/esrecurse@4.3.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c490406c389fa398697df0c1b8797463ccb0b306e2029fd68bb63f1ad0204a5672200069a72babc55b9e38f13c2d440ec5d9608ba66a71eeeea04a6a3537a253"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40types/estree@1.0.11",
+   "name": "@types/estree",
+   "version": "1.0.11",
+   "purl": "pkg:npm/%40types/estree@1.0.11",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "60174d7b925c8d8474b0f8495b54087910a6235d58858bda46e182b3df9609e4d36fe6216f6044d9731ee7fc00a85d7414ae60dfeab53c38500017d3eda5f482"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40types/json-schema@7.0.15",
+   "name": "@types/json-schema",
+   "version": "7.0.15",
+   "purl": "pkg:npm/%40types/json-schema@7.0.15",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "e7e7cff0ff0c14d0be0326420f1ac1da991914f1b3a90594ce949ebae54bbe6f1531ca2b3586af06aa057312bc6d0cf842c6e7e2850411e9b8c032df732b061c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40types/node@24.19.4",
+   "name": "@types/node",
+   "version": "24.19.4",
+   "purl": "pkg:npm/%40types/node@24.19.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "b34e2876547792c26b2eeed02e2fa975d9162c3d119926dc3fd2ae5a7dbfa3340a029fd8830042ffac7d9098fcc80cd99c63dfc5e3e6ef39bb9f2b153c245a83"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40types/react-dom@19.3.0",
+   "name": "@types/react-dom",
+   "version": "19.3.0",
+   "purl": "pkg:npm/%40types/react-dom@19.3.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "648edb538da66575ca1e7fea34b130d88adb888354ed7e7ebdf81d8b10479023696165e32a07d0fcffaec866f90a338b07d51c9d37a0debca542d5768729b8e1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40types/react@19.3.3",
+   "name": "@types/react",
+   "version": "19.3.3",
+   "purl": "pkg:npm/%40types/react@19.3.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "2bcb96a49738b5e8ae38f7623f5ba68de03dac632054f897ba82fae9f712d50970053d5632a63c3ce466b9bf4569da2922cf91096eac89812cecba6afaf0e5a2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40typescript-eslint/eslint-plugin@8.75.0",
+   "name": "@typescript-eslint/eslint-plugin",
+   "version": "8.75.0",
+   "purl": "pkg:npm/%40typescript-eslint/eslint-plugin@8.75.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "bf93fe2fc7b034911f9ee27bc318927811ac31cfa21316369ea024e58739ed53d606d65387a3e936f9d4959f8aaaa79618f2a339ee92f9a1e465578f0b3ac0fd"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40typescript-eslint/parser@8.75.0",
+   "name": "@typescript-eslint/parser",
+   "version": "8.75.0",
+   "purl": "pkg:npm/%40typescript-eslint/parser@8.75.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "9a1300c3df67252add3d1f94592cbb503bc11a97cc184f613ee8c2118d6f9982a3e101e8b399ee9983a4467fb9a91987c8a5f92d58c1b4754d659354fab98725"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40typescript-eslint/project-service@8.75.0",
+   "name": "@typescript-eslint/project-service",
+   "version": "8.75.0",
+   "purl": "pkg:npm/%40typescript-eslint/project-service@8.75.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "dc3f737229cca1b4024bd5ff85d4893915c481dcc6e7bd7bda97996a4d48ddb2621d0699a8117284359d7fea1451c9ceb72b6b2ffbc264652a185e3442c7c421"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40typescript-eslint/scope-manager@8.75.0",
+   "name": "@typescript-eslint/scope-manager",
+   "version": "8.75.0",
+   "purl": "pkg:npm/%40typescript-eslint/scope-manager@8.75.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "73717bf5e48b7a83d40357c769acd6f726861969acebce6d23befa27ded861a42171ffa4e4582078e79075cf130245e2c6c48e3126f01640b3086db50dcff17a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40typescript-eslint/tsconfig-utils@8.75.0",
+   "name": "@typescript-eslint/tsconfig-utils",
+   "version": "8.75.0",
+   "purl": "pkg:npm/%40typescript-eslint/tsconfig-utils@8.75.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "7b9a8dc41f45336592d752baf051bac06f083aabbb7213fe505f1af62444deaa940a7df1c897d362dc15f541a49237989c87d146110a80028b52e109c3f59be4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40typescript-eslint/type-utils@8.75.0",
+   "name": "@typescript-eslint/type-utils",
+   "version": "8.75.0",
+   "purl": "pkg:npm/%40typescript-eslint/type-utils@8.75.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "06dba4da1e0c1923f0830b2c1d5ecd3708593286cc0fa5f7ed232c21acca73cde0e230eaa1c5ec02509a4741d93ffae8fe9c6c95e12aa4852e8d6bbba99467c9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40typescript-eslint/types@8.75.0",
+   "name": "@typescript-eslint/types",
+   "version": "8.75.0",
+   "purl": "pkg:npm/%40typescript-eslint/types@8.75.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6c366be78885e4cbfcfac81be1b32647f9a71035b6302f067b466d0935b21cd3ad360616ad5e10cc9b30ebfa535e6a5db97e9348a284c6e5ffca5878ac521e3e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40typescript-eslint/typescript-estree@8.75.0",
+   "name": "@typescript-eslint/typescript-estree",
+   "version": "8.75.0",
+   "purl": "pkg:npm/%40typescript-eslint/typescript-estree@8.75.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "fd857aeb80fbc9e53c7100eb1056530494182551dc0814b5285e52be9c4176b2e54b10b563f518159eb7b20e44bec29ae2db66c95b5627a7ac0e7d288928708b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40typescript-eslint/utils@8.75.0",
+   "name": "@typescript-eslint/utils",
+   "version": "8.75.0",
+   "purl": "pkg:npm/%40typescript-eslint/utils@8.75.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "54460fbfbc3da9aaa15d69abb9e48c74abe5314c8f298cd7b88689350b27b3f97f7dc4bfda66774662f54725bd7e73b743ea1d82eed217f42fd627508a068095"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40typescript-eslint/visitor-keys@8.75.0",
+   "name": "@typescript-eslint/visitor-keys",
+   "version": "8.75.0",
+   "purl": "pkg:npm/%40typescript-eslint/visitor-keys@8.75.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "baecffccc2ae8ca433814e24e5e852fc7f39975b56811aba5b82e4d98b10a8f78dc0ce18ba23f5ae2fe3961a30dd466f18e75b56ea61cca2e88cc9a5e584c425"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40vitejs/plugin-react@6.3.1",
+   "name": "@vitejs/plugin-react",
+   "version": "6.3.1",
+   "purl": "pkg:npm/%40vitejs/plugin-react@6.3.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "91873f99067c867a455cd25776b6e6ea451b2f26be57e439a375768f4ead47ee25552c98f4f831d1e070f9e61356c78d522318da1affdcf33f10754e60d2ae1f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40vitest/mocker@5.1.2",
+   "name": "@vitest/mocker",
+   "version": "5.1.2",
+   "purl": "pkg:npm/%40vitest/mocker@5.1.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "50673def0508cb4262dbef46c731c42623a18b091aba4804ed561c50d9e3a57dec5a7c10f17a2098d5d7e16c8eba4c5880a6fc361d9715aeca21dd198e999585"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40vitest/spy@5.1.2",
+   "name": "@vitest/spy",
+   "version": "5.1.2",
+   "purl": "pkg:npm/%40vitest/spy@5.1.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "3d0974ff7fa9f46698ef5f8c1f2c0dea8c877cb8550c3e6471b9bba0d465740d85d04c4c5374bc450767a6d789f6014074ae4fe8a0a013a2ea0a9520cb9ecacc"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/acorn-jsx@5.3.2",
+   "name": "acorn-jsx",
+   "version": "5.3.2",
+   "purl": "pkg:npm/acorn-jsx@5.3.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "aeaf6cf893617f4202863b435f196527b838d68664e52957b69d0b1f0c80e5c7a3c27eef2a62a9e293eb8ba60478fbf63d4eb9b00b1e81b5ed2229e60c50d781"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/acorn@8.19.0",
+   "name": "acorn",
+   "version": "8.19.0",
+   "purl": "pkg:npm/acorn@8.19.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "a09940dd78919bb0b293aa850f6267f1a93d07b8d2cb4ab2d340033b7fbc7694f42d28c58a1418bf80b4d8b142498255dd0dfbc58c30472e66f88a48894cea5b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/agent-base@7.1.4",
+   "name": "agent-base",
+   "version": "7.1.4",
+   "purl": "pkg:npm/agent-base@7.1.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "32703e613f1fc1f24f801c779bad0c36a6a49b7d173a4c88a07d72ea1b9342f0b43f0646ee48bc35a70b05cacf6cda28f2f119cbb269ba4efe8cc3be094a2f4d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/ajv@6.15.0",
+   "name": "ajv",
+   "version": "6.15.0",
+   "purl": "pkg:npm/ajv@6.15.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "7e0171ec77e8abad32b4ad9cec386717c8c8bf362038cc5fba08cb3923078cb20f81e9ea6bb4bba1a6a001352af7d995e8862f376b51982d309d3617ea23db33"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/ansi-colors@4.1.3",
+   "name": "ansi-colors",
+   "version": "4.1.3",
+   "purl": "pkg:npm/ansi-colors@4.1.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "ffac3f0b6d4f9b503b6998ad948e4d8bfd89e8515037c8b50afcf79070010006f0f77bff365bca7553aacfb0825b3ff78affc9a6545210467cdd720e375e68bf"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/ansi-regex@5.0.1",
+   "name": "ansi-regex",
+   "version": "5.0.1",
+   "purl": "pkg:npm/ansi-regex@5.0.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "aae2505e54d25062f62c7f52517a3c570b18e2ca1a9e1828e8b3529bce04d4b05c13cb373b4c29762473c91f73fd9649325316bf7eea38e6fda5d26531410a15"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/ansi-styles@5.2.0",
+   "name": "ansi-styles",
+   "version": "5.2.0",
+   "purl": "pkg:npm/ansi-styles@5.2.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "0b1c29b7649f4f34ed5dc7ce97318479ef0ef9cf8c994806acd8817179ee5b1b852477ba6b91f3eeac21c1ee4e81a498234209be42ea597d40486f9c24e90488"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/argparse@2.0.1",
+   "name": "argparse",
+   "version": "2.0.1",
+   "purl": "pkg:npm/argparse@2.0.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Python-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "f3ef56a9e6db173a57f4e47e59ae8edbd6ac22881e44ccdc1ad00835da4c1c7c80835d1fd3969215505b704a867ff3d7c35123019faadbf6c4060dc3beeacadd"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/aria-query@5.3.0",
+   "name": "aria-query",
+   "version": "5.3.0",
+   "purl": "pkg:npm/aria-query@5.3.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6f43f4b193cab72bbc1e479101f0aad087d44592be4aec0c8d8d545c6054dbbc290224f0400225ab9e886c83becad93f2634b57cc475e1e7b958105f2a2e49e8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/assertion-error@2.0.1",
+   "name": "assertion-error",
+   "version": "2.0.1",
+   "purl": "pkg:npm/assertion-error@2.0.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "2338bc45071f7ea09e3558058a02a58b5b2c92521ba479c261ce809275c662807a82b26ac9e6f2ee3bf5d895108264c09c80e76dc935bb192c4f87733773d604"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/axe-core@4.14.1",
+   "name": "axe-core",
+   "version": "4.14.1",
+   "purl": "pkg:npm/axe-core@4.14.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "1477dafa598d8d065f273d6af302aa203c02e83131707b7fa648cd41bd3d6b734f8c22a0dab86ee6a6f64b8afbe804b214d36db85a2826965edfb3a0b9d546b5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/balanced-match@1.0.2",
+   "name": "balanced-match",
+   "version": "1.0.2",
+   "purl": "pkg:npm/balanced-match@1.0.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "de849e50ed13315ebb84dd4099b5ec2b8c9aa94eed8e21e56f144364ea47d0a5bdf82797e1b440697d009f1b74b71d8cae94695b041a3f02252121098585393f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/balanced-match@4.0.4",
+   "name": "balanced-match",
+   "version": "4.0.4",
+   "purl": "pkg:npm/balanced-match@4.0.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "04bae011c453c17da8ea01b118e08dc8cbc64a9df96287ee633c3d87520c4d198aaadb40659554ebb6dd6fd3ebdaf50703cfa3de2dad25f8cee82ebee26c864c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/baseline-browser-mapping@2.11.43",
+   "name": "baseline-browser-mapping",
+   "version": "2.11.43",
+   "purl": "pkg:npm/baseline-browser-mapping@2.11.43",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "78871ab8afafc4be3e40f724a65224cf106526d55e7375257283902480ebe37aeaf929944dd7f0feacc6c7b32a8c162813955bc32654e1060feea966f7023ef7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/bidi-js@1.1.0",
+   "name": "bidi-js",
+   "version": "1.1.0",
+   "purl": "pkg:npm/bidi-js@1.1.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "7d7d4e9e4d2d7553c2ee86cf581e446c9d73ecd5612eae26db164bab6617064c7331720646934c53cf27d043e05ac78a975d89ef35eceeaac3c4f2b8b11b367e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/brace-expansion@2.1.8",
+   "name": "brace-expansion",
+   "version": "2.1.8",
+   "purl": "pkg:npm/brace-expansion@2.1.8",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "067943cc3610a29953b194af3e2f3a08dce66dc6f4ed7f2e7d1f1f935ce2bda8842655c9922ab5310c830959a559cb166e3e9a597a879ebc307af6eb9bf49a8a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/brace-expansion@5.1.4",
+   "name": "brace-expansion",
+   "version": "5.1.4",
+   "purl": "pkg:npm/brace-expansion@5.1.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "ebbc5b0661ec2d4c9bc14b15dc66a4cc3abf21c684edb770aa3dc155ab1fe3b464c6d8474bc8d65130d5c9da0e0c68885096ec82a0e5208f5200803cdd895f1d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/browserslist@4.29.6",
+   "name": "browserslist",
+   "version": "4.29.6",
+   "purl": "pkg:npm/browserslist@4.29.6",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "0a6555210dd155ce47c5811cf57f381afc4afc2f02d701fc4e528088eeee4f117c3c3c2deebf2df5093727d36430e5735f93bf1db2efdf2cf1660f473eb9c8f7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/cacheable@2.5.0",
+   "name": "cacheable",
+   "version": "2.5.0",
+   "purl": "pkg:npm/cacheable@2.5.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "eb473200ecad89bfcecc1c3524d4a8495fdba0ad40b47af20c88ef54193b5db378ba07e4337f92af2edf1233603cc1a03a3b9a64f029f2bb99d02c5a7f0caaf6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/caniuse-lite@1.0.30001832",
+   "name": "caniuse-lite",
+   "version": "1.0.30001832",
+   "purl": "pkg:npm/caniuse-lite@1.0.30001832",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "CC-BY-4.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "d0a6c33ac5c57fff88c7fa847af470a40897165b0ecc370b534749b0cf6e73c1b8abeea5cee27ad26cf4a99a113e67570f896b77a565e620b57e7d73c3c420bf"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/chai@6.3.0",
+   "name": "chai",
+   "version": "6.3.0",
+   "purl": "pkg:npm/chai@6.3.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5d602dc09e8e1cefad8f410a0acd18d946a69f23b1b1e65696d538c76536c21f20e008a0763c2fb548ef2cfdadaa403f6afc4712dcf135aa86abf6063707242a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/change-case@5.4.4",
+   "name": "change-case",
+   "version": "5.4.4",
+   "purl": "pkg:npm/change-case@5.4.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "1d14324e4dbf60f124b7d4e750f6cea6beb8530dca3a270558f5416fec621ef77a781c7fa8fafdc6a7c11434fc3f6bd6b2fbf3e236c491f0deef55b757236edb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/colorette@1.4.0",
+   "name": "colorette",
+   "version": "1.4.0",
+   "purl": "pkg:npm/colorette@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "636a04a33a6898b9fb4371c53fb769c30ec0b4c26995b33d94664fe910df1ea99b7918e2c118389fa54cea3e0a2e64647bce6e58423b26a175edfde9a9d440d2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/convert-source-map@2.0.0",
+   "name": "convert-source-map",
+   "version": "2.0.0",
+   "purl": "pkg:npm/convert-source-map@2.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "2afa78e7d1eb576144275080b22d4abbe318de46ac1f5f53172913cf6c5698c7aae9b936354dd75ef7c9f90eb59b4c64b56c2dfb51d261fdc966c4e6b3769126"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/cookie-es@3.1.1",
+   "name": "cookie-es",
+   "version": "3.1.1",
+   "purl": "pkg:npm/cookie-es@3.1.1",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "51a5f1c0849824f4ebf61c10c4c15867b90d8525dba0c5cff99dd3457e9fd7f3726863dfb8d5193963f5a5411bef90761e37e494860b5517d6885649c82e8da6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/cross-spawn@7.1.2",
+   "name": "cross-spawn",
+   "version": "7.1.2",
+   "purl": "pkg:npm/cross-spawn@7.1.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "f013cadabfac2960bcb038a74702f0ac532ada55d3041c33618101f4b882ce77ccbab3a2e053af41f96add738b186f873dd3125697be93fb3debe02d0c43a03e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/css-tree@3.2.1",
+   "name": "css-tree",
+   "version": "3.2.1",
+   "purl": "pkg:npm/css-tree@3.2.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5fbb2343371e521bb5bbb63fca5ad1645536152e8b462155a7aaca2cf836df2df1ddcdc338a030b97183a7e3c01a387a0929c28d8780ba5f29713f1b025fa548"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/css.escape@1.5.1",
+   "name": "css.escape",
+   "version": "1.5.1",
+   "purl": "pkg:npm/css.escape@1.5.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "61489fb175ee9271e552c9a58326343cace03ceafbfc58c278f7c736dd23c66f37c07662e38543310eff7c63648d8dff8d5d4c0bed429996da1f3ba0c9e46da6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/cssstyle@6.2.0",
+   "name": "cssstyle",
+   "version": "6.2.0",
+   "purl": "pkg:npm/cssstyle@6.2.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "166e4dbe161ab614675cd56776452c082b91eb70c22d557018e3b0430efcd9ca17162e478645ddbb6f3d979f479576416b0b3235c7177d6458bcbcdc0c27438a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/csstype@3.2.4",
+   "name": "csstype",
+   "version": "3.2.4",
+   "purl": "pkg:npm/csstype@3.2.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "3e829aa0fcd06a99c4a2a5129c7c75bba5ba92ef0254480ab27a669b35379b59f09227693c143c57f66adbe6d636bb0e2a828bc1319d6f1eb117b0573f5ccb55"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/data-urls@7.0.0",
+   "name": "data-urls",
+   "version": "7.0.0",
+   "purl": "pkg:npm/data-urls@7.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "db75c770217e7281987af8ab65c793543ecd7493aa567fb8f481f2c60b339be2488872e80764e498fb6c6243564f5a6f4521a4737e4be8d1ecd321e43764ae98"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/debug@4.4.3",
+   "name": "debug",
+   "version": "4.4.3",
+   "purl": "pkg:npm/debug@4.4.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "446c305a7c10be455f6af295b76d8518bc3ec5849dcc04709b4aeee83853540dee994e6165cdbc57790ee2cb6062bcab4e52e9baf808f468a28e5b408cd6dca8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/decimal.js@10.6.0",
+   "name": "decimal.js",
+   "version": "10.6.0",
+   "purl": "pkg:npm/decimal.js@10.6.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6298108884d6dc95c69edcdd526c9447557cd761e7f13d58557842bbec0edcea52e1e53d97861d0f7aa3ca229d57a9af576f736a990c783dfdd145447f696452"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/deep-is@0.1.4",
+   "name": "deep-is",
+   "version": "0.1.4",
+   "purl": "pkg:npm/deep-is@0.1.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "a083f392c993838fccae289a6063bea245c34fbced9ffc37129b6fffe81221d31d2ac268d2ee027d834524fcbee1228cb82a86c36c319c0f9444c837b7c6bf6d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/dequal@2.0.3",
+   "name": "dequal",
+   "version": "2.0.3",
+   "purl": "pkg:npm/dequal@2.0.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "d237bea8f28710ca21bdf453084a370ab3c6e9c033018826ccacb1462612483912e9e1897725499bb59a600e4409a003f702c1d93e0411eca603968555c61708"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/detect-libc@2.1.2",
+   "name": "detect-libc",
+   "version": "2.1.2",
+   "purl": "pkg:npm/detect-libc@2.1.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "06d8f604e38ef37a375b21f9f5ef0c817b3111055c6ab9143a9118aee6c1d2eaf09cdd74c90dfae2bb22072535d67665a966199b4e62fe87fb8a8e26ce2841b5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/dom-accessibility-api@0.5.16",
+   "name": "dom-accessibility-api",
+   "version": "0.5.16",
+   "purl": "pkg:npm/dom-accessibility-api@0.5.16",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5fb049db2125b27389df4a59178b882037c1115805e17101c4bf41c61cba767ae6e61933aa6b161c64e21ea46221336133214bc808969dd2093fb675353b5e0e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/dom-accessibility-api@0.6.3",
+   "name": "dom-accessibility-api",
+   "version": "0.6.3",
+   "purl": "pkg:npm/dom-accessibility-api@0.6.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "ed982881e4e78ee1dba3e72dd741bd15fa749a27f5ee2762d08c9635503fc1cc1c9bb34f383fd610754fde7ee7dcc857ab1a08626f1de8cb99a21616219e13df"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/electron-to-chromium@1.5.503",
+   "name": "electron-to-chromium",
+   "version": "1.5.503",
+   "purl": "pkg:npm/electron-to-chromium@1.5.503",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "e87621b2564b53b7930261ffb6bc9518111328b647ce4ffbede9d1a7de4dc4301e18f1f89a7100795264c28e602baeddb802dbcd4487ea81b825d72af56fc62b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/entities@9.0.0",
+   "name": "entities",
+   "version": "9.0.0",
+   "purl": "pkg:npm/entities@9.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "a0914d0c98379133f0003d5c367dbe5a652ae30168a34f67a5cdd875fd43ec40f8b264625abb0a9da2f1ca4ad35a0c8611cbac73cecfe5dc650257a897d92992"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/es-module-lexer@2.3.2",
+   "name": "es-module-lexer",
+   "version": "2.3.2",
+   "purl": "pkg:npm/es-module-lexer@2.3.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "a681c6a4e4400688c926e72757d29b39abc44d6f250559e98645bbec4479fc1439173ee85d2a0235e93b207def4799d18ddb04cfddba89b1585fc2ad2d099dcb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/escalade@3.2.0",
+   "name": "escalade",
+   "version": "3.2.0",
+   "purl": "pkg:npm/escalade@3.2.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5948f6aa5c5a42d3b883a3eae5cdbd193716183c9df22b4bf334e58a98040b3dc97ac02288e2a8b5df0953aa2d0773c00a01bac64254c9585ba0c4be6e37bf8c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/escape-string-regexp@4.0.0",
+   "name": "escape-string-regexp",
+   "version": "4.0.0",
+   "purl": "pkg:npm/escape-string-regexp@4.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "4eda5c349dd7033c771aaf2c591cc96956a346cd2e57103660091d6f58e6d9890fcf81ba7a05050320379f9bed10865e7cf93959ae145db2ae4b97ca90959d80"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/eslint-plugin-react-hooks@7.1.1",
+   "name": "eslint-plugin-react-hooks",
+   "version": "7.1.1",
+   "purl": "pkg:npm/eslint-plugin-react-hooks@7.1.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "7f623b1b0e896ef09ec732089ee49b6697dd438e03ee2a9d597d3514a2efacf82ac6813ba0c8fc72539fb68f14eaf622cf8c9de682aedfdad149539ed7346ed2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/eslint-scope@9.1.2",
+   "name": "eslint-scope",
+   "version": "9.1.2",
+   "purl": "pkg:npm/eslint-scope@9.1.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c52f741f9d5c2b0d2396dc66be61f2d886a2d4b22aadf6f0e7b6fbf70fc9ecc7ef0df90890567e923eb30b7063b54c21d79d07b1249dc5765cb2ebfbda688315"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/eslint-visitor-keys@3.4.3",
+   "name": "eslint-visitor-keys",
+   "version": "3.4.3",
+   "purl": "pkg:npm/eslint-visitor-keys@3.4.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c2973e2d77a2ca28acc4f944914cd4eacbf24b57eb20edcc8318f57ddcbb3e6f1883382e6b1d8ddc56bf0ff6a0d56a9b3a9add23eb98eb031497cfdad86fa26a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/eslint-visitor-keys@5.0.1",
+   "name": "eslint-visitor-keys",
+   "version": "5.0.1",
+   "purl": "pkg:npm/eslint-visitor-keys@5.0.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "b43e34787c40df98743c421935e223907a034786238c9a77e1b88cd260efa6505efff981f881c2a870c657ba7117eecc9254ef8a085c08f3d90bbca75b28dd4c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/eslint@10.16.0",
+   "name": "eslint",
+   "version": "10.16.0",
+   "purl": "pkg:npm/eslint@10.16.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5eedcf44b1bfc02699599db482413151c36a2f69965ac5d347e2e59f74a87f863d5ae03aefc7c7f61ae543c07a50dc1b4e7b0a74374160e7768f1b7271755319"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/espree@11.2.0",
+   "name": "espree",
+   "version": "11.2.0",
+   "purl": "pkg:npm/espree@11.2.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "ee9dc3ad5108a295b50756af0062ee0928758ee6dcd351f624773c078aaa19b966839808f72ba60600028d6a3826521cd38b9fba0e3127749023c1e44bf460cf"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/esquery@1.7.0",
+   "name": "esquery",
+   "version": "1.7.0",
+   "purl": "pkg:npm/esquery@1.7.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "029e86d16430714fcb1ecbcbc0e3757c0417f59a7403663a63f709065f6bfc96d6f74672838ff36c6eb3cca6b639300b10b6ab60798abb41a1a4ce443beed3d2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/esrecurse@4.3.0",
+   "name": "esrecurse",
+   "version": "4.3.0",
+   "purl": "pkg:npm/esrecurse@4.3.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "2a67ca2f76fa1be457bcff0dd6faf74ead642ffa021609f63585c4b6a3fcfcbde929aa540381bc70555aa05dd2537db7083e17ca947f7df8a81e692d8bafd36a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/estraverse@5.3.0",
+   "name": "estraverse",
+   "version": "5.3.0",
+   "purl": "pkg:npm/estraverse@5.3.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "30c74046e54443388d4de243f0380caa6870475d41450fdc04ffa92ed61d4939dfdcc20ef1f15e8883446d7dfa65d3657d4ffb03d7f7814c38f41de842cbf004"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/estree-walker@3.0.3",
+   "name": "estree-walker",
+   "version": "3.0.3",
+   "purl": "pkg:npm/estree-walker@3.0.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "ed150a7d781230c933b7a66e5e6a9aa4ebab2c63cf7e08fa97db9167b9511a896f934cb6ca871cdf92dd731282e4f419767d8332a8a8010d8da1672b4ca9a6ea"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/esutils@2.0.3",
+   "name": "esutils",
+   "version": "2.0.3",
+   "purl": "pkg:npm/esutils@2.0.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "915b1ca97938382a7af126747648042958baffc8a3df4d0a0564c9ab7d8ffdd61e5934b02b8d56c93c5a94dd5e46603967d514fcb5fd0fb1564a657d480631ea"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/expect-type@1.4.0",
+   "name": "expect-type",
+   "version": "1.4.0",
+   "purl": "pkg:npm/expect-type@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "29f61b9a9466d156cb8c4bd56bdc86c028bd188df8c6f8bb03f1d761640eeb90920f6bb731ccd4252bb05ca148c651ac801422cd5f6ae49f4d1e3e151b49fea4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/fast-deep-equal@3.1.3",
+   "name": "fast-deep-equal",
+   "version": "3.1.3",
+   "purl": "pkg:npm/fast-deep-equal@3.1.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "7f7a90f68432f63d808417bf1fd542f75c0b98a042094fe00ce9ca340606e61b303bb04b2a3d3d1dce4760dcfd70623efb19690c22200da8ad56cd3701347ce1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/fast-json-stable-stringify@2.1.0",
+   "name": "fast-json-stable-stringify",
+   "version": "2.1.0",
+   "purl": "pkg:npm/fast-json-stable-stringify@2.1.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "96177fc05f8b93df076684c2b6556b687b5f8795d88a32236a55dc93bb1a52db9a9d20f22ccc671e149710326a1f10fb9ac47c0f4b829aa964c23095f31bf01f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/fast-levenshtein@2.0.6",
+   "name": "fast-levenshtein",
+   "version": "2.0.6",
+   "purl": "pkg:npm/fast-levenshtein@2.0.6",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "0c25eee887e1a9c92ced364a6371f1a77cbaaa9858e522599ab58c0eb29c11148e5d641d32153d220fcf62bcf2c3fba5f63388ca1d0de0cd2d6c2e61a1d83c77"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/fdir@6.5.0",
+   "name": "fdir",
+   "version": "6.5.0",
+   "purl": "pkg:npm/fdir@6.5.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "b486d8b596ee70eb340511aa3c992c84951874bf920c7edd54cf208f2f84469dd60148cb105244fb4da46a7c87b708d63a7c2b298062c0098cd29e242c90275e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/file-entry-cache@11.1.5",
+   "name": "file-entry-cache",
+   "version": "11.1.5",
+   "purl": "pkg:npm/file-entry-cache@11.1.5",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "f8f1531c84c8d3c2481a19cda46348f13f229d4a6065f93718d12a7d3f51db3655da21578370afab34a5fee121b3b4d21ae8d84442c400dc83bd2f058fbf92ed"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/find-up@5.0.0",
+   "name": "find-up",
+   "version": "5.0.0",
+   "purl": "pkg:npm/find-up@5.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "efcfcf5d3d7094b2c3813cc3b3bb23abd873cf4bd70fece7fbbc32a447b87d74310a6766a9f1ac10f4319a2092408dda8c557dd5b552b2f36dac94625ba9c69e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/flat-cache@6.1.23",
+   "name": "flat-cache",
+   "version": "6.1.23",
+   "purl": "pkg:npm/flat-cache@6.1.23",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "7fef8163da5393ef7cdf12b514bce52e998cd22d33fa31e6c7740448691444c5ee8d0673d64e70cf05fa8639d0f20a1a0f407eb189c32b5c99e8c4f265f51aa8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/flatted@3.6.1",
+   "name": "flatted",
+   "version": "3.6.1",
+   "purl": "pkg:npm/flatted@3.6.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "cbe752000a3cadcc75fd1e99dd76d990d3766e8bbb9f1f8485e995a92a6494165d2c2c496ed086e169ee197ac36a7a4586df2e99b374fb804b95ff30b43a0b86"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/fsevents@2.3.3",
+   "name": "fsevents",
+   "version": "2.3.3",
+   "purl": "pkg:npm/fsevents@2.3.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "e71a037d7f9f2fb7da0139da82658fa5b16dc21fd1efb5a630caaa1c64bae42defbc1d181eb805f81d58999df8e35b4c8f99fade4d36d765cda09c339617df43"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/gensync@1.0.0-beta.2",
+   "name": "gensync",
+   "version": "1.0.0-beta.2",
+   "purl": "pkg:npm/gensync@1.0.0-beta.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "de137b35ab2462f3032d0639e609d6dcd43e99eb0401ea53aa583e5446e3ef3cea10c055361cdc19861ea85a3f4e5633e9e42215ca751dcb0264efa71a04bcce"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/glob-parent@6.0.2",
+   "name": "glob-parent",
+   "version": "6.0.2",
+   "purl": "pkg:npm/glob-parent@6.0.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5f1c08f043a1550816a7a8832feddbd2bf3a7f877a017eb3494e791df078c9d084b972d773915c61e3aefa79c67ed4b84c48eeff5d6bb782893d33206df9afe0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/hashery@1.5.1",
+   "name": "hashery",
+   "version": "1.5.1",
+   "purl": "pkg:npm/hashery@1.5.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "899c8a1bdebf2703f3d4de79be3d887b6bd76e1bb8e34cdf51f26f4b012a11b78b96e93b3676a97c6a9aecb1f498eb270f14c5f39331f3f77247a1dfa9c6e66d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/hermes-estree@0.25.1",
+   "name": "hermes-estree",
+   "version": "0.25.1",
+   "purl": "pkg:npm/hermes-estree@0.25.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "d3052809c2e9fb912fe690d6d8eae21c2d8c2426f02f0b91c7e800a8c4ce9062892620422e3b6bbf2e0f5941a7e8c21579f79c469ce8399fd457a88674eafe0b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/hermes-parser@0.25.1",
+   "name": "hermes-parser",
+   "version": "0.25.1",
+   "purl": "pkg:npm/hermes-parser@0.25.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "ea9123aae1f7aea688e9c6005d83dccfd312e2b63a4789e0460ae07c3b21469b54648737970d0c0882481838fdfbe99fc923ae3d31c1e27ad25bdf410af38f20"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/hookified@1.15.1",
+   "name": "hookified",
+   "version": "1.15.1",
+   "purl": "pkg:npm/hookified@1.15.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "32f1bf725b000ead463ccd8a1a8da7c9f6965729fd9da3e25eba887b88d88d735942ddb7f245b2386aecc9cfc3991010f917bac9ea3ac97ff2a0d086e4a00456"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/hookified@2.2.0",
+   "name": "hookified",
+   "version": "2.2.0",
+   "purl": "pkg:npm/hookified@2.2.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "a7f2e017344de457a80f70cb4ba6e451aa5ec9ee84e1223ac89b3a29eb4435dd7c4be141b61a98ab66a62545a9b79cf4110c301de9a27636393aa24610a9b9b8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/html-encoding-sniffer@6.0.0",
+   "name": "html-encoding-sniffer",
+   "version": "6.0.0",
+   "purl": "pkg:npm/html-encoding-sniffer@6.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "095f535b76377fcff04f405115cd7f280550dd350789799a01be955bdbed88c15fed22e831dd4f7407385b728538511304951bf7429ab47aa5b1931657e47d1a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/http-proxy-agent@7.0.2",
+   "name": "http-proxy-agent",
+   "version": "7.0.2",
+   "purl": "pkg:npm/http-proxy-agent@7.0.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "4f58240226180d6631dd5e419b2bbb1dc7dcbcbee652b4d688ceb239f6b73c8a6156227f8053dbbe2750faf7aa48e1dc8bf3f105c0da6de50d0b3a4e3832598a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/https-proxy-agent@7.0.6",
+   "name": "https-proxy-agent",
+   "version": "7.0.6",
+   "purl": "pkg:npm/https-proxy-agent@7.0.6",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "bcaf4fe7f8947dd97de4023e255c94b88715b5de287efb6b3abdc736d336cb10bd6e731b11da77c74d4e8503678dbf082588b7f159531379815f071fbf2c2e4b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/ignore@5.3.2",
+   "name": "ignore",
+   "version": "5.3.2",
+   "purl": "pkg:npm/ignore@5.3.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "86c053354a904c3c245ad71d608da2d3a63f9d4044b0d10324a8d676280bbde832f240ee2404bcb91969924710a721172f467fa630f2e4706632344227682afa"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/ignore@7.0.17",
+   "name": "ignore",
+   "version": "7.0.17",
+   "purl": "pkg:npm/ignore@7.0.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "d1cdf37014655a670a85c21059c9339189dc251bf91c707c3b7db03bf15c58bf030d758326088417a497f5385b4efe61fde67ec492be56f0e38d0f9c409869dd"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/imurmurhash@0.1.4",
+   "name": "imurmurhash",
+   "version": "0.1.4",
+   "purl": "pkg:npm/imurmurhash@0.1.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "2665cc67ac2ebc398b88712697dca4cea3ba97015ba1fd061b822470668435d0910c398c5679f2eece47b0880709b6aad30d8cc8f843aa48535204b62d4d8f1c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/indent-string@4.0.0",
+   "name": "indent-string",
+   "version": "4.0.0",
+   "purl": "pkg:npm/indent-string@4.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "11d0c366ee00d8ec882bb2ebff6cc6fb0e6399bba4d435419c4c11110bc1ceca412640846d16bc1b153596085871a1890a745689b8c35e5abbefd5f5ff2e71c2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/index-to-position@1.2.0",
+   "name": "index-to-position",
+   "version": "1.2.0",
+   "purl": "pkg:npm/index-to-position@1.2.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "620efeced464aac94c012da215a53e39ae0a4d289dafadceb051a53ab2685bdf3590860edc21824b7c00f793f59948bf215489927d03e3bf4a4c9a55a6f14dbb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/is-extglob@2.1.1",
+   "name": "is-extglob",
+   "version": "2.1.1",
+   "purl": "pkg:npm/is-extglob@2.1.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "49b29b00d90deb4dd58b88c466fe3d2de549327e321b0b1bcd9c28ac4a32122badb0dde725875b3b7eb37e1189e90103a4e6481640ed9eae494719af9778eca1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/is-glob@4.0.3",
+   "name": "is-glob",
+   "version": "4.0.3",
+   "purl": "pkg:npm/is-glob@4.0.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c5e9526b21c7dfa66013b6568658bba56df884d6cd97c3a3bf92959a4243e2105d0f7b61f137e4f6f61ab0b33e99758e6611648197f184b4a7af046be1e9524a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/is-potential-custom-element-name@1.0.1",
+   "name": "is-potential-custom-element-name",
+   "version": "1.0.1",
+   "purl": "pkg:npm/is-potential-custom-element-name@1.0.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6c261e440dab5626ca65dfacdbadb98069c617fb7b0d2a83b3874fec2acb0359bb8ca5b3ea9a6cd0ba582c937c43ae07b663ca27586b3779f33cd28510a39489"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/isexe@2.0.0",
+   "name": "isexe",
+   "version": "2.0.0",
+   "purl": "pkg:npm/isexe@2.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "447c4c2e9f659ca1c61d19e0f5016144231b600715a67ebdb2648672addfdfac638155564e18f8aaa2db4cb96aed2b23f01f9f210d44b8210623694ab3241e23"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/js-levenshtein@1.1.6",
+   "name": "js-levenshtein",
+   "version": "1.1.6",
+   "purl": "pkg:npm/js-levenshtein@1.1.6",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5f6041d75619b6b46a63812741c2d7e51877ef7cdb2b86a50b5156ec3ecc0612f682d702d7b7139ebe8399f1d9792d2cdab4c78d44cc3077c6ee03bc492770fa"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/js-tokens@4.0.0",
+   "name": "js-tokens",
+   "version": "4.0.0",
+   "purl": "pkg:npm/js-tokens@4.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "45d2547e5704ddc5332a232a420b02bb4e853eef5474824ed1b7986cf84737893a6a9809b627dca02b53f5b7313a9601b690f690233a49bce0e026aeb16fcf29"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/js-yaml@4.3.3",
+   "name": "js-yaml",
+   "version": "4.3.3",
+   "purl": "pkg:npm/js-yaml@4.3.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "05af2a0ac357c6f7e7189c84c5bab0b2d9f9205c2af170b61e4cd69896acb6d0f2d01fb00cf859e827f0712a5251c8230a189cf1504f406d32ba6161a1f4f4ad"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/jsdom@28.1.0",
+   "name": "jsdom",
+   "version": "28.1.0",
+   "purl": "pkg:npm/jsdom@28.1.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "d3e32840d632af6ac11ea3b5c62965b5f0e357d1bbca660694051ace07032d06947fc2431dbb86c2cc4de94f6a59a125678c35076afbc841882f719d796dd1ba"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/jsesc@3.1.0",
+   "name": "jsesc",
+   "version": "3.1.0",
+   "purl": "pkg:npm/jsesc@3.1.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "fec33774ed853b35e3290849ba8d10d7bdf07f628ea3cb7823cbc7cba945f69a14a7b6ca4f4fcd1c4f1f3d7db73f07e19f291faa70b6c51c4e9d5c395ee18868"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/json-schema-traverse@0.4.1",
+   "name": "json-schema-traverse",
+   "version": "0.4.1",
+   "purl": "pkg:npm/json-schema-traverse@0.4.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c5b6c21f9742614e53f0b704861ba1ec727cf075ee5b7aac237634cce64529f6441dca5688753f271ce4eb6f41aec69bfe63221d0b62f7030ffbce3944f7b756"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/json-schema-traverse@1.0.0",
+   "name": "json-schema-traverse",
+   "version": "1.0.0",
+   "purl": "pkg:npm/json-schema-traverse@1.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "34cf3f3fd9f75e35e12199f594b86415a0024ce5114178d6855e0103f4673aff31be0aadaa9017f483b89914314b1d51968e2dab37aa6f4b0e96bb9a3b2dddba"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/json-stable-stringify-without-jsonify@1.0.1",
+   "name": "json-stable-stringify-without-jsonify",
+   "version": "1.0.1",
+   "purl": "pkg:npm/json-stable-stringify-without-jsonify@1.0.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "05d6e8cbe97bb40dce196e858f21475a43f92ee0728f54e4df72e3caad1ac72cdd93dfff2528b6bb77cfd504a677528dc2ae9538a606940bbcec28ac562afa3f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/json5@2.2.3",
+   "name": "json5",
+   "version": "2.2.3",
+   "purl": "pkg:npm/json5@2.2.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5e63967bb7b21d81f5e1c2dd54fa3283e18e1f7ad85fef8aa73af2949c125bdf2ddcd93e53c5ce97c15628e830b7375bf255c67facd8c035337873167f16acca"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/keyv@5.6.0",
+   "name": "keyv",
+   "version": "5.6.0",
+   "purl": "pkg:npm/keyv@5.6.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "0980c3dd23adb07b725de10e458471daa06da432458d14c65d4b66344306cb360e2a3d53137b7271d961a3b900d547f1f4e616673839d901411802d38abcc34b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/levn@0.4.1",
+   "name": "levn",
+   "version": "0.4.1",
+   "purl": "pkg:npm/levn@0.4.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "f9b4f6b87e04e4b184ee1fe7ddebdc4bfb109495c2a48a7aca6f0e589e5e57afbaec3b2a97f2da693eea24102ddabcdfa1aff94011818710e2c7574cb7691029"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lightningcss-android-arm64@1.33.0",
+   "name": "lightningcss-android-arm64",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-android-arm64@1.33.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "804a514da94a768b29e016fca96b5cda23a013949e2079694b5ba9f5b16adb003262197551d4ce6d88877bdf3310cf5242f4a8a906752100f424da60dcc979a6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+   "name": "lightningcss-darwin-arm64",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "49c89acfc79e9cd4ca9fd6f7b7bfb1af48a94e9f58c4a418e27a704379ab46e2f404054704bc99c687e168a04056dce6b5167fcd3ca8d3fb68e01d6e586fc38e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lightningcss-darwin-x64@1.33.0",
+   "name": "lightningcss-darwin-x64",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-darwin-x64@1.33.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "67950f031ceb8e558d3721b2ea2eb9709cf3be02790f74fac0cbecfa05a963d77ba9184036bc6a029e8b871220661584c35f117c94c6711c63b8b201afe9bc5d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+   "name": "lightningcss-freebsd-x64",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "41033f4e2fe141a8c9c0263e4625ae099f6c76d23f5d093b9c32b9bc2f2491dc22c5ecce94382f0f1efe453f908cae857054f8329b2ea019c7228fcedd2b5146"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+   "name": "lightningcss-linux-arm-gnueabihf",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "37b15505eea24b6e0c94ce91ff84414f11a14217991aceed890f54df652d17be4dccfe50ef158f46a2c108ac65450464deb6358c220f2f3c7b5b33a1b942112d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+   "name": "lightningcss-linux-arm64-gnu",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "8f6bff8ad9b2e0794dc6573abe829762006a362d0d8362d2860e33ec6b9fa4482cd393fedacb815728bd23a607ab9ba8545c7d1138a7dde08484b5725c64272a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+   "name": "lightningcss-linux-arm64-musl",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "ca23b944e32e6108176c2eb4ca3654e4261215918a5cbd071404d7b7d987267d7ecd6e79a02b4c23d35f7158582cc1432fb815ee804fa27fc498c3068363afb5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+   "name": "lightningcss-linux-x64-gnu",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6abf89bbb2e670dd09a381692f88691726f0346f7fdc0fc1af9296da7da3c8e0e0dcc1195da0d800375e9a8352f810cd7cc80abf29492e3e12e6dc9101cb6e02"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+   "name": "lightningcss-linux-x64-musl",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "4588986e4a24c34b6b7caaaacdf179e658229f010fac3dce2437d3b89cc5b3530aea21670de9dacf57ea2cbb57e084c6dce92d2505ce7936b0d5ac2b0409593f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+   "name": "lightningcss-win32-arm64-msvc",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "d4af8c3df2d2155a69873a5d6df92195693ac01ad339b0734b64fa75bd743cd399811f46a15b005b3c0dcae8546186d3a76de3fb846b9dc7ee8d9e2e0335efc0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lightningcss-win32-x64-msvc@1.33.0",
+   "name": "lightningcss-win32-x64-msvc",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-win32-x64-msvc@1.33.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "3a5108083c7f5e5d05a92a786ebcbccc59c2bc6a628371a5e200aabaf6301eea892840b5fa7f4d8039e216fa871a632fd5992a0c9ac3a8a292ca44c35fe7a1b8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lightningcss@1.33.0",
+   "name": "lightningcss",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss@1.33.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5a4503ae88ee26cd3192019fdae756c5adf21814713edc54901efd8ba68264b46073b3ccf1f65ef53a2c7cf0dcbc4a5065bb850129c762644b04b51b98b38820"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/locate-path@6.0.0",
+   "name": "locate-path",
+   "version": "6.0.0",
+   "purl": "pkg:npm/locate-path@6.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "88f64ae9e6236f146edee078fd667712c10830914ca80a28a65dd1fb3baad148dc026fcc3ba282c1e0e03df3f77a54f3b6828fdcab67547c539f63470520d553"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lru-cache@11.5.4",
+   "name": "lru-cache",
+   "version": "11.5.4",
+   "purl": "pkg:npm/lru-cache@11.5.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BlueOak-1.0.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "07c9c90938bc26e49a0c1834b4176722657a8f93b60976aa29f763db86530856f28af37c299d99f912f76878f02407cbbad0fd70d9ce6c6e122205b880cb9f8b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lru-cache@5.1.1",
+   "name": "lru-cache",
+   "version": "5.1.1",
+   "purl": "pkg:npm/lru-cache@5.1.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "2a9340450037230bfe8d3034bad51555bae1f8996baf516fd1ee7a186cc014e5cdedd93f16f89a0d6f0b1e62b9d8395c1f858fda7ea023cbcdd5a7ac045828f7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/lz-string@1.5.0",
+   "name": "lz-string",
+   "version": "1.5.0",
+   "purl": "pkg:npm/lz-string@1.5.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "8796e0256a7124db306d4eea0ab574b4829009a4b76e53c3aea296c7e431ceeccbd73194ce28fd5c258bad22ec24fbb9b7e79603fc9c7adcd800ee4838c71601"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/magic-string@1.4.5",
+   "name": "magic-string",
+   "version": "1.4.5",
+   "purl": "pkg:npm/magic-string@1.4.5",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "a0b2c2dbe62f4147c06bebf1a2e7c4ff273589c6fceccf625c846a02847fd84844ffc71bdd217ff868b4736072d41fb9573d9edaf42d52f1e2bb5fbadd99e1fb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/mdn-data@2.27.1",
+   "name": "mdn-data",
+   "version": "2.27.1",
+   "purl": "pkg:npm/mdn-data@2.27.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "CC0-1.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "f58b9b9edddef00d0e2b0c58497ca12f29865b8b02b9f70b1ba55d88375419590f869a8bc65bcfe6f975f7cde0423265deda9baccef7d668da65a3faf00828b1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/min-indent@1.0.1",
+   "name": "min-indent",
+   "version": "1.0.1",
+   "purl": "pkg:npm/min-indent@1.0.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "23d8f0327d3b4b2fc8c0e8f7cd59158a4d894ef8296b29036448a02fa471e8df4b6cccb0c1448cb71113fbb955a032cb7773b7217c09c2fbae9ecf1407f1de02"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/minimatch@11.0.12",
+   "name": "minimatch",
+   "version": "11.0.12",
+   "purl": "pkg:npm/minimatch@11.0.12",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BlueOak-1.0.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "746ca8836f2f8669c0157668bd86758361d16685815e255290d4adb411a43d4ff5bb7dc937b657fe263ec6c5dbac371392415f786f642eb27cf48b8766fa3146"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/minimatch@5.1.9",
+   "name": "minimatch",
+   "version": "5.1.9",
+   "purl": "pkg:npm/minimatch@5.1.9",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "ee8d70100d91c8c3fb22eec635b6bdbdcd11596180089382641257d862568a9d22915fb070eb2056e63db84f023e2c908641854a586e4a464f6af37bbb573617"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/ms@2.1.3",
+   "name": "ms",
+   "version": "2.1.3",
+   "purl": "pkg:npm/ms@2.1.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "e85973b9b4cb646dc9d9afcd542025784863ceae68c601f268253dc985ef70bb2fa1568726afece715c8ebf5d73fab73ed1f7100eb479d23bfb57b45dd645394"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/nanoid@3.3.20",
+   "name": "nanoid",
+   "version": "3.3.20",
+   "purl": "pkg:npm/nanoid@3.3.20",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "b8a760d86dc63422909fd6f260ea716c6aab4f67c63b9291b7927ff1bde9a24f2b4faab119617a871332262118b407fe155c98b83f6145a0ea5f9b8f15827865"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/napi-windows-process-start-time@0.1.0",
+   "name": "napi-windows-process-start-time",
+   "version": "0.1.0",
+   "purl": "pkg:npm/napi-windows-process-start-time@0.1.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "cc7c61ccab0816edde95c877785c3af5611419cefd0c585b7379c3fd610ecd62ffa4514b6515b5dc41e7b8ed1cfb46239dc139b82692f48087c4e05791beaf3f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/natural-compare@1.4.0",
+   "name": "natural-compare",
+   "version": "1.4.0",
+   "purl": "pkg:npm/natural-compare@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "396343f1e8b756d342f61ed5eb4a9f7f7495a1b1ebf7de824f0831b9b832418129836f7487d2746eec8408d3497b19059b9b0e6a38791b5d7a45803573c64c4b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/node-releases@2.0.67",
+   "name": "node-releases",
+   "version": "2.0.67",
+   "purl": "pkg:npm/node-releases@2.0.67",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "aa04994f7f288fe615e2ac8599d3d01064454113f597c6b4c1c70e102adcadd1a5f4a95d665097ac4cfbb8ebe24e188e591d4acaa89061e2eb7fb33dc518b56e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/obug@3.0.0",
+   "name": "obug",
+   "version": "3.0.0",
+   "purl": "pkg:npm/obug@3.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "e6fbc1e7e5bb78fbfea77baac62f91716d570332d6d3f871b77ff85f82dce2a1ee7733a1981881c0e63a0d1a1be169da9c0106bcd70b8c5f8a34eb9fad4a0443"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/openapi-fetch@0.17.0",
+   "name": "openapi-fetch",
+   "version": "0.17.0",
+   "purl": "pkg:npm/openapi-fetch@0.17.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "3ec6d9475c003dc1bdd5e12d84a84df999fdd85307c6ffbf7da1022308d77717d338319219e818bf4b1cd4e973f8760fbca3aea177e9fb4a40d9756dd9c23422"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/openapi-typescript-helpers@0.1.0",
+   "name": "openapi-typescript-helpers",
+   "version": "0.1.0",
+   "purl": "pkg:npm/openapi-typescript-helpers@0.1.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "38a4c63ed8618af2f0fdf1f3e9cdce3ed83bdaf8bceaa68c96a6c9b95276dea3af43ee77bb0d67ec77669091626e5a05ed01230eb0e4cc988e26ea1c90cfe58f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/openapi-typescript@7.13.0",
+   "name": "openapi-typescript",
+   "version": "7.13.0",
+   "purl": "pkg:npm/openapi-typescript@7.13.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "1053f7f7681ca974bb9ed3ef6e10736c5f13c8103e6da218126efdd47cb96248c360a4e793f4e7e4e41e2a6e41219bc98a1a69f19cebe21cf1d08add7b52cd19"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/optionator@0.9.4",
+   "name": "optionator",
+   "version": "0.9.4",
+   "purl": "pkg:npm/optionator@0.9.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "e88a50ee6294c5171934b20e6d1d21cfb971b1aa5248860d649c173c6785d264d5a862852178f50d070ca13db64b744e70bc98febcf43d669667d6b25a669df6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/p-limit@3.1.0",
+   "name": "p-limit",
+   "version": "3.1.0",
+   "purl": "pkg:npm/p-limit@3.1.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "4d839a9ccdf01b0346b193767154d83c0af0e39e319d78f9aa6585d5b12801ce3e714fe897b19587ba1d7af8e9d4534776e1dcdca64c70576ec54e5773ab8945"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/p-locate@5.0.0",
+   "name": "p-locate",
+   "version": "5.0.0",
+   "purl": "pkg:npm/p-locate@5.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "2da363b51594058fbecc1e6713f37071aa0cca548f93e4be647341d53cdd6cc24c9f2e9dca7a401aded7fed97f418ab74c8784ea7c47a696e8d8b1b29ab1b93f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/parse-json@8.3.0",
+   "name": "parse-json",
+   "version": "8.3.0",
+   "purl": "pkg:npm/parse-json@8.3.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c9b886cafb2923e7c0a1141b20f45d7427124d5f7f2ec25b7f47bf4bce552e8c151b3466a247e77a0da4c155bf294e6b397acf49b175a8028f320353aaa44e41"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/parse5@8.1.1",
+   "name": "parse5",
+   "version": "8.1.1",
+   "purl": "pkg:npm/parse5@8.1.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "11c47fe960dc53b6f6377bd04b12802c293d9571ad50c4315e2a34d3c38430113491abeeffb24b7c111e14fce2e379cca950d26c49f74022be04c09cf733bfff"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/path-exists@4.0.0",
+   "name": "path-exists",
+   "version": "4.0.0",
+   "purl": "pkg:npm/path-exists@4.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6a4f50cb943b8d86f65b071ecb9169be0d8aa0073f64884b48b392066466ca03ec1b091556dd1f65ad2aaed333fa6ead2530077d943c167981e0c1b82d6cbbff"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/path-key@3.1.1",
+   "name": "path-key",
+   "version": "3.1.1",
+   "purl": "pkg:npm/path-key@3.1.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "a2399e374a9dfb2d23b3312da18e3caf43deab97703049089423aee90e5fe3595f92cc17b8ab58ae18284e92e7c887079b6e1486ac7ee53aa6d889d2c0b844e9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/picocolors@1.1.1",
+   "name": "picocolors",
+   "version": "1.1.1",
+   "purl": "pkg:npm/picocolors@1.1.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c5c787dac9e1b5be4cf658aa0ec984c39ea57b7efa993664117fe311bfd1c4d1727a036e97b78db250973fd1438ff2dcbb45fc284c8c71e3f69eda5a1eb0c454"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/picomatch@4.0.7",
+   "name": "picomatch",
+   "version": "4.0.7",
+   "purl": "pkg:npm/picomatch@4.0.7",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "a9c26ef3c436216a89b030f9dbd24a31dc069bf76f2275b81ef427470887f49b62849bf318eb1c0ed1c4df1d6904a794393cac43c91598b9c9da426eef285c18"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/playwright-core@1.66.0",
+   "name": "playwright-core",
+   "version": "1.66.0",
+   "purl": "pkg:npm/playwright-core@1.66.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "56302d9afa08d04e6835879ab3b978b153726ebd90d1f5baed82d019d5d0818bc6e185760e2bed48345a2a756e26e45886a13a941b3f31babb0741442eea528c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/pluralize@8.0.0",
+   "name": "pluralize",
+   "version": "8.0.0",
+   "purl": "pkg:npm/pluralize@8.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "35cdc84f9c87cdf9537db8e0a967023e9a3b0da2b2e059e907497fcc2016d1373b8f1022baa4b11dab27b41dc3efcf3b2d2ac0f7790327d217a2fc49631c8b08"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/postcss@8.5.34",
+   "name": "postcss",
+   "version": "8.5.34",
+   "purl": "pkg:npm/postcss@8.5.34",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "3f54338f45d766331d6bbe02eea8959c11bdd1428d6f235400e7904415bc5fadd1b08315e7b81ebd1aa39e410b770b59fd2dbfb90164b09866c2e37cc5284b3f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/prelude-ls@1.2.1",
+   "name": "prelude-ls",
+   "version": "1.2.1",
+   "purl": "pkg:npm/prelude-ls@1.2.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "be47033eb459a354192db9f944b18fa60fd698843ae6aa165a170629ffdbe5ea659246ab5f49bdcfca6909ab789a53aa52c5a9c8db9880edd5472ad81d2cd7e6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/prettier@3.10.2",
+   "name": "prettier",
+   "version": "3.10.2",
+   "purl": "pkg:npm/prettier@3.10.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "55018814e0b424d60bbdf4f9efe4eb7bdc2f829735363c7425c9d30f0443e8815018f4df3cc821be2d80ee04b06bf2347a62932b82a9048378996607c820cd0d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/pretty-format@27.5.1",
+   "name": "pretty-format",
+   "version": "27.5.1",
+   "purl": "pkg:npm/pretty-format@27.5.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "41bd60cb93ab3f9fb30dfd81be7cdd9778ec4dfd6a5d531acdbbc2a0a86d2aa56ce3f60ae28cd7e2029024957235ef9c6a334f9f42a80b4302dc552668758499"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/punycode@2.3.1",
+   "name": "punycode",
+   "version": "2.3.1",
+   "purl": "pkg:npm/punycode@2.3.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "bd8b7b503d54f5683ad77f2c84bb4b3af740bbef03b02fe2945b44547707fb0c9d712a4d136d007d239db9fe8c91115a84be4563b5f5a14ee7295645b5fabc16"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/qified@0.10.1",
+   "name": "qified",
+   "version": "0.10.1",
+   "purl": "pkg:npm/qified@0.10.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "f8ec328208bd2314f578f28669f708f3bb9b4a6c6897ab26c09f910070d0971f7ef5c3f01560e22851423ee5a1afd8a09e51a967dbc340bc3aecde1d71354510"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/react-dom@19.3.1",
+   "name": "react-dom",
+   "version": "19.3.1",
+   "purl": "pkg:npm/react-dom@19.3.1",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6346c0473e77961102d4d302012b34fe3f9f681ff3aaddd1f21a6f8357bcfbad59549e142f451d0b87016d77d931c22e86b7e07882d32def9978109abd03ed29"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/react-is@17.0.2",
+   "name": "react-is",
+   "version": "17.0.2",
+   "purl": "pkg:npm/react-is@17.0.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c361accae90beb62099e569f7ff9d17a03d047de02fd75da9af3169921d1278cbb4ecff8a1c1919931ef3acf0f484ea90777563ab0ff9ee7ae539b1db81b10e3"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/react-router@8.5.3",
+   "name": "react-router",
+   "version": "8.5.3",
+   "purl": "pkg:npm/react-router@8.5.3",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "a0f6033051f8085789f27d9d2af2873c00726108448a4baf51fe8eaee34cbb182bab686f667ee3cf470efc87455bffc41f56bf55cc22f38bf8d3907643f8314f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/react@19.3.1",
+   "name": "react",
+   "version": "19.3.1",
+   "purl": "pkg:npm/react@19.3.1",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "40d85676dee7ae05565901b9f10b86b004778efdc76dee266f8bf3ef0d9cb271dabdc89926075ad423cd6a5745e9e571bfdd2e7778d45e92a51cbebd80edfccb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/redent@3.0.0",
+   "name": "redent",
+   "version": "3.0.0",
+   "purl": "pkg:npm/redent@3.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "ead0c0f20f7c59ed337741af55e313f5aac43a74f0f6a334dcbf5c2576828eb8a9d4e3bbeb844304b05fac1e1cc333460e3e4e0398a8ca60bd1a48b381624352"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/require-from-string@2.0.2",
+   "name": "require-from-string",
+   "version": "2.0.2",
+   "purl": "pkg:npm/require-from-string@2.0.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5dfd2759ee91b1ece214cbbe029f5b8a251b9a996ae92f7fa7eef0ed85cffc904786b5030d48706bebc0372b9bbaa7d9593bde53ffc36151ac0c6ed128bfef13"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/rolldown@1.4.0",
+   "name": "rolldown",
+   "version": "1.4.0",
+   "purl": "pkg:npm/rolldown@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "4daf2c98b76d855a616fa666972bf8622b2a0e22180c46c1ab562b79d38a29e676062036d2240d7571f63b1ea4f32d20faca87dc93aee3aaef9da5363263bc9d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/saxes@6.0.0",
+   "name": "saxes",
+   "version": "6.0.0",
+   "purl": "pkg:npm/saxes@6.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c4083b48e9c486b9b9cc8de9b8e38acb2d4e31c32520965834963bc4b0704b37b452384f2e759f8f6185d84a53d239b368928858a1cbb1a4926a37f7e5b7189c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/scheduler@0.28.0",
+   "name": "scheduler",
+   "version": "0.28.0",
+   "purl": "pkg:npm/scheduler@0.28.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "8eea2b7c2988908c3cb53fa9e415d29ba3c98d017fc9c11898acb3511088b7f45a64884bf8fba56d0f58bb6cf51dd3890dda834e5c40d7ec4a0661d726c73303"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/semver@6.3.2",
+   "name": "semver",
+   "version": "6.3.2",
+   "purl": "pkg:npm/semver@6.3.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "198ac2003c29bbac95e4e02f721910dbb679c3033158010c83934d5a3c8787fe436e8145a9b75bbd8348bd9a2e429c57c9e30fa133a1d2f74f60a95fd19b3075"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/semver@7.8.6",
+   "name": "semver",
+   "version": "7.8.6",
+   "purl": "pkg:npm/semver@7.8.6",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/shebang-command@2.0.0",
+   "name": "shebang-command",
+   "version": "2.0.0",
+   "purl": "pkg:npm/shebang-command@2.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "907c6bdb366962d766acdd6a0e3aeb5ff675ad1d641bc0f1fa09292b51b87979af5ecc26704d614d6056614ce5ada630d7fc99a7a62e0d8efb62dbdb3747660c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/shebang-regex@3.0.0",
+   "name": "shebang-regex",
+   "version": "3.0.0",
+   "purl": "pkg:npm/shebang-regex@3.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "efef9d161b5cc77df9dee05aabc0c347836ec417ad0730bb6503a19934089c711de9b4ab5dd884cb30af1b4ed9e3851874b4a1594c97b7933fca1cfc7a471bd4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/source-map-js@1.3.0",
+   "name": "source-map-js",
+   "version": "1.3.0",
+   "purl": "pkg:npm/source-map-js@1.3.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "a5d5157c859c2b490280af37d626ea9190dc2fb23dce58e33aed134059c0f9f890eb2d4262a601ed19133871cee39146320e4ffccbe4ffee13a10ee001800be5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/std-env@4.3.0",
+   "name": "std-env",
+   "version": "4.3.0",
+   "purl": "pkg:npm/std-env@4.3.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "3ad53f1204359089b92b0a90a410ba644317ad946e8b5d70f3381f4d6a7c71d3bd07c39a3ec6c0f1b4c73b63fe1cda3556551318c541c0f87276eea9a1e5e26a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/strip-indent@3.0.0",
+   "name": "strip-indent",
+   "version": "3.0.0",
+   "purl": "pkg:npm/strip-indent@3.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "95a2536b725bf95429682e83b1e1e117b75756a1d37c93c24436846e277f76b3a1822b60624bbf95eb4c52a397168595d3320851b8e9747dadfad623e1b40c45"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/supports-color@10.2.2",
+   "name": "supports-color",
+   "version": "10.2.2",
+   "purl": "pkg:npm/supports-color@10.2.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "492fa3c78e461754238045d0c78349655f489aa98ed8d3f3e4536c207aec0e387662c1e76b0a5a9fb48d435a3c36e86b6c7672f4066122809488279a5bf0bcd2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/symbol-tree@3.2.4",
+   "name": "symbol-tree",
+   "version": "3.2.4",
+   "purl": "pkg:npm/symbol-tree@3.2.4",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "f50364e4ac0317e06fcfe3f239b9264988c8e64b15518b635bb014db6af634a71f2c9717a7dea1903594dfe5e774eb146fe010f5085fcdf093d8ef823564f94f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/tinybench@6.2.5",
+   "name": "tinybench",
+   "version": "6.2.5",
+   "purl": "pkg:npm/tinybench@6.2.5",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6fff0644c76763872a91f08bc9a1694c622fd6ac1f8b7a13d2659a7a9c13fbee99fd9ad87a135f659d890ca54b28684da04912dc8201d442ed093d174b90ed38"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/tinyexec@1.5.1",
+   "name": "tinyexec",
+   "version": "1.5.1",
+   "purl": "pkg:npm/tinyexec@1.5.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "9dc55572125e05c2cc48dcc0e7db69f24c7667a298a10c4c7b1cf05b104003935cb4f04dda22710257d10202060279d309ebd8dcc3ced0c03668f134ef42d87f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/tinyglobby@0.2.17",
+   "name": "tinyglobby",
+   "version": "0.2.17",
+   "purl": "pkg:npm/tinyglobby@0.2.17",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "c1747f758a5ca8a99f5a911d66388a24ec023459dd0f40cc9eb5bf7188d51adb449017d581c2c51e836b963e3b9a339589cf72c8dbbae5a96c805e0d4324dada"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/tldts-core@7.6.6",
+   "name": "tldts-core",
+   "version": "7.6.6",
+   "purl": "pkg:npm/tldts-core@7.6.6",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "59c804b9849463d795b661b150115a2a24ec8da8147199f224940c70ff1d6feb388d522dbe222beb149c1285c762b9dc391bde3e45a9fb5af68c8353009fefe2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/tldts@7.6.6",
+   "name": "tldts",
+   "version": "7.6.6",
+   "purl": "pkg:npm/tldts@7.6.6",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "69dbf5808329f615ccd4b0d4daa4953cdbd4e34b0e45b737185ab137c73273f748a842323b20ab754bbfad346d9da8ea6c826d38772aed3a39ae866f33298ac7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/tough-cookie@6.1.0",
+   "name": "tough-cookie",
+   "version": "6.1.0",
+   "purl": "pkg:npm/tough-cookie@6.1.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "153c5cf2ef0a976b73d0b6add6ef24b2f732f1bc0747210c6b0c135b26e8e7526a682e8eed2bdfba100a83e2dde95ab221ed9044907363d1c0ef2d96c85453db"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/tr46@6.0.0",
+   "name": "tr46",
+   "version": "6.0.0",
+   "purl": "pkg:npm/tr46@6.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6cb54c2cfb6cb6567888c407a451d347b1801a3da3c62f03834b3687631a7c0138b92585f7c142ff7328994e7589000c7fcfea0d46ca59fe46c6ebef55c5c487"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/ts-api-utils@2.5.0",
+   "name": "ts-api-utils",
+   "version": "2.5.0",
+   "purl": "pkg:npm/ts-api-utils@2.5.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "389fe26f184f96aacc33452234727fd02290928285db8dff0049a996ddeaa518245bc546ec87ce4b8d61ed5f138c84ea741c87ceb8dc4bfdac8becb894887c34"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/type-check@0.4.0",
+   "name": "type-check",
+   "version": "0.4.0",
+   "purl": "pkg:npm/type-check@0.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5e5794a1cf6ec065ea8d6c176944d9026ccc705679f39f10036befc7552be7121c8b15c83fef0b9c50e0469954df4bacead7aa765b2415fbbe69ee0aefd3a87b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/type-fest@4.41.0",
+   "name": "type-fest",
+   "version": "4.41.0",
+   "purl": "pkg:npm/type-fest@4.41.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "expression": "MIT OR CC0-1.0"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "4de4d243a1f9607be9a95c0145c9cb0c20670ce1d662eec8bc66c74fa37c00eca672bf4f2468dcd464ed896653620d0d0a0630be761612454285002bf5b8dfc0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/typescript-eslint@8.75.0",
+   "name": "typescript-eslint",
+   "version": "8.75.0",
+   "purl": "pkg:npm/typescript-eslint@8.75.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "efc5c55ea94106ac554c879a186c786d16a1d4c47b73e40ea1f1f03186dbeecb6abbcd64d59374e5ef7f8c5e8ba1c24eefd8986e1f2898989e572c9b5db626cd"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/typescript@5.9.3",
+   "name": "typescript",
+   "version": "5.9.3",
+   "purl": "pkg:npm/typescript@5.9.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "8e5d6f6733c38a72ebf5e52ddc9feded5e8580d130f508ef04f772b33f4a7d00c3e357d0ac2d98e2f290762694a454f86d795bd511e12e9a7cc2d9ba3394e04b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/undici-types@7.24.6",
+   "name": "undici-types",
+   "version": "7.24.6",
+   "purl": "pkg:npm/undici-types@7.24.6",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "591356fac2608f9381378ff42691c5aadab38696e75741ae07e3a8cc0f6008bedaf7ddd2994fb5241642ccb37162c6cc7c87832fe953b29843e6337937e9f4ce"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/undici@7.30.5",
+   "name": "undici",
+   "version": "7.30.5",
+   "purl": "pkg:npm/undici@7.30.5",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "8b743bcf2a95faa3b0552594b482ebd265d342dd2851ebc5a1b6f208a890d8c64a818b9f6de978f91b5d4dc7ef16df3d83490868b913cee62c35936b50d9f01c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/update-browserslist-db@1.4.0",
+   "name": "update-browserslist-db",
+   "version": "1.4.0",
+   "purl": "pkg:npm/update-browserslist-db@1.4.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "58f26e3a78c8f4558372de1f07e7a3e0ccfca292dac39083719dade38b45674bc8415616cc18564779a48b1b948ff03bfaf63857df80a4e6766182f0760ab8eb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/uri-js-replace@1.0.3",
+   "name": "uri-js-replace",
+   "version": "1.0.3",
+   "purl": "pkg:npm/uri-js-replace@1.0.3",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "30cbd53ef5a8ec8f271d7d909f7f9c8e2e183c0bc4a812a306852ab7b67446913984b743a512ea68d7c9b53c1fe7a9b8d0442dd9f25fa6d9eb41d2f62d747df4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/uri-js@4.4.1",
+   "name": "uri-js",
+   "version": "4.4.1",
+   "purl": "pkg:npm/uri-js@4.4.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "eeb294cb2df7435c9cf7ca50d430262edc17d74f45ed321f5a55b561da3c5a5d628b549e1e279e8741c77cf78bd9f3172bacf4b3c79c2acf5fac2b8b26f9dd06"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/vite@8.4.2",
+   "name": "vite",
+   "version": "8.4.2",
+   "purl": "pkg:npm/vite@8.4.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "7787421ef7f02022a020c86333fcfb8de0dc9346fc8bf5b1fa05d728d3de27f9168b0b2c77c6f47ae1d5495d405cf25f9d3fd671321ac6cb9e5817a67b1529cf"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/vitest@5.1.2",
+   "name": "vitest",
+   "version": "5.1.2",
+   "purl": "pkg:npm/vitest@5.1.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "5486b6c17576d3c5ab69751bcc7f9d414ac6705a4fb9a89103c1e58574bc47afeccbd7329f0e8e32a1a3f1f980947d61a2dee1b930ad594135e3e15d5d4dde2f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/w3c-xmlserializer@5.0.0",
+   "name": "w3c-xmlserializer",
+   "version": "5.0.0",
+   "purl": "pkg:npm/w3c-xmlserializer@5.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "a3caa086523c3591d4d652cfae98b6f94abb69b8781863e96003656a5cd6c725ad789382b2bfcffa83c1038f5338bbb915364ee1ddc5f4c9d625f88ca3806498"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/webidl-conversions@8.0.1",
+   "name": "webidl-conversions",
+   "version": "8.0.1",
+   "purl": "pkg:npm/webidl-conversions@8.0.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "04c84b0ff4b0f866c90b6d42fd48326995f8d673edf1b51383e8d6c837a0edeed8378c4e334e583d221771e0029d756dab2130fcb30295440cb4c67e3c61a9a9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/whatwg-mimetype@5.0.0",
+   "name": "whatwg-mimetype",
+   "version": "5.0.0",
+   "purl": "pkg:npm/whatwg-mimetype@5.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "b1770d707382e75b8f185d0ffc3e0d56dae48d25367cdb26f62a20e19bd926c2f7ae3a030335d98649b6316b75cbe3d476080a01856830021872cefcc09e750b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/whatwg-url@16.0.1",
+   "name": "whatwg-url",
+   "version": "16.0.1",
+   "purl": "pkg:npm/whatwg-url@16.0.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "d6da38cd70719971d5dc8892484227aeb78896ed36bd43afae1c49247e6f731613043031e7572a66229dc93c6579c74a3528e3f04731181c4d7fa560fbde3983"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/which@2.0.2",
+   "name": "which",
+   "version": "2.0.2",
+   "purl": "pkg:npm/which@2.0.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "04b2374e5d535b73ef97bd25df2ab763ae22f9ac29c17aac181616924a8cb676d782b303fb28fbae15b492e103c7325a6171a3116e6881aa4a34c10a34c8e26c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/why-is-node-running@3.2.1",
+   "name": "why-is-node-running",
+   "version": "3.2.1",
+   "purl": "pkg:npm/why-is-node-running@3.2.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "4dbd85521078bd4b064257d2aae40b62402992e3c01505c6173c562871ee995cf674af97d51526fc79c80f8f937c819827591373039a0a4fdbb9808426be988d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/word-wrap@1.2.5",
+   "name": "word-wrap",
+   "version": "1.2.5",
+   "purl": "pkg:npm/word-wrap@1.2.5",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "04ddb607979a30c23d50cb63ac677983978260fa423c3532d052576d8b1a4f9cd8c6314e7244b9dd2403137a56915a16a475d56f706b61c10de13c1ae7907970"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/xml-name-validator@5.0.0",
+   "name": "xml-name-validator",
+   "version": "5.0.0",
+   "purl": "pkg:npm/xml-name-validator@5.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "12f18af042770e16877db465113396012e693bd31921379ab87289c9bf30c9a8d47d051e9e4220d8cbcb0d36784ff4e021c9b71d4d1314181659ba00677d141e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/xmlchars@2.2.0",
+   "name": "xmlchars",
+   "version": "2.2.0",
+   "purl": "pkg:npm/xmlchars@2.2.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "2599c328af01d11083c3ce0535d0c022964af89b89c3eb3b2f3f2792c23b488b94dd45c926c954b61b22fae5815183b03c5c16ed6ecf44b45f50aa718ed8c50b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/yallist@3.1.1",
+   "name": "yallist",
+   "version": "3.1.1",
+   "purl": "pkg:npm/yallist@3.1.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "6b850641a58f1f9f663975189c01b67b09dc412e22e05e374efdc9a0033eb365430264bd36c2bc1a90cc2eb0873e4b054fb8772ba4cea14367da96fb4685f1e2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/yaml-ast-parser@0.0.43",
+   "name": "yaml-ast-parser",
+   "version": "0.0.43",
+   "purl": "pkg:npm/yaml-ast-parser@0.0.43",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "d8f4c8354c2c46a49dfacf17c4a689590954b84307250c84ba1d9e7416d6f0a349cf44893f05120f6cd15aa7b314474dec8cc081eb981c550217ba3ccd1759d0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/yargs-parser@21.1.1",
+   "name": "yargs-parser",
+   "version": "21.1.1",
+   "purl": "pkg:npm/yargs-parser@21.1.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "b55a6c256ec376379c0221696c80757b7ab1210b04e8da0f739fde4ddadb6c80b88742d5b16867a1ade0fa6d87725048ba31f3b31678549540f8652e736fcb07"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/yocto-queue@0.1.0",
+   "name": "yocto-queue",
+   "version": "0.1.0",
+   "purl": "pkg:npm/yocto-queue@0.1.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "ad592cbec9cd09d27fa2119ceb180fc3237c7a1782c6c88b33c9b1b84fedfe6395a897b03ee3b59a22e94c74224604ca08b7b12f831e00555a82db3b1e6359d9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/zod-validation-error@4.0.2",
+   "name": "zod-validation-error",
+   "version": "4.0.2",
+   "purl": "pkg:npm/zod-validation-error@4.0.2",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "43afe764b7ba8f1b94f34a9bff8b89e2de6fd95119e389734233c385824dced450e30c9673a545dc3dca6ff7c0b8f7ad6509e14b78676a309ff42b167ac8212d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/zod@4.6.7",
+   "name": "zod",
+   "version": "4.6.7",
+   "purl": "pkg:npm/zod@4.6.7",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-512",
+     "content": "83c5b60f6914e9af2e9ed734e777d7d6e5412b333bcaa0315bfdf3c24f37fba472176f9228eb95f9cd30043854c335753da19aa66647fab99c5333dffb7086c2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/alembic@1.20.1",
+   "name": "alembic",
+   "version": "1.20.1",
+   "purl": "pkg:pypi/alembic@1.20.1",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/annotated-doc@0.0.7",
+   "name": "annotated-doc",
+   "version": "0.0.7",
+   "purl": "pkg:pypi/annotated-doc@0.0.7",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+   "name": "annotated-types",
+   "version": "0.8.0",
+   "purl": "pkg:pypi/annotated-types@0.8.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/anthropic@2.24.0",
+   "name": "anthropic",
+   "version": "2.24.0",
+   "purl": "pkg:pypi/anthropic@2.24.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/anyio@4.16.0",
+   "name": "anyio",
+   "version": "4.16.0",
+   "purl": "pkg:pypi/anyio@4.16.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/argon2-cffi-bindings@26.2.0",
+   "name": "argon2-cffi-bindings",
+   "version": "26.2.0",
+   "purl": "pkg:pypi/argon2-cffi-bindings@26.2.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/argon2-cffi@25.1.0",
+   "name": "argon2-cffi",
+   "version": "25.1.0",
+   "purl": "pkg:pypi/argon2-cffi@25.1.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/asgiref@3.13.0",
+   "name": "asgiref",
+   "version": "3.13.0",
+   "purl": "pkg:pypi/asgiref@3.13.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/ast-serialize@0.13.1",
+   "name": "ast-serialize",
+   "version": "0.13.1",
+   "purl": "pkg:pypi/ast-serialize@0.13.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/attrs@26.1.0",
+   "name": "attrs",
+   "version": "26.1.0",
+   "purl": "pkg:pypi/attrs@26.1.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/certifi@2026.11.20",
+   "name": "certifi",
+   "version": "2026.11.20",
+   "purl": "pkg:pypi/certifi@2026.11.20",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/cffi@2.1.1",
+   "name": "cffi",
+   "version": "2.1.1",
+   "purl": "pkg:pypi/cffi@2.1.1",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT-0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/click@8.5.1",
+   "name": "click",
+   "version": "8.5.1",
+   "purl": "pkg:pypi/click@8.5.1",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/colorama@0.4.6",
+   "name": "colorama",
+   "version": "0.4.6",
+   "purl": "pkg:pypi/colorama@0.4.6",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/croniter@7.0.0",
+   "name": "croniter",
+   "version": "7.0.0",
+   "purl": "pkg:pypi/croniter@7.0.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/docstring-parser@0.18.0",
+   "name": "docstring-parser",
+   "version": "0.18.0",
+   "purl": "pkg:pypi/docstring-parser@0.18.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/fastapi@0.168.1",
+   "name": "fastapi",
+   "version": "0.168.1",
+   "purl": "pkg:pypi/fastapi@0.168.1",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/h11@0.16.0",
+   "name": "h11",
+   "version": "0.16.0",
+   "purl": "pkg:pypi/h11@0.16.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/httpcore2@2.18.1",
+   "name": "httpcore2",
+   "version": "2.18.1",
+   "purl": "pkg:pypi/httpcore2@2.18.1",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/httpcore@1.0.9",
+   "name": "httpcore",
+   "version": "1.0.9",
+   "purl": "pkg:pypi/httpcore@1.0.9",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/httpx2@2.18.1",
+   "name": "httpx2",
+   "version": "2.18.1",
+   "purl": "pkg:pypi/httpx2@2.18.1",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/httpx@0.29.0",
+   "name": "httpx",
+   "version": "0.29.0",
+   "purl": "pkg:pypi/httpx@0.29.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/idna@3.22",
+   "name": "idna",
+   "version": "3.22",
+   "purl": "pkg:pypi/idna@3.22",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/iniconfig@2.3.1",
+   "name": "iniconfig",
+   "version": "2.3.1",
+   "purl": "pkg:pypi/iniconfig@2.3.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/jiter@0.21.0",
+   "name": "jiter",
+   "version": "0.21.0",
+   "purl": "pkg:pypi/jiter@0.21.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/librt@0.17.0",
+   "name": "librt",
+   "version": "0.17.0",
+   "purl": "pkg:pypi/librt@0.17.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/mako@1.4.3",
+   "name": "mako",
+   "version": "1.4.3",
+   "purl": "pkg:pypi/mako@1.4.3",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/markupsafe@3.0.4",
+   "name": "markupsafe",
+   "version": "3.0.4",
+   "purl": "pkg:pypi/markupsafe@3.0.4",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/mypy-extensions@1.2.0",
+   "name": "mypy-extensions",
+   "version": "1.2.0",
+   "purl": "pkg:pypi/mypy-extensions@1.2.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/mypy@2.4.1",
+   "name": "mypy",
+   "version": "2.4.1",
+   "purl": "pkg:pypi/mypy@2.4.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/opentelemetry-api@1.46.1",
+   "name": "opentelemetry-api",
+   "version": "1.46.1",
+   "purl": "pkg:pypi/opentelemetry-api@1.46.1",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/packaging@26.4",
+   "name": "packaging",
+   "version": "26.4",
+   "purl": "pkg:pypi/packaging@26.4",
+   "scope": "required",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR BSD-2-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/pathspec@1.1.1",
+   "name": "pathspec",
+   "version": "1.1.1",
+   "purl": "pkg:pypi/pathspec@1.1.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/pip@26.3.1",
+   "name": "pip",
+   "version": "26.3.1",
+   "purl": "pkg:pypi/pip@26.3.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/pluggy@1.7.0",
+   "name": "pluggy",
+   "version": "1.7.0",
+   "purl": "pkg:pypi/pluggy@1.7.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/procrastinate@3.12.0",
+   "name": "procrastinate",
+   "version": "3.12.0",
+   "purl": "pkg:pypi/procrastinate@3.12.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/psycopg-binary@3.3.10",
+   "name": "psycopg-binary",
+   "version": "3.3.10",
+   "purl": "pkg:pypi/psycopg-binary@3.3.10",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "LGPL-3.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/psycopg-pool@3.3.4",
+   "name": "psycopg-pool",
+   "version": "3.3.4",
+   "purl": "pkg:pypi/psycopg-pool@3.3.4",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "LGPL-3.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/psycopg@3.3.10",
+   "name": "psycopg",
+   "version": "3.3.10",
+   "purl": "pkg:pypi/psycopg@3.3.10",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "LGPL-3.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/pwdlib@0.4.2",
+   "name": "pwdlib",
+   "version": "0.4.2",
+   "purl": "pkg:pypi/pwdlib@0.4.2",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/pycparser@3.12",
+   "name": "pycparser",
+   "version": "3.12",
+   "purl": "pkg:pypi/pycparser@3.12",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/pydantic-core@2.50.5",
+   "name": "pydantic-core",
+   "version": "2.50.5",
+   "purl": "pkg:pypi/pydantic-core@2.50.5",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/pydantic-settings@2.16.4",
+   "name": "pydantic-settings",
+   "version": "2.16.4",
+   "purl": "pkg:pypi/pydantic-settings@2.16.4",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/pydantic@2.14.4",
+   "name": "pydantic",
+   "version": "2.14.4",
+   "purl": "pkg:pypi/pydantic@2.14.4",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/pygments@2.21.0",
+   "name": "pygments",
+   "version": "2.21.0",
+   "purl": "pkg:pypi/pygments@2.21.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/pytest@9.2.0",
+   "name": "pytest",
+   "version": "9.2.0",
+   "purl": "pkg:pypi/pytest@9.2.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/python-dateutil@4.0.0",
+   "name": "python-dateutil",
+   "version": "4.0.0",
+   "purl": "pkg:pypi/python-dateutil@4.0.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/python-dotenv@1.2.4",
+   "name": "python-dotenv",
+   "version": "1.2.4",
+   "purl": "pkg:pypi/python-dotenv@1.2.4",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/pyyaml@6.0.4",
+   "name": "pyyaml",
+   "version": "6.0.4",
+   "purl": "pkg:pypi/pyyaml@6.0.4",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/ruff@0.17.7",
+   "name": "ruff",
+   "version": "0.17.7",
+   "purl": "pkg:pypi/ruff@0.17.7",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/setuptools@84.2.1",
+   "name": "setuptools",
+   "version": "84.2.1",
+   "purl": "pkg:pypi/setuptools@84.2.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/sniffio@1.3.1",
+   "name": "sniffio",
+   "version": "1.3.1",
+   "purl": "pkg:pypi/sniffio@1.3.1",
+   "scope": "required",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/sqlalchemy@2.1.10",
+   "name": "sqlalchemy",
+   "version": "2.1.10",
+   "purl": "pkg:pypi/sqlalchemy@2.1.10",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/starlette@1.10.0",
+   "name": "starlette",
+   "version": "1.10.0",
+   "purl": "pkg:pypi/starlette@1.10.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/truststore@0.10.5",
+   "name": "truststore",
+   "version": "0.10.5",
+   "purl": "pkg:pypi/truststore@0.10.5",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/types-pyyaml@6.0.12.20261206",
+   "name": "types-pyyaml",
+   "version": "6.0.12.20261206",
+   "purl": "pkg:pypi/types-pyyaml@6.0.12.20261206",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+   "name": "typing-extensions",
+   "version": "4.16.0",
+   "purl": "pkg:pypi/typing-extensions@4.16.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "PSF-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/typing-inspection@0.4.5",
+   "name": "typing-inspection",
+   "version": "0.4.5",
+   "purl": "pkg:pypi/typing-inspection@0.4.5",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/tzdata@2026.6",
+   "name": "tzdata",
+   "version": "2026.6",
+   "purl": "pkg:pypi/tzdata@2026.6",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/uvicorn@0.57.0",
+   "name": "uvicorn",
+   "version": "0.57.0",
+   "purl": "pkg:pypi/uvicorn@0.57.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  }
+ ]
+}

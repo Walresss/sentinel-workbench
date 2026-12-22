@@ -1,0 +1,1 @@
+{"success": false, "error": "Invalid compilation: \nParserError: ParserError: Expected primary expression.\n --> A.sol:1:47:\n  |\n1 | pragma solidity 0.8.30; contract A { uint x = ; }\n  |                                               ^\n\n\n", "results": {}}

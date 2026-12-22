@@ -1,0 +1,21 @@
+name: Something does not work
+description: An error in Sentinel itself. Not for weaknesses in contracts of other projects.
+body:
+  - type: markdown
+    attributes:
+      value: "A security problem? Please use **Security → Report a vulnerability** instead. Remove passwords, keys and private source before you paste anything."
+  - type: textarea
+    id: what
+    attributes: { label: "What happened, and what did you expect?" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to see it again }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: "Version of Sentinel (commit) and of Windows" }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes: { label: "Message or log (folder `logs` or `install.log` in the data folder)", render: text }

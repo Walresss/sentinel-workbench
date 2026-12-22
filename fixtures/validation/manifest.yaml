@@ -1,0 +1,167 @@
+# Owned demonstration fixtures of the validation engine (ADR-041).
+#
+# Every contract here was written for this repository; none is a copy of, or stands for, a deployed contract.
+# Each weakness has a vulnerable and a safe variant that run against the same test file: the claim must be shown on the
+# first and must not be shown on the second (regression). A changed file without a changed hash stops the engine.
+# expected_result is what the authors expected before the first run. Real runs agree (ADR-045, tests/test_real_tools.py).
+schema_version: 1
+licence: MIT
+compiler_version: "0.8.30"
+evm_version: cancun
+fixtures:
+  - id: reentrancy-vulnerable
+    title: "External call before the balance is cleared"
+    variant: vulnerable
+    category: reentrancy
+    taxonomy_refs: [SWC-107, CWE-841]
+    statement: "a depositor can withdraw more than it deposited by calling withdraw again from its receive function"
+    preconditions:
+      - "the vault holds another user's deposit"
+      - "the caller is a contract with a receive function"
+    expected_result: REPRODUCED_LOCALLY
+    files:
+      - {path: src/Vault.sol, source: vault/Vulnerable.sol, sha256: 2ede427c7da84d0f92d4ce910ee2d435ac3ac902037524bfd34c9bdad3868159}
+      - {path: test/Claim.t.sol, source: vault/Claim.t.sol, sha256: 67d44160fb0fa4af4529738d1f72073bac2d203ee0730983da2177f8d3cd79e9}
+  - id: reentrancy-safe
+    title: "External call before the balance is cleared"
+    variant: safe
+    category: reentrancy
+    taxonomy_refs: [SWC-107, CWE-841]
+    statement: "a depositor can withdraw more than it deposited by calling withdraw again from its receive function"
+    preconditions:
+      - "the vault holds another user's deposit"
+      - "the caller is a contract with a receive function"
+    expected_result: NOT_REPRODUCED
+    files:
+      - {path: src/Vault.sol, source: vault/Safe.sol, sha256: 18975ccfdc77c80f74fe3ce81940eeefefa8ed8157b118d3c08869d95162c1b2}
+      - {path: test/Claim.t.sol, source: vault/Claim.t.sol, sha256: 67d44160fb0fa4af4529738d1f72073bac2d203ee0730983da2177f8d3cd79e9}
+  - id: access-control-vulnerable
+    title: "Configuration function without a caller check"
+    variant: vulnerable
+    category: access-control
+    taxonomy_refs: [SWC-105, CWE-284]
+    statement: "an address that is not the owner can change the fee"
+    preconditions:
+      - "the contract is deployed by its owner"
+      - "the caller is a different address than the owner"
+    expected_result: REPRODUCED_LOCALLY
+    files:
+      - {path: src/FeeSettings.sol, source: fee_settings/Vulnerable.sol, sha256: 377a6964c9100a6af9c38a3af2eca0e5b2d8c88845ea2d62638cc3021120f78c}
+      - {path: test/Claim.t.sol, source: fee_settings/Claim.t.sol, sha256: f421e2aed7fee04f4cf0240a53faa32d4c148a81e9c2951e9146faac57390bef}
+  - id: access-control-safe
+    title: "Configuration function without a caller check"
+    variant: safe
+    category: access-control
+    taxonomy_refs: [SWC-105, CWE-284]
+    statement: "an address that is not the owner can change the fee"
+    preconditions:
+      - "the contract is deployed by its owner"
+      - "the caller is a different address than the owner"
+    expected_result: NOT_REPRODUCED
+    files:
+      - {path: src/FeeSettings.sol, source: fee_settings/Safe.sol, sha256: 3b0a455448d3985e12e21f0f99e5c2bbe8fe197528f99fa885cede7fbf1f7f40}
+      - {path: test/Claim.t.sol, source: fee_settings/Claim.t.sol, sha256: f421e2aed7fee04f4cf0240a53faa32d4c148a81e9c2951e9146faac57390bef}
+  - id: tx-origin-vulnerable
+    title: "Authorization by tx.origin"
+    variant: vulnerable
+    category: access-control
+    taxonomy_refs: [SWC-115, CWE-477]
+    statement: "a contract that the owner is lured into calling can spend from the owner's wallet"
+    preconditions:
+      - "the wallet is funded"
+      - "the owner sends a transaction to the attacker's contract"
+    expected_result: REPRODUCED_LOCALLY
+    files:
+      - {path: src/Wallet.sol, source: wallet/Vulnerable.sol, sha256: 55cd1d00562fe73c710312ae5dc4fc7c1891ccf177624f2100e93700849d2894}
+      - {path: test/Claim.t.sol, source: wallet/Claim.t.sol, sha256: d5ca998544c4a030f898dca784413d8fbbe0bee3d46804d40c03f3f35402ee54}
+  - id: tx-origin-safe
+    title: "Authorization by tx.origin"
+    variant: safe
+    category: access-control
+    taxonomy_refs: [SWC-115, CWE-477]
+    statement: "a contract that the owner is lured into calling can spend from the owner's wallet"
+    preconditions:
+      - "the wallet is funded"
+      - "the owner sends a transaction to the attacker's contract"
+    expected_result: NOT_REPRODUCED
+    files:
+      - {path: src/Wallet.sol, source: wallet/Safe.sol, sha256: 334cc99768f64d983183f32fb4b871211f9376c8babb78edf80648c3dfdd20d6}
+      - {path: test/Claim.t.sol, source: wallet/Claim.t.sol, sha256: d5ca998544c4a030f898dca784413d8fbbe0bee3d46804d40c03f3f35402ee54}
+  - id: fee-unit-vulnerable
+    title: "Fee computed from an amount in another coin"
+    variant: vulnerable
+    category: unit-mismatch
+    taxonomy_refs: [CWE-682]
+    statement: "a trader who asks for an exact amount of tokens is charged a fee of thousands of times the price"
+    preconditions:
+      - "the trade is the first of its block"
+      - "the trader names the amount to receive, not the amount to pay"
+    expected_result: REPRODUCED_LOCALLY
+    files:
+      - {path: src/BlockFeeMarket.sol, source: block_fee/Vulnerable.sol, sha256: 89a0cdde331ec7b80029e399df421bc4710d4410e576f35db2648321a77a3e4b}
+      - {path: test/Claim.t.sol, source: block_fee/Overcharge.t.sol, sha256: 0b59cc8cae067a01094d086fd4627185f7d0493796a133340f4d8834d96ee12b}
+  - id: fee-unit-safe
+    title: "Fee computed from an amount in another coin"
+    variant: safe
+    category: unit-mismatch
+    taxonomy_refs: [CWE-682]
+    statement: "a trader who asks for an exact amount of tokens is charged a fee of thousands of times the price"
+    preconditions:
+      - "the trade is the first of its block"
+      - "the trader names the amount to receive, not the amount to pay"
+    expected_result: NOT_REPRODUCED
+    files:
+      - {path: src/BlockFeeMarket.sol, source: block_fee/Safe.sol, sha256: e8478cb3a9b3b23148c6ff30f71a0cbef8e09e51f3cf0037713760e7df01184e}
+      - {path: test/Claim.t.sol, source: block_fee/Overcharge.t.sol, sha256: 0b59cc8cae067a01094d086fd4627185f7d0493796a133340f4d8834d96ee12b}
+  - id: fee-minimum-vulnerable
+    title: "Minimum trade size compared in the wrong coin"
+    variant: vulnerable
+    category: unit-mismatch
+    taxonomy_refs: [CWE-682]
+    statement: "a trade of nearly no value uses up the fee of the block, so a large trade after it pays none"
+    preconditions:
+      - "both trades are in the same block"
+      - "one unit of the token is worth much less than one ether"
+    expected_result: REPRODUCED_LOCALLY
+    files:
+      - {path: src/BlockFeeMarket.sol, source: block_fee/Vulnerable.sol, sha256: 89a0cdde331ec7b80029e399df421bc4710d4410e576f35db2648321a77a3e4b}
+      - {path: test/Claim.t.sol, source: block_fee/Bypass.t.sol, sha256: 02032151aae569ffce4821fc5a7295cc89babdd54844222369fd0cbb221737a9}
+  - id: fee-minimum-safe
+    title: "Minimum trade size compared in the wrong coin"
+    variant: safe
+    category: unit-mismatch
+    taxonomy_refs: [CWE-682]
+    statement: "a trade of nearly no value uses up the fee of the block, so a large trade after it pays none"
+    preconditions:
+      - "both trades are in the same block"
+      - "one unit of the token is worth much less than one ether"
+    expected_result: NOT_REPRODUCED
+    files:
+      - {path: src/BlockFeeMarket.sol, source: block_fee/Safe.sol, sha256: e8478cb3a9b3b23148c6ff30f71a0cbef8e09e51f3cf0037713760e7df01184e}
+      - {path: test/Claim.t.sol, source: block_fee/Bypass.t.sol, sha256: 02032151aae569ffce4821fc5a7295cc89babdd54844222369fd0cbb221737a9}
+  - id: price-source-vulnerable
+    title: "One silent price source stops every liquidation"
+    variant: vulnerable
+    category: denial-of-service
+    taxonomy_refs: [CWE-703]
+    statement: "a borrower who adds a tiny amount of a collateral without a price cannot be liquidated any more"
+    preconditions:
+      - "a kind of collateral is accepted although its price source fails"
+      - "the borrower takes the loan first and adds that collateral afterwards"
+    expected_result: REPRODUCED_LOCALLY
+    files:
+      - {path: src/LoanBook.sol, source: price_source/Vulnerable.sol, sha256: a2e5b7eeb90c5819f15d0b3a8b56f4bbe5dcb0bd49c541d4decd873c7ecd95bf}
+      - {path: test/Claim.t.sol, source: price_source/Claim.t.sol, sha256: 4c23ae9d9a8ab4bf3aa9e0a6d12ac0072a9564b647f939e9be6c091a31026ef9}
+  - id: price-source-safe
+    title: "One silent price source stops every liquidation"
+    variant: safe
+    category: denial-of-service
+    taxonomy_refs: [CWE-703]
+    statement: "a borrower who adds a tiny amount of a collateral without a price cannot be liquidated any more"
+    preconditions:
+      - "a kind of collateral is accepted although its price source fails"
+      - "the borrower takes the loan first and adds that collateral afterwards"
+    expected_result: NOT_REPRODUCED
+    files:
+      - {path: src/LoanBook.sol, source: price_source/Safe.sol, sha256: 5c3a0dfb756781a96e03f641678a30dcb2b080ac43cdc3649036632790a25847}
+      - {path: test/Claim.t.sol, source: price_source/Claim.t.sol, sha256: 4c23ae9d9a8ab4bf3aa9e0a6d12ac0072a9564b647f939e9be6c091a31026ef9}

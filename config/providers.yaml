@@ -1,0 +1,235 @@
+# Provider registry. Synced into the provider_config table at API start and by
+# `python -m sentinel.cli providers-sync`. Holds secret *reference names* only, never values or URLs with keys.
+#
+# Status of every (provider, capability) is computed, never stored: policy first (a provider whose compliance
+# component is not cleared for the usage mode is BLOCKED and never receives its secret), then `enabled`, then
+# secret/endpoint presence (missing -> NOT_CONFIGURED), then health (circuit open -> DEGRADED).
+#
+# Self-hosted node entries use component data:onchain-public-state (public chain state read from a node WE
+# operate). Point their URL secret ONLY at a node you run yourself; a third-party endpoint must use a
+# `*_licensed` entry whose component stays REVIEW_REQUIRED until its terms are reviewed and recorded.
+schema_version: 1
+providers:
+  - id: ethereum_lists_chains
+    adapter: ethereum_lists_chains
+    capabilities: [chain_metadata]
+    component_id: data:ethereum-lists-chains
+    enabled: true
+    retention_class: permanent
+    options: {source: "local pinned copy in config/chains/ethereum-lists (no network access)"}
+
+  - id: sentinel_seeds
+    adapter: sentinel_seeds
+    capabilities: [protocol_seed]
+    component_id: data:sentinel-protocol-seeds
+    enabled: true
+    retention_class: permanent
+    options: {source: "config/discovery/seeds/*.yaml (project-authored, every entry cites evidence)"}
+
+  - id: operator_input
+    adapter: operator_input
+    capabilities: [protocol_metadata]
+    component_id: data:operator-discovery-input
+    enabled: true
+    retention_class: permanent
+    options: {source: "API input by an analyst with an evidence URL (fallback D7)"}
+
+  # --- Chain data: self-hosted nodes (preferred for commercial operation, ADR-029) --------------------------
+  - id: rpc_ethereum_selfhosted
+    adapter: jsonrpc
+    capabilities: [rpc, onchain_logs]
+    chain_id: 1
+    component_id: data:onchain-public-state
+    enabled: true
+    url_secret_ref: rpc_ethereum_selfhosted_url
+    rate_limit_per_sec: 10
+    timeout_ms: 20000
+    max_response_bytes: 8388608
+    retention_class: no_store
+    priority: 10
+    options: {self_hosted: true, finality: finalized, max_log_range: 2000}
+
+  - id: rpc_sepolia_selfhosted
+    adapter: jsonrpc
+    capabilities: [rpc, onchain_logs]
+    chain_id: 11155111
+    component_id: data:onchain-public-state
+    enabled: true
+    url_secret_ref: rpc_sepolia_selfhosted_url
+    rate_limit_per_sec: 10
+    timeout_ms: 20000
+    max_response_bytes: 8388608
+    retention_class: no_store
+    priority: 10
+    options: {self_hosted: true, finality: finalized, max_log_range: 2000}
+
+  # --- Chain data: licensed third-party RPC endpoints (blocked until their terms are reviewed) --------------
+  - id: rpc_ethereum_licensed
+    adapter: jsonrpc
+    capabilities: [rpc, onchain_logs]
+    chain_id: 1
+    component_id: api:licensed-rpc-endpoint
+    enabled: true
+    url_secret_ref: rpc_ethereum_licensed_url
+    rate_limit_per_sec: 5
+    daily_quota: 100000
+    timeout_ms: 20000
+    max_response_bytes: 8388608
+    retention_class: no_store
+    priority: 50
+    options: {self_hosted: false, finality: finalized, max_log_range: 1000}
+
+  - id: rpc_sepolia_licensed
+    adapter: jsonrpc
+    capabilities: [rpc, onchain_logs]
+    chain_id: 11155111
+    component_id: api:licensed-rpc-endpoint
+    enabled: true
+    url_secret_ref: rpc_sepolia_licensed_url
+    rate_limit_per_sec: 5
+    daily_quota: 100000
+    timeout_ms: 20000
+    max_response_bytes: 8388608
+    retention_class: no_store
+    priority: 50
+    options: {self_hosted: false, finality: finalized, max_log_range: 1000}
+
+  # --- Chain data: PublicNode free public RPC (Allnodes Inc.), evaluated 2026-12-15 (ADR-036) -----------------
+  # Terms (publicnode.com/terms, read 2026-12-15) allow automated access to the listed endpoints for development and
+  # production without prior authorisation or an API key; usage limits answer HTTP 429; returned blockchain data may
+  # be used in one's own applications; reselling endpoint access or the data as a standalone product is not allowed.
+  # Capability probe 2026-12-15 (5 read-only calls): eth_chainId, eth_blockNumber, eth_getBlockByNumber(finalized),
+  # eth_getCode and eth_getLogs (5 finalized blocks) all answered. Archive data needs an API key (not used).
+  # Live validation 2026-12-15: some backend nodes refuse eth_getLogs as "archive request" (HTTP 403, about 1 in 8)
+  # whatever the block age; treated as transient. max_log_age_blocks keeps requests to the range that was validated.
+  # Read only, Ethereum mainnet only. Set enabled: false to stop.
+  - id: rpc_ethereum_publicnode
+    adapter: jsonrpc
+    capabilities: [rpc, onchain_logs]
+    chain_id: 1
+    component_id: api:publicnode-rpc
+    enabled: true
+    base_url: https://ethereum-rpc.publicnode.com
+    rate_limit_per_sec: 2
+    daily_quota: 20000
+    timeout_ms: 20000
+    max_response_bytes: 8388608
+    retention_class: no_store
+    priority: 40
+    options: {self_hosted: false, finality: finalized, max_log_range: 500, max_log_age_blocks: 3000, archive: false}
+
+  # --- Verified source acquisition chain ---------------------------------------
+  # Operator/customer-supplied source (always available; attestation required by the registry obligation).
+  - id: manual_source_upload
+    adapter: manual_upload
+    capabilities: [source_code]
+    component_id: data:customer-supplied-source
+    enabled: true
+    retention_class: permanent
+    priority: 0
+  # Sourcify v2 lookup: adapter implemented and tested, DISABLED — no published terms/data licence (KL-023).
+  - id: sourcify
+    adapter: sourcify
+    capabilities: [source_code]
+    component_id: api:sourcify
+    enabled: false
+    base_url: https://sourcify.dev/server
+    rate_limit_per_sec: 0.5
+    daily_quota: 500
+    timeout_ms: 30000
+    max_response_bytes: 33554432
+    retention_class: no_store
+    priority: 20
+  # Etherscan V2 needs an API key (account) and a paid plan for commercial use; Blockscout terms unreviewed.
+  # Etherscan API V2: one key for every chain, Basescan included. Terms and plans read 2026-12-22: the free plan is for
+  # personal, non-commercial use, 3 calls per second, 100,000 per day, and getsourcecode works on all chains (the other
+  # Base endpoints do not). The operator stores the key (ADR-047).
+  - id: etherscan_v2
+    adapter: etherscan
+    capabilities: [source_code]
+    component_id: api:etherscan-v2
+    enabled: true
+    url_secret_ref: etherscan_api_key
+    rate_limit_per_sec: 2
+    daily_quota: 5000
+    timeout_ms: 30000
+    max_response_bytes: 33554432
+    retention_class: no_store
+    priority: 30
+    options: {note: "fixed address api.etherscan.io; commercial use needs a paid plan (KL-013, KL-023)"}
+  - id: blockscout
+    adapter: not_implemented
+    capabilities: [source_code]
+    component_id: api:blockscout-universal
+    enabled: false
+    retention_class: no_store
+    priority: 40
+    options: {note: "terms not reviewed (KL-023)"}
+
+  # --- Claude for the AI layer (ADR-046) ----------------------------------------------------------------------
+  # Not a data source: it receives source code. It needs an API key of the operator (paid by use, separate from a
+  # Claude subscription) and the operator's own acknowledgement of the terms on the licence page. Model, effort and
+  # cost limits are settings (SENTINEL_AI_*). `url_secret_ref` names the stored API key.
+  - id: anthropic
+    adapter: anthropic
+    capabilities: [model_inference]
+    component_id: model:anthropic-api
+    enabled: true
+    url_secret_ref: anthropic_api_key
+    timeout_ms: 120000
+    retention_class: limited
+    retention_hours: 720
+    options: {note: "fixed address api.anthropic.com; content is deleted by Anthropic within 30 days, see the registry"}
+
+  # --- Protocol listings / TVL metadata (D6): DefiLlama free public API (ADR-036) ------------------------
+  # Personal non-commercial research only (terms 2025-06-24, clause 7). Official free host only, no API key, no
+  # scraping; raw responses and TVL values are not stored; only slug/name/category/listed chains are retained.
+  # Free-tier rate limits are unpublished: one request per 5 s, a daily quota and a per-run call budget.
+  - id: defillama
+    adapter: defillama
+    capabilities: [protocol_metadata]
+    component_id: api:defillama-public
+    enabled: true
+    base_url: https://api.llama.fi
+    rate_limit_per_sec: 0.2
+    daily_quota: 200
+    timeout_ms: 60000
+    max_response_bytes: 50331648
+    retention_class: no_store
+    priority: 100
+    options:
+      max_calls_per_run: 10
+      max_retries: 2
+      min_tvl_usd: 1000000
+      max_protocols_per_run: 25
+      excluded_categories: [CEX, Chain]
+
+  # Contract addresses out of DefiLlama's public TVL adapters (ADR-047). The repository has no licence: one file is
+  # read, the addresses are taken, the text is forgotten.
+  - id: defillama_adapters
+    adapter: defillama_adapters
+    capabilities: [protocol_metadata]
+    component_id: data:defillama-adapter-addresses
+    enabled: true
+    base_url: https://raw.githubusercontent.com/DefiLlama/DefiLlama-Adapters/main
+    rate_limit_per_sec: 1
+    daily_quota: 500
+    timeout_ms: 30000
+    max_response_bytes: 8388608
+    retention_class: no_store
+    priority: 110
+
+  # CoinGecko without a key (terms of 2025-09-05, read 2026-12-22): asked only for a token address that DefiLlama does
+  # not name. The limit is per internet address and not published.
+  - id: coingecko
+    adapter: coingecko
+    capabilities: [asset_metadata]
+    component_id: api:coingecko
+    enabled: true
+    base_url: https://api.coingecko.com/api/v3
+    rate_limit_per_sec: 0.1
+    daily_quota: 200
+    timeout_ms: 30000
+    max_response_bytes: 4194304
+    retention_class: no_store
+    priority: 120

@@ -1,0 +1,27 @@
+{
+  "name": "BNB Smart Chain Mainnet",
+  "chain": "BSC",
+  "faucets": [],
+  "nativeCurrency": {
+    "name": "BNB Chain Native Token",
+    "symbol": "BNB",
+    "decimals": 18
+  },
+  "infoURL": "https://www.bnbchain.org/en",
+  "shortName": "bnb",
+  "chainId": 56,
+  "networkId": 56,
+  "slip44": 714,
+  "explorers": [
+    {
+      "name": "bscscan",
+      "url": "https://bscscan.com",
+      "standard": "EIP3091"
+    },
+    {
+      "name": "Codex Scan",
+      "url": "https://scan.codex.io/bnb",
+      "standard": "EIP3091"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+# PROJECT SENTINEL — Licence / terms compliance registry (source of truth; ADR-019).
+#
+# Changes are reviewed like code. The application syncs this file into compliance_component on startup or via
+# `python -m sentinel.cli compliance-sync`. Reviews that unlock gated statuses (paid plan, written consent, legal
+# review, ...) are recorded in compliance_review with *references only* (plan id, contract no., memo id) — never
+# credentials.
+#
+# Status meanings and the commercial/evaluation rules: docs/THIRD_PARTY.md.
+# `checked_at` is when the licence/terms statement was read; it is NOT a legal review.
+#
+# Python libraries: `distribution` + `version` + `declared_licence` are compared with the installed packages by
+# `python -m sentinel.compliance.licence_check` (fails on any unregistered package, version drift or changed
+# licence metadata). `declared_licence` is the exact metadata value when it is not an SPDX expression.
+schema_version: 1
+
+components:
+  # ---------------------------------------------------------------------------------------------------------------
+  # Python runtime dependencies (backend). Licences read from installed package metadata and the shipped
+  # licence files on 2026-12-14. MIT/BSD/Apache/PSF/MIT-0: keep copyright + licence notices when distributing.
+  # ---------------------------------------------------------------------------------------------------------------
+  - {id: "lib:alembic", kind: library, name: Alembic, distribution: alembic, version: "1.20.1", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/alembic/"}
+  - {id: "lib:annotated-doc", kind: library, name: annotated-doc, distribution: annotated-doc, version: "0.0.7", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/annotated-doc/"}
+  - {id: "lib:annotated-types", kind: library, name: annotated-types, distribution: annotated-types, version: "0.8.0", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/annotated-types/"}
+  - {id: "lib:anyio", kind: library, name: AnyIO, distribution: anyio, version: "4.16.0", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/anyio/"}
+  - {id: "lib:argon2-cffi", kind: library, name: argon2-cffi, distribution: argon2-cffi, version: "25.1.0", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/argon2-cffi/"}
+  - {id: "lib:argon2-cffi-bindings", kind: library, name: argon2-cffi-bindings, distribution: argon2-cffi-bindings, version: "26.2.0", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, note: "bundles the Argon2 reference C implementation; re-check its notice before distributing binaries"}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/argon2-cffi-bindings/"}
+  - {id: "lib:asgiref", kind: library, name: asgiref, distribution: asgiref, version: "3.13.0", scope: runtime, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/asgiref/"}
+  - {id: "lib:attrs", kind: library, name: attrs, distribution: attrs, version: "26.1.0", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/attrs/"}
+  - {id: "lib:cffi", kind: library, name: cffi, distribution: cffi, version: "2.1.1", scope: runtime, licence_spdx: MIT-0, commercial_status: ALLOWED, evaluation_allowed: true, obligations: {}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/cffi/"}
+  - {id: "lib:click", kind: library, name: Click, distribution: click, version: "8.5.1", scope: runtime, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/click/"}
+  - {id: "lib:croniter", kind: library, name: croniter, distribution: croniter, version: "7.0.0", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/croniter/"}
+  - {id: "lib:fastapi", kind: library, name: FastAPI, distribution: fastapi, version: "0.168.1", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/fastapi/"}
+  - {id: "lib:h11", kind: library, name: h11, distribution: h11, version: "0.16.0", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/h11/"}
+  - {id: "lib:idna", kind: library, name: idna, distribution: idna, version: "3.22", scope: runtime, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/idna/"}
+  - {id: "lib:mako", kind: library, name: Mako, distribution: mako, version: "1.4.3", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/Mako/"}
+  - {id: "lib:markupsafe", kind: library, name: MarkupSafe, distribution: markupsafe, version: "3.0.4", scope: runtime, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/MarkupSafe/"}
+  - {id: "lib:opentelemetry-api", kind: library, name: OpenTelemetry API, distribution: opentelemetry-api, version: "1.46.1", scope: runtime, licence_spdx: Apache-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, note: "transitive (procrastinate); Apache-2.0 NOTICE handling when distributing"}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/opentelemetry-api/"}
+  - {id: "lib:packaging", kind: library, name: packaging, distribution: packaging, version: "26.4", scope: runtime, licence_spdx: "Apache-2.0 OR BSD-2-Clause", commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/packaging/"}
+  - {id: "lib:procrastinate", kind: library, name: Procrastinate, distribution: procrastinate, version: "3.12.0", scope: runtime, licence_spdx: MIT, declared_licence: "MIT License", commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/procrastinate/"}
+  - {id: "lib:psycopg", kind: library, name: psycopg 3, distribution: psycopg, version: "3.3.10", scope: runtime, licence_spdx: LGPL-3.0-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, lgpl: "use unmodified as a separately installed package; allow replacement/relinking; provide licence text when distributing"}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/psycopg/"}
+  - {id: "lib:psycopg-binary", kind: library, name: psycopg binary wheel, distribution: psycopg-binary, version: "3.3.10", scope: runtime, licence_spdx: LGPL-3.0-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, lgpl: "as lib:psycopg", note: "the wheel bundles libpq and its dependencies (e.g. OpenSSL); inventory their licences before distributing images or packages"}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/psycopg-binary/"}
+  - {id: "lib:psycopg-pool", kind: library, name: psycopg-pool, distribution: psycopg-pool, version: "3.3.4", scope: runtime, licence_spdx: LGPL-3.0-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, lgpl: "as lib:psycopg"}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/psycopg-pool/"}
+  - {id: "lib:pwdlib", kind: library, name: pwdlib, distribution: pwdlib, version: "0.4.2", scope: runtime, licence_spdx: MIT, declared_licence: "MIT License", commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/pwdlib/"}
+  - {id: "lib:pycparser", kind: library, name: pycparser, distribution: pycparser, version: "3.12", scope: runtime, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/pycparser/"}
+  - {id: "lib:pydantic", kind: library, name: Pydantic, distribution: pydantic, version: "2.14.4", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/pydantic/"}
+  - {id: "lib:pydantic-core", kind: library, name: pydantic-core, distribution: pydantic-core, version: "2.50.5", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/pydantic-core/"}
+  - {id: "lib:pydantic-settings", kind: library, name: pydantic-settings, distribution: pydantic-settings, version: "2.16.4", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/pydantic-settings/"}
+  - {id: "lib:python-dateutil", kind: library, name: python-dateutil, distribution: python-dateutil, version: "4.0.0", scope: runtime, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/python-dateutil/"}
+  - {id: "lib:python-dotenv", kind: library, name: python-dotenv, distribution: python-dotenv, version: "1.2.4", scope: runtime, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/python-dotenv/"}
+  - {id: "lib:pyyaml", kind: library, name: PyYAML, distribution: pyyaml, version: "6.0.4", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/PyYAML/"}
+  - {id: "lib:sqlalchemy", kind: library, name: SQLAlchemy, distribution: sqlalchemy, version: "2.1.10", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/SQLAlchemy/"}
+  - {id: "lib:starlette", kind: library, name: Starlette, distribution: starlette, version: "1.10.0", scope: runtime, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/starlette/"}
+  - {id: "lib:typing-extensions", kind: library, name: typing_extensions, distribution: typing-extensions, version: "4.16.0", scope: runtime, licence_spdx: PSF-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/typing-extensions/"}
+  - {id: "lib:typing-inspection", kind: library, name: typing-inspection, distribution: typing-inspection, version: "0.4.5", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/typing-inspection/"}
+  - {id: "lib:tzdata", kind: library, name: tzdata, distribution: tzdata, version: "2026.6", scope: runtime, licence_spdx: Apache-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, note: "IANA tz data itself is public domain"}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/tzdata/"}
+  - {id: "lib:uvicorn", kind: library, name: Uvicorn, distribution: uvicorn, version: "0.57.0", scope: runtime, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/uvicorn/"}
+
+  # Development / test tooling (not shipped with the application).
+  - {id: "lib:ast-serialize", kind: library, name: ast-serialize, distribution: ast-serialize, version: "0.13.1", scope: dev, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/ast-serialize/"}
+  - {id: "lib:certifi", kind: library, name: certifi, distribution: certifi, version: "2026.11.20", scope: dev, licence_spdx: MPL-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, mpl: "file-level copyleft; use unmodified"}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/certifi/"}
+  - {id: "lib:colorama", kind: library, name: colorama, distribution: colorama, version: "0.4.6", scope: dev, licence_spdx: BSD-3-Clause, declared_licence: "BSD License", commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/colorama/"}
+  - {id: "lib:httpcore", kind: library, name: httpcore, distribution: httpcore, version: "1.0.9", scope: dev, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/httpcore/"}
+  - {id: "lib:httpx", kind: library, name: HTTPX, distribution: httpx, version: "0.29.0", scope: dev, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, note: "test client"}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/httpx/"}
+  - {id: "lib:iniconfig", kind: library, name: iniconfig, distribution: iniconfig, version: "2.3.1", scope: dev, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/iniconfig/"}
+  - {id: "lib:librt", kind: library, name: librt, distribution: librt, version: "0.17.0", scope: dev, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/librt/"}
+  - {id: "lib:mypy", kind: library, name: mypy, distribution: mypy, version: "2.4.1", scope: dev, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/mypy/"}
+  - {id: "lib:mypy-extensions", kind: library, name: mypy_extensions, distribution: mypy-extensions, version: "1.2.0", scope: dev, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/mypy-extensions/"}
+  - {id: "lib:pathspec", kind: library, name: pathspec, distribution: pathspec, version: "1.1.1", scope: dev, licence_spdx: MPL-2.0, declared_licence: "Mozilla Public License 2.0 (MPL 2.0)", commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, mpl: "file-level copyleft; use unmodified"}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/pathspec/"}
+  - {id: "lib:pip", kind: library, name: pip, distribution: pip, version: "26.3.1", scope: dev, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/pip/"}
+  - {id: "lib:setuptools", kind: library, name: setuptools, distribution: setuptools, version: "84.2.1", scope: dev, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-15, upstream_url: "https://pypi.org/project/setuptools/"}
+  - {id: "lib:pluggy", kind: library, name: pluggy, distribution: pluggy, version: "1.7.0", scope: dev, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/pluggy/"}
+  - {id: "lib:pygments", kind: library, name: Pygments, distribution: pygments, version: "2.21.0", scope: dev, licence_spdx: BSD-2-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/Pygments/"}
+  - {id: "lib:pytest", kind: library, name: pytest, distribution: pytest, version: "9.2.0", scope: dev, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/pytest/"}
+  - {id: "lib:ruff", kind: library, name: Ruff, distribution: ruff, version: "0.17.7", scope: dev, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/ruff/"}
+  - {id: "lib:types-pyyaml", kind: library, name: types-PyYAML, distribution: types-pyyaml, version: "6.0.12.20261206", scope: dev, licence_spdx: Apache-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://pypi.org/project/types-PyYAML/"}
+
+  # npm packages that ship in the built user interface (frontend/package-lock.json). Licence files read on
+  # 2026-12-16. Build and test tools are not distributed; `npm run licences` checks all of them.
+  - {id: "npm:remix-run-route-pattern", kind: library, name: "@remix-run/route-pattern", version: "0.22.1", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-16, upstream_url: "https://www.npmjs.com/package/@remix-run/route-pattern"}
+  - {id: "npm:tanstack-query-core", kind: library, name: "@tanstack/query-core", version: "5.108.7", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-16, upstream_url: "https://www.npmjs.com/package/@tanstack/query-core"}
+  - {id: "npm:tanstack-react-query", kind: library, name: "@tanstack/react-query", version: "5.108.7", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-16, upstream_url: "https://www.npmjs.com/package/@tanstack/react-query"}
+  - {id: "npm:cookie-es", kind: library, name: "cookie-es", version: "3.1.1", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-16, upstream_url: "https://www.npmjs.com/package/cookie-es"}
+  - {id: "npm:openapi-fetch", kind: library, name: "openapi-fetch", version: "0.17.0", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-16, upstream_url: "https://www.npmjs.com/package/openapi-fetch"}
+  - {id: "npm:openapi-typescript-helpers", kind: library, name: "openapi-typescript-helpers", version: "0.1.0", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-16, upstream_url: "https://www.npmjs.com/package/openapi-typescript-helpers"}
+  - {id: "npm:react", kind: library, name: "react", version: "19.3.1", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-16, upstream_url: "https://www.npmjs.com/package/react"}
+  - {id: "npm:react-dom", kind: library, name: "react-dom", version: "19.3.1", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-16, upstream_url: "https://www.npmjs.com/package/react-dom"}
+  - {id: "npm:react-router", kind: library, name: "react-router", version: "8.5.3", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-16, upstream_url: "https://www.npmjs.com/package/react-router"}
+  - {id: "npm:scheduler", kind: library, name: "scheduler", version: "0.28.0", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-16, upstream_url: "https://www.npmjs.com/package/scheduler"}
+
+  # Planned, not installed yet.
+  - {id: "lib:anthropic-sdk-python", kind: library, name: Anthropic Python SDK, distribution: anthropic, version: "2.24.0", scope: runtime, licence_spdx: Apache-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, note: "client library only; the API service is model:anthropic-api"}, checked_at: 2026-12-22, upstream_url: "https://pypi.org/project/anthropic/2.24.0/"}
+  - {id: "lib:docstring-parser", kind: library, name: docstring_parser, distribution: docstring_parser, version: "0.18.0", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-22, upstream_url: "https://pypi.org/project/docstring-parser/0.18.0/"}
+  - {id: "lib:httpx2", kind: library, name: HTTPX2, distribution: httpx2, version: "2.18.1", scope: runtime, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-22, upstream_url: "https://pypi.org/project/httpx2/2.18.1/"}
+  - {id: "lib:httpcore2", kind: library, name: HTTPCore2, distribution: httpcore2, version: "2.18.1", scope: runtime, licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-22, upstream_url: "https://pypi.org/project/httpcore2/2.18.1/"}
+  - {id: "lib:jiter", kind: library, name: jiter, distribution: jiter, version: "0.21.0", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-22, upstream_url: "https://pypi.org/project/jiter/0.21.0/"}
+  - {id: "lib:sniffio", kind: library, name: sniffio, distribution: sniffio, version: "1.3.1", scope: runtime, licence_spdx: "MIT OR Apache-2.0", commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-22, upstream_url: "https://pypi.org/project/sniffio/1.3.1/"}
+  - {id: "lib:truststore", kind: library, name: truststore, distribution: truststore, version: "0.10.5", scope: runtime, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-22, upstream_url: "https://pypi.org/project/truststore/0.10.5/"}
+
+  # ---------------------------------------------------------------------------------------------------------------
+  # Runtimes and servers used on the Windows development tier (ADR-034)
+  # ---------------------------------------------------------------------------------------------------------------
+  - {id: "runtime:cpython", kind: runtime, name: CPython 3.13, licence_spdx: PSF-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://www.python.org/"}
+  - {id: "server:postgresql", kind: server, name: PostgreSQL, licence_spdx: PostgreSQL, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14, upstream_url: "https://www.postgresql.org/about/licence/"}
+  - {id: "server:postgresql-windows-binaries-edb", kind: server, name: "PostgreSQL 18.7 Windows x64 binaries zip (EnterpriseDB build)", licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: true, obligations: {note: "development tier only (scripts/dev). The zip bundles third-party DLLs whose licences were not inventoried, and EDB's download terms were not reviewed. Production (tier T3) uses Linux distribution packages, registered when T3 is designed."}, checked_at: 2026-12-14, upstream_url: "https://www.enterprisedb.com/download-postgresql-binaries"}
+
+  # ---------------------------------------------------------------------------------------------------------------
+  # Data sources and APIs.
+  # ---------------------------------------------------------------------------------------------------------------
+  - {id: "data:ethereum-lists-chains", kind: data_source, name: ethereum-lists/chains (pinned repository data), licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, note: "keep copyright + permission notice with stored data; icons not imported"}, checked_at: 2026-12-14}
+  - {id: "data:chainid-network-json", kind: data_source, name: chainid.network JSON, licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: true, obligations: {note: "no terms found; use the MIT repository data instead"}, checked_at: 2026-12-14}
+  # DefiLlama free public API — ADR-036. Terms of Use effective 2025-06-24, re-read 2026-12-15: clause 7 grants a
+  # revocable, non-transferable licence for personal, non-commercial use; clause 8 forbids copying/modifying or
+  # mirroring the materials, republishing the data in any form, reselling, competitive use and programmatic access
+  # to any API other than the official public API; commercial exploitation needs prior written consent.
+  # Commercial use stays REQUIRES_AGREEMENT. Personal non-commercial research: allowed with the obligations below.
+  # Open point (KL-051): whether retaining minimal identifiers is "copying the materials" is not settled by the
+  # terms; Sentinel retains only slug/name/category/listed chains and nothing else.
+  - id: "api:defillama-public"
+    kind: api
+    name: DefiLlama public API (free host api.llama.fi)
+    licence_spdx: null
+    commercial_status: REQUIRES_AGREEMENT
+    evaluation_allowed: false
+    personal_status: ALLOWED_WITH_OBLIGATIONS
+    personal_obligations:
+      official_public_api_only: "https://api.llama.fi (no pro-api host, no API key, no website scraping)"
+      non_commercial_personal_use: true
+      no_redistribution: true
+      no_republication: "no public Sentinel API, dashboard, report or export of DefiLlama data"
+      no_mirroring: true
+      no_competitive_use: true
+      attribution: "label every retained field as DefiLlama-derived, unverified third-party metadata"
+      minimal_retention: "slug, name, category, listed EIP-155 chain ids; for small projects also website, GitHub account, number of audits, day of listing, token address (ADR-047); TVL and raw responses transient"
+      respect_rate_limits: "self-imposed 1 request / 5 s, daily quota, per-run budget, back off on 429"
+      terms_recheck: "re-read the terms before each release; they may change without notice (clause 2)"
+    purposes: {fetch: allowed, analyze: allowed, store: allowed, display: allowed, export: denied, ai_processing: denied}
+    obligations: {no_redistribution: true, note: "commercial use requires DefiLlama's prior written consent (clause 8)"}
+    data_handling: {raw_responses: not_stored, tvl_values: transient_only, retained: [slug, name, category, listed_chain_ids, website, github_account, audit_count, listed_on, token_address], exposure: "loopback-only authenticated API"}
+    checked_at: 2026-12-15
+    terms_url: "https://defillama.com/terms"
+    terms_version: "2025-06-24"
+    upstream_url: "https://api-docs.defillama.com/"
+  - {id: "code:defillama-adapters", kind: library, name: DefiLlama adapters (source code), licence_spdx: null, commercial_status: PROHIBITED, evaluation_allowed: false, obligations: {note: "no licence file - code must not be copied"}, checked_at: 2026-12-14}
+  # Not the code: only contract addresses, which are facts about a public chain. The code stays prohibited (line above).
+  - id: "data:defillama-adapter-addresses"
+    kind: data_source
+    name: Contract addresses named in DefiLlama's public TVL adapters
+    licence_spdx: null
+    commercial_status: REVIEW_REQUIRED
+    evaluation_allowed: false
+    personal_status: ALLOWED_WITH_OBLIGATIONS
+    personal_obligations:
+      no_copy_of_code: "the text of an adapter is not stored, shown, copied or run"
+      single_files: "one named file per project from the public repository, one request per second, no clone"
+      attribution: "label every address as DefiLlama-derived, unverified third-party metadata"
+    purposes: {fetch: allowed, analyze: allowed, store: allowed, display: allowed, export: denied, ai_processing: denied}
+    obligations: {no_redistribution: true, note: "the repository has no licence file (looked up 2026-12-22)"}
+    data_handling: {raw_responses: not_stored, retained: [contract_addresses]}
+    checked_at: 2026-12-22
+    upstream_url: "https://github.com/DefiLlama/DefiLlama-Adapters"
+  - {id: "code:defillama-chainlist", kind: library, name: DefiLlama chainlist site code, licence_spdx: GPL-3.0, commercial_status: PROHIBITED, evaluation_allowed: false, obligations: {note: "prohibited for copying; not needed"}, checked_at: 2026-12-14}
+  # Sourcify (re-checked 2026-12-15): docs.sourcify.dev documents the v2 API but no terms of service or
+  # data licence could be found (the former /docs/terms-of-service page returns 404). Permission is unresolved, so no
+  # personal_status is recorded and the provider ships disabled (KL-023). Enabling path: operator_acknowledgement
+  # (personal research) or legal_review (commercial).
+  - {id: "api:sourcify", kind: api, name: Sourcify API, licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: true, obligations: {fair_use: "no crawling; cache; descriptive user agent; back off"}, checked_at: 2026-12-15, upstream_url: "https://docs.sourcify.dev/docs/api/"}
+  - {id: "dataset:sourcify-parquet", kind: dataset, name: Sourcify Parquet export, licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: true, obligations: {}, checked_at: 2026-12-14}
+  # Etherscan (re-read 2026-12-22, ADR-047): the free plan is for personal, non-commercial use. A bounty is revenue: from
+  # then on the paid plan is needed.
+  - id: "api:etherscan-v2"
+    kind: api
+    name: Etherscan API V2
+    licence_spdx: null
+    commercial_status: REQUIRES_PAID_PLAN
+    evaluation_allowed: true
+    personal_status: ALLOWED_WITH_OBLIGATIONS
+    personal_obligations:
+      non_commercial_personal_use: "no revenue from it, a bounty included; otherwise a paid plan"
+      no_mirroring: "single contracts under research, no bulk copy of the service"
+      respect_rate_limits: "2 requests per second and a daily quota, below the 3 per second and 100,000 of the free plan"
+      terms_recheck: "re-read the terms before each release"
+    obligations: {attribution: "Powered by Etherscan.io APIs", no_redistribution: true, no_ai_training: true}
+    data_handling: {raw_responses: not_stored, retained: "published source of the contract under research"}
+    checked_at: 2026-12-22
+    terms_url: "https://etherscan.io/apiterms"
+    upstream_url: "https://docs.etherscan.io/"
+  - {id: "api:blockscout-universal", kind: api, name: Blockscout universal API, licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: true, obligations: {}, checked_at: 2026-12-14}
+  - {id: "code:blockscout", kind: library, name: Blockscout explorer code, licence_spdx: LicenseRef-Blockscout-1.1, commercial_status: PROHIBITED, evaluation_allowed: false, obligations: {note: "hosting/monetising/distribution need a commercial licence; not planned"}, checked_at: 2026-12-14}
+  - id: "api:coingecko"
+    kind: api
+    name: CoinGecko API
+    licence_spdx: null
+    commercial_status: REQUIRES_PAID_PLAN
+    evaluation_allowed: false
+    personal_status: ALLOWED_WITH_OBLIGATIONS
+    personal_obligations:
+      keyless_public_api: "https://api.coingecko.com/api/v3 without a key; one request per 10 s"
+      minimal_retention: "one contract address; no prices, no texts, no raw response (terms 6.1 discourage storage)"
+    purposes: {fetch: allowed, analyze: allowed, store: allowed, display: allowed, export: denied, ai_processing: denied}
+    obligations: {attribution: "Powered by CoinGecko", no_redistribution: true}
+    data_handling: {raw_responses: not_stored, retained: [token_contract_address]}
+    checked_at: 2026-12-22
+    terms_url: "https://www.coingecko.com/en/api_terms"
+    terms_version: "2025-09-05"
+    upstream_url: "https://docs.coingecko.com/"
+  - {id: "data:l2beat", kind: data_source, name: L2BEAT data, licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: false, obligations: {}, checked_at: 2026-12-14}
+  - {id: "data:onchain-public-state", kind: data_source, name: Public chain state read from our own node, licence_spdx: null, commercial_status: ALLOWED, evaluation_allowed: true, obligations: {}, checked_at: 2026-12-14}
+  - {id: "data:sentinel-protocol-seeds", kind: data_source, name: Project-authored protocol seed database, licence_spdx: null, commercial_status: ALLOWED, evaluation_allowed: true, obligations: {}, checked_at: 2026-12-14}
+  - {id: "data:operator-discovery-input", kind: data_source, name: "Analyst-supplied protocols and contract targets with evidence URLs (D7)", licence_spdx: null, commercial_status: ALLOWED, evaluation_allowed: true, obligations: {note: "operator asserts the right to use the cited evidence"}, checked_at: 2026-12-15}
+  # PublicNode (Allnodes Inc.) free public RPC — evaluated 2026-12-15 for personal research (ADR-036). Terms allow
+  # automated access for development and production without authorisation; no reselling of endpoint access or data
+  # as a standalone product; usage limits may change without notice. Commercial use stays REVIEW_REQUIRED (no legal
+  # review recorded).
+  - id: "api:publicnode-rpc"
+    kind: api
+    name: PublicNode free public RPC endpoints (Allnodes Inc.)
+    licence_spdx: null
+    commercial_status: REVIEW_REQUIRED
+    evaluation_allowed: true
+    personal_status: ALLOWED_WITH_OBLIGATIONS
+    personal_obligations:
+      endpoints: "only the public endpoints listed on publicnode.com; no API key, no archive data"
+      respect_usage_limits: "back off on HTTP 429; never rotate IPs or keys to evade limits"
+      no_resale: "no reselling of endpoint access or returned data as a standalone product"
+      read_only: "Sentinel's JSON-RPC allowlist (no signing/sending/admin/debug/trace methods)"
+      terms_recheck: "terms may change without notice; re-read before each release"
+    obligations: {no_resale: true}
+    purposes: {fetch: allowed, analyze: allowed, store: allowed, display: allowed}
+    data_handling: {raw_responses: not_stored, onchain_data: "public blockchain data, not Service Content per the terms"}
+    checked_at: 2026-12-15
+    terms_url: "https://www.publicnode.com/terms"
+    upstream_url: "https://www.publicnode.com/"
+  - {id: "api:licensed-rpc-endpoint", kind: api, name: "Third-party RPC endpoint (generic placeholder until a specific provider is registered)", licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: true, obligations: {note: "register the actual provider's terms as its own component and record a review before commercial use; evaluation needs an operator_acknowledgement review"}, checked_at: 2026-12-15}
+  - {id: "data:ipfs-contract-metadata", kind: data_source, name: Contract metadata via own IPFS node, licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: true, obligations: {}, checked_at: 2026-12-14}
+  - {id: "data:public-repository-source", kind: data_source, name: Official protocol repositories, licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: true, obligations: {}, checked_at: 2026-12-14}
+  - {id: "data:bounty-platform-listings", kind: data_source, name: Bounty platform listings, licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: false, obligations: {}, checked_at: 2026-12-14}
+  - {id: "data:third-party-verified-source", kind: data_source, name: Contract source retrieved from any provider, licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: true, obligations: {no_redistribution: true}, checked_at: 2026-12-14}
+  - {id: "data:customer-supplied-source", kind: data_source, name: Customer/operator uploaded source, licence_spdx: null, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {attestation_required: true, no_redistribution: true}, checked_at: 2026-12-14}
+  - {id: "taxonomy:swc", kind: specification, name: SWC registry, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14}
+  - {id: "taxonomy:cwe", kind: specification, name: MITRE CWE, licence_spdx: null, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {attribution: true}, checked_at: 2026-12-14}
+  - {id: "taxonomy:eea-ethtrust-sl", kind: specification, name: EEA EthTrust Security Levels, licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: true, purposes: {display: ids_and_links_only}, obligations: {}, checked_at: 2026-12-14}
+  - {id: "taxonomy:owasp-sc-top10", kind: specification, name: OWASP Smart Contract Top 10 (text), licence_spdx: CC-BY-NC-SA-4.0, commercial_status: PROHIBITED, evaluation_allowed: true, purposes: {display: ids_and_links_only}, obligations: {note: "IDs and links only; no copying of text"}, checked_at: 2026-12-14}
+  - {id: "rules:decurity-semgrep-smart-contracts", kind: dataset, name: Decurity semgrep smart-contract rules, licence_spdx: CC-BY-NC-SA-4.0, commercial_status: PROHIBITED, evaluation_allowed: false, obligations: {}, checked_at: 2026-12-14}
+  - {id: "spec:sarif-2.1.0", kind: specification, name: SARIF 2.1.0, licence_spdx: null, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {}, checked_at: 2026-12-14}
+
+  # ---------------------------------------------------------------------------------------------------------------
+  # Tools, runtimes, nodes and model services. None is installed or executed on the
+  # Windows development tier; analyzers need the future Linux isolated tier (ADR-034).
+  # ---------------------------------------------------------------------------------------------------------------
+  - {id: "tool:slither", kind: tool, name: Slither, licence_spdx: AGPL-3.0-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {agpl: "run unmodified as a separate sandboxed process; do not import as a library", usage: "0.11.6, fetched by the operator with sandbox-install (config/toolchain.lock.yaml); never distributed"}, checked_at: 2026-12-22, upstream_url: "https://pypi.org/project/slither-analyzer/"}
+  - {id: "tool:crytic-compile", kind: tool, name: crytic-compile, licence_spdx: AGPL-3.0-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {agpl: "as tool:slither", usage: "0.4.2, part of the Slither installation"}, checked_at: 2026-12-22}
+  - {id: "tool:solc-select", kind: tool, name: solc-select, licence_spdx: AGPL-3.0-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {agpl: "as tool:slither", usage: "1.2.0, a requirement of Slither; installed with it, never started"}, checked_at: 2026-12-22}
+  - {id: "tool:python-embedded", kind: tool, name: "Python 3.13.17 (Windows embeddable package)", licence_spdx: PSF-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, usage: "runs the broker, the self-check and Slither in the Windows sandbox; fetched by the operator, never distributed; includes OpenSSL (Apache-2.0), SQLite (public domain), libffi and expat (MIT)"}, checked_at: 2026-12-22, upstream_url: "https://www.python.org/downloads/release/python-31317/"}
+  - {id: "tool:slither-requirements", kind: tool, name: "Requirements of Slither (45 wheels, listed in config/toolchain.lock.yaml)", licence_spdx: null, declared_licence: "MIT, BSD-3-Clause, BSD-2-Clause, Apache-2.0, PSF-2.0, CNRI-Python, public domain; certifi MPL-2.0", commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, mpl: "certifi: file-level copyleft; used unmodified", usage: "as declared in the metadata of each wheel; only inside the sandbox, never imported by Sentinel, never distributed"}, checked_at: 2026-12-22, upstream_url: "https://pypi.org/"}
+  - {id: "tool:pip-tools", kind: tool, name: "pip-tools 7.7.0 (pip-compile; with build, pyproject_hooks, click, wheel)", licence_spdx: BSD-3-Clause, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, usage: "developer-run lock generation only, in a separate tool venv; never installed in backend/.venv, never distributed; dependencies build/pyproject_hooks/wheel MIT, click BSD-3-Clause"}, checked_at: 2026-12-15, upstream_url: "https://pypi.org/project/pip-tools/"}
+  - {id: "tool:solc", kind: tool, name: Solidity compiler, licence_spdx: GPL-3.0-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {gpl: "unmodified binary; licence + source offer when distributing", usage: "0.8.30, fetched by the operator, never distributed"}, checked_at: 2026-12-22, upstream_url: "https://binaries.soliditylang.org/"}
+  - {id: "tool:foundry", kind: tool, name: "Foundry (forge, anvil)", licence_spdx: "MIT OR Apache-2.0", commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, usage: "1.10.1, forge.exe only, fetched by the operator, never distributed"}, checked_at: 2026-12-22, upstream_url: "https://github.com/foundry-rs/foundry/releases/tag/v1.10.1"}
+  - {id: "tool:echidna", kind: tool, name: Echidna, licence_spdx: AGPL-3.0-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {agpl: "as tool:slither"}, checked_at: 2026-12-14}
+  - {id: "tool:medusa", kind: tool, name: Medusa, licence_spdx: AGPL-3.0-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {agpl: "as tool:slither"}, checked_at: 2026-12-14}
+  - {id: "tool:wake", kind: tool, name: Wake, licence_spdx: ISC, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14}
+  - {id: "tool:semgrep-ce", kind: tool, name: Semgrep CE, licence_spdx: LGPL-2.1-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, note: "unmodified CLI, own rules only"}, checked_at: 2026-12-14}
+  - {id: "tool:mythril", kind: tool, name: Mythril, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14}
+  - {id: "runtime:podman", kind: runtime, name: Podman, licence_spdx: Apache-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14}
+  - {id: "runtime:docker-engine", kind: runtime, name: Docker Engine, licence_spdx: Apache-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14}
+  - {id: "runtime:docker-desktop", kind: runtime, name: Docker Desktop, licence_spdx: null, commercial_status: REQUIRES_PAID_PLAN, evaluation_allowed: false, obligations: {note: "not used by the architecture"}, checked_at: 2026-12-14}
+  - {id: "node:reth", kind: node_software, name: Reth, licence_spdx: Apache-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, note: "confirm dual licence at adoption"}, checked_at: 2026-12-14}
+  - {id: "node:erigon", kind: node_software, name: Erigon, licence_spdx: LGPL-3.0-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {note: "unmodified separate process; confirm binary licence at adoption"}, checked_at: 2026-12-14}
+  - {id: "node:go-ethereum", kind: node_software, name: go-ethereum, licence_spdx: LGPL-3.0-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {note: "unmodified separate process; binaries may be GPL-3.0"}, checked_at: 2026-12-14}
+  - {id: "node:nethermind", kind: node_software, name: Nethermind, licence_spdx: GPL-3.0-only, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {note: "unmodified separate process"}, checked_at: 2026-12-14}
+  - {id: "node:lighthouse", kind: node_software, name: Lighthouse, licence_spdx: Apache-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14}
+  - {id: "node:teku", kind: node_software, name: Teku, licence_spdx: Apache-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14}
+  - {id: "node:ipfs-kubo", kind: node_software, name: IPFS Kubo, licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: true, obligations: {note: "GitHub API reported NOASSERTION; read licence files at adoption"}, checked_at: 2026-12-14}
+  - {id: "tool:cryo", kind: tool, name: cryo, licence_spdx: Apache-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true}, checked_at: 2026-12-14}
+  - {id: "indexer:envio-hyperindex", kind: tool, name: Envio HyperIndex, licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: false, obligations: {note: "no licence detected; not used"}, checked_at: 2026-12-14}
+  - {id: "model:anthropic-api", kind: model_api, name: Anthropic API (Claude models), licence_spdx: null, commercial_status: REVIEW_REQUIRED, evaluation_allowed: true, purposes: {ai_processing: conditional, fetch: denied}, data_handling: {location: remote, reviewed: true, trains_on_inputs: false, retention_days: 30, retention_flagged_content: "up to 2 years (classification scores up to 7 years)", sources: ["https://www.anthropic.com/legal/commercial-terms (effective 2025-06-17)", "https://privacy.claude.com/en/articles/7996866 (2026-07-01)"], read_at: "2026-12-22"}, obligations: {no_competing_model: true, usage_policy: "https://www.anthropic.com/legal/aup", sender_needs_rights_to_inputs: true, note: "The commercial terms say the services are not for consumer use and are accepted for an entity; whether they fit a private person is open (KL-030). The operator reads the terms and records an operator_acknowledgement; commercial use needs a legal_review or data_processing_agreement."}, checked_at: 2026-12-22}
+  - {id: "runtime:vllm", kind: runtime, name: vLLM, licence_spdx: Apache-2.0, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, note: "model weights are separate components"}, checked_at: 2026-12-14}
+  - {id: "runtime:llama-cpp", kind: runtime, name: llama.cpp, licence_spdx: MIT, commercial_status: ALLOWED_WITH_OBLIGATIONS, evaluation_allowed: true, obligations: {notices: true, note: "model weights are separate components"}, checked_at: 2026-12-14}
+
+  # Demonstration task (internal, no external data). Used to exercise the policy gate in job submission.
+  - {id: "internal:demo-task", kind: service, name: Sentinel demo.echo task, licence_spdx: null, commercial_status: ALLOWED, evaluation_allowed: true, obligations: {}, checked_at: 2026-12-14}
+  # Built-in Windows-safe lexical Solidity checks (in-process text scan, no compilation or execution; ADR-034).
+  - {id: "internal:lexical-analyzer", kind: tool, name: Sentinel lexical Solidity scanner, licence_spdx: null, commercial_status: ALLOWED, evaluation_allowed: true, obligations: {}, checked_at: 2026-12-14}
+  - {id: "internal:discovery-engine", kind: service, name: "Sentinel discovery engine (campaign cycles, indexer, provider health checks)", licence_spdx: null, commercial_status: ALLOWED, evaluation_allowed: true, obligations: {note: "each provider call is gated separately by its own component"}, checked_at: 2026-12-15}
+  - {id: "internal:contract-intelligence", kind: service, name: "Sentinel contract intelligence (identity, snapshots, ABI, proxy/change analysis, readiness)", licence_spdx: null, commercial_status: ALLOWED, evaluation_allowed: true, obligations: {note: "project-authored; each provider call and data source is gated separately"}, checked_at: 2026-12-15}
+  - {id: "data:sentinel-program-catalog", kind: data_source, name: Project-authored disclosure programme facts (config/programs), licence_spdx: null, commercial_status: ALLOWED, evaluation_allowed: true, obligations: {note: "facts in own words with the address of the official page; no copied text, no rewards; platform pages are read by hand only. Immunefi's terms of use (section 4, read 2026-12-15) forbid automated access and copying"}, checked_at: 2026-12-15}
+  - {id: "internal:finding-intelligence", kind: service, name: "Sentinel finding intelligence (normalization, deduplication, triage)", licence_spdx: null, commercial_status: ALLOWED, evaluation_allowed: true, obligations: {note: "project-authored; works on stored records only"}, checked_at: 2026-12-15}
+  - {id: "internal:ai-research-layer", kind: service, name: "Sentinel AI research layer (runner, tools, output verifier)", licence_spdx: null, commercial_status: ALLOWED, evaluation_allowed: true, obligations: {note: "project-authored; contains no model. Every model provider is gated by its own component and by evaluate_flow"}, checked_at: 2026-12-15}

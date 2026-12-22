@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run licences
+
+  backend:
+    # Uses the same installer as a person does, so a broken installation shows up here as well.
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install
+        shell: powershell
+        run: scripts\Install-Sentinel.ps1 -DataFolder "$env:RUNNER_TEMP\sentinel"
+      - name: Installation log
+        if: failure()
+        shell: powershell
+        run: Get-Content "$env:RUNNER_TEMP\sentinel\install.log" -Tail 60
+      - name: Start the database
+        shell: powershell
+        run: scripts\dev\Start-DevDatabase.ps1
+      - name: Format, lint and types
+        working-directory: backend
+        shell: powershell
+        run: |
+          .venv\Scripts\ruff.exe format --check src tests migrations; if ($LASTEXITCODE) { exit 1 }
+          .venv\Scripts\ruff.exe check src tests migrations; if ($LASTEXITCODE) { exit 1 }
+          .venv\Scripts\mypy.exe; if ($LASTEXITCODE) { exit 1 }
+          .venv\Scripts\mypy.exe tests --strict; if ($LASTEXITCODE) { exit 1 }
+      - name: Tests
+        working-directory: backend
+        shell: powershell
+        run: .venv\Scripts\python.exe -m pytest -q

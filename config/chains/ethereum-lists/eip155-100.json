@@ -1,0 +1,38 @@
+{
+  "name": "Gnosis",
+  "chain": "GNO",
+  "icon": "gnosis",
+  "faucets": [
+    "https://faucet.gnosischain.com",
+    "https://stakely.io/faucet/gnosis-chain-xdai",
+    "https://faucet.prussia.dev/xdai"
+  ],
+  "nativeCurrency": {
+    "name": "xDAI",
+    "symbol": "XDAI",
+    "decimals": 18
+  },
+  "infoURL": "https://docs.gnosischain.com",
+  "shortName": "gno",
+  "chainId": 100,
+  "networkId": 100,
+  "slip44": 700,
+  "explorers": [
+    {
+      "name": "gnosisscan",
+      "url": "https://gnosisscan.io",
+      "standard": "EIP3091"
+    },
+    {
+      "name": "blockscout",
+      "url": "https://gnosis.blockscout.com",
+      "icon": "blockscout",
+      "standard": "EIP3091"
+    },
+    {
+      "name": "Codex Scan",
+      "url": "https://scan.codex.io/xdai",
+      "standard": "EIP3091"
+    }
+  ]
+}

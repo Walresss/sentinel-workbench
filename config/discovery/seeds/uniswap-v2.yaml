@@ -1,0 +1,43 @@
+# Project-authored seed (compliance component data:sentinel-protocol-seeds). Facts only, each with a citation.
+# Addresses transcribed from the cited official pages on the check date; the loader validates every mixed-case
+# address against its EIP-55 checksum. Factory start blocks are not set: they were not verified here and are
+# supplied per campaign (block_ranges) instead of being guessed.
+schema_version: 1
+protocol:
+  slug: uniswap-v2
+  name: Uniswap v2
+  category: dex
+  docs_url: https://docs.uniswap.org/contracts/v2/reference/smart-contracts/v2-deployments
+  tier: 1
+evidence:
+  v2_deployments:
+    kind: official_docs
+    url: https://docs.uniswap.org/contracts/v2/reference/smart-contracts/v2-deployments
+    checked_at: 2026-12-15
+    note: "Table 'Network | Factory Contract Address | V2Router02 Contract Address'"
+  v2_factory_interface:
+    kind: official_docs
+    url: https://github.com/Uniswap/v2-core/blob/6a9e7c97860676e0992f22a49665760444c1cdf5/contracts/interfaces/IUniswapV2Factory.sol
+    checked_at: 2026-12-15
+    note: "event PairCreated(address indexed token0, address indexed token1, address pair, uint)"
+deployments:
+  - chain_id: 1
+    contracts:
+      - {address: "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f", role: factory, evidence: [v2_deployments]}
+      - {address: "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D", role: router02, evidence: [v2_deployments]}
+    factories:
+      - address: "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f"
+        event: "PairCreated(address,address,address,uint256)"
+        child: {in: data, word: 0}
+        child_role: pair
+        evidence: [v2_deployments, v2_factory_interface]
+  - chain_id: 11155111
+    contracts:
+      - {address: "0xF62c03E08ada871A0bEb309762E260a7a6a880E6", role: factory, evidence: [v2_deployments]}
+      - {address: "0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3", role: router02, evidence: [v2_deployments]}
+    factories:
+      - address: "0xF62c03E08ada871A0bEb309762E260a7a6a880E6"
+        event: "PairCreated(address,address,address,uint256)"
+        child: {in: data, word: 0}
+        child_role: pair
+        evidence: [v2_deployments, v2_factory_interface]

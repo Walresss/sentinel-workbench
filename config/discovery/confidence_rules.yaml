@@ -1,0 +1,29 @@
+# Deterministic discovery confidence rules. Versioned: the revision (sha256 of this file)
+# is stored in every confidence_basis, so a score can always be recomputed and explained.
+#
+# score = highest base among the supporting evidence types
+#         + corroboration bonus for each additional independent (source component, method) pair
+# AI suggestions never corroborate and alone are capped. Retracted observations (reorgs) are ignored.
+# On-chain "no code at this address" contradicts a contract claim -> CONFLICT (human review).
+schema_version: 1
+levels:            # minimum score per level
+  HIGH: 75
+  MEDIUM: 45
+evidence:
+  official_registry:   {base: 85}   # listed by an official on-chain registry getter (D2)
+  official_factory:    {base: 85}   # created by an official factory (D2)
+  official_docs:       {base: 80}   # protocol's official documentation / official repository (D1)
+  seed:                {base: 55}   # seed entry without official evidence (D1)
+  deployer_match:      {base: 50}   # created by a watched deployer of confirmed contracts (D4)
+  provider_listing:    {base: 40}   # third-party listing metadata (D6, e.g. DefiLlama): alone stays LOW
+  operator_assertion:  {base: 50}   # analyst-supplied target with an evidence URL (D7)
+  event_heuristic:     {base: 25}   # pattern heuristics (D3)
+  ai_suggestion:       {base: 15, cap: 30, corroborates: false}
+corroboration:
+  per_independent_source: 10
+  max_score: 100
+supporting_only:   # evidence types that can corroborate but never establish an association on their own
+  - onchain_code
+auto_accept:       # association review_status becomes auto_accepted only when all of these hold
+  min_level: HIGH
+  evidence_types: [official_registry, official_factory, official_docs]

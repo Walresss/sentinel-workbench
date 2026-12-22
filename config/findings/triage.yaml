@@ -1,0 +1,63 @@
+# Finding rules: rule names, taxonomy, severity rubric and triage (ADR-040). Project-authored.
+# The revision (sha256 of this file) is stored with every priority, so an ordering can be explained and recomputed.
+schema_version: 1
+
+# Canonical rule -> the detector of each tool that makes the SAME claim. Only then do two tools share one finding.
+# Detectors that make a different claim about the same line stay separate findings and appear as related.
+# A detector that is not listed becomes the rule "<tool>:<detector>". Slither names come from its public detector
+# list; the names it really reported for the demonstration contracts agree with it (ADR-045).
+# taxonomy: identifiers only (SWC is a legacy registry; CWE). weight: review order, not severity.
+rules:
+  tx-origin:
+    {category: authorization, weight: 25, taxonomy: [SWC-115, CWE-477], detectors: {sentinel-lexical: tx-origin, slither: tx-origin}}
+  delegatecall:
+    {category: external-call, weight: 25, taxonomy: [SWC-112, CWE-829], detectors: {sentinel-lexical: delegatecall}}
+  selfdestruct:
+    {category: lifecycle, weight: 25, taxonomy: [SWC-106, CWE-284], detectors: {sentinel-lexical: selfdestruct}}
+  low-level-call:
+    {category: external-call, weight: 15, taxonomy: [SWC-104, CWE-252], detectors: {sentinel-lexical: low-level-call, slither: low-level-calls}}
+  ecrecover:
+    {category: cryptography, weight: 15, taxonomy: [SWC-117, CWE-347], detectors: {sentinel-lexical: ecrecover}}
+  unchecked-block:
+    {category: arithmetic, weight: 10, taxonomy: [SWC-101, CWE-682], detectors: {sentinel-lexical: unchecked-block}}
+  inline-assembly:
+    {category: low-level, weight: 5, taxonomy: [], detectors: {sentinel-lexical: inline-assembly, slither: assembly}}
+  block-timestamp:
+    {category: time-dependence, weight: 5, taxonomy: [SWC-116, CWE-829], detectors: {sentinel-lexical: block-timestamp, slither: timestamp}}
+  floating-pragma:
+    {category: compiler, weight: 0, taxonomy: [SWC-103, CWE-664], detectors: {sentinel-lexical: floating-pragma}}
+
+# Severity = impact x likelihood, chosen by an analyst who states the reason. Sentinel never derives it from a tool's
+# own label: a new finding is "unrated" and shows the tool's label separately.
+severity_rubric:
+  impact:
+    high: "Loss or permanent lock of other users' assets, or takeover of privileged control"
+    medium: "Limited loss, temporary lock, or loss of a protocol function"
+    low: "No asset at risk; incorrect state, event or view"
+    none: "No security effect; code quality or information"
+  likelihood:
+    high: "Any account, no special condition"
+    medium: "Needs a realistic condition (timing, amount, configuration)"
+    low: "Needs a privileged role, an unlikely state or a mistake by the victim"
+  matrix:
+    high: {high: critical, medium: high, low: medium}
+    medium: {high: high, medium: medium, low: low}
+    low: {high: medium, medium: low, low: low}
+    none: {high: informational, medium: informational, low: informational}
+
+# Triage: base + rule weight + every condition that holds, clipped to 0..100. It orders the review queue only.
+triage:
+  base: 40
+  unlisted_rule_weight: 10
+  bands: {high: 65, medium: 40}   # below medium: low
+  factors:
+    several_tools: {points: 15, why: "more than one tool reports this rule at this place"}
+    tool_confidence_high: {points: 10, why: "the reporting tool has high confidence"}
+    tool_confidence_low: {points: -10, why: "the reporting tool has low confidence (a text match, for the built-in scanner)"}
+    new_in_version: {points: 10, why: "not reported in the previous source version"}
+    live_code: {points: 5, why: "code was observed at the contract address"}
+    current_implementation: {points: 5, why: "the contract is the current implementation of a proxy"}
+    dependency_file: {points: -25, why: "the file looks like a third-party library, test or mock"}
+    old_version: {points: -30, why: "a newer source version of this contract is stored"}
+    previously_dismissed: {points: -20, why: "an analyst dismissed the same finding in the previous source version"}
+  dependency_paths: ["node_modules/", "lib/", "@openzeppelin/", "openzeppelin-contracts/", "test/", "tests/", "mock/", "mocks/"]

@@ -1,0 +1,45 @@
+{
+  "name": "Linea",
+  "title": "Linea Mainnet",
+  "chain": "ETH",
+  "faucets": [],
+  "nativeCurrency": {
+    "name": "Linea Ether",
+    "symbol": "ETH",
+    "decimals": 18
+  },
+  "infoURL": "https://linea.build",
+  "shortName": "linea",
+  "chainId": 59144,
+  "networkId": 59144,
+  "icon": "linea",
+  "parent": {
+    "type": "L2",
+    "chain": "eip155-1",
+    "bridges": [
+      {
+        "url": "https://bridge.linea.build"
+      }
+    ]
+  },
+  "explorers": [
+    {
+      "name": "Etherscan",
+      "url": "https://lineascan.build",
+      "standard": "EIP3091",
+      "icon": "linea"
+    },
+    {
+      "name": "Blockscout",
+      "url": "https://explorer.linea.build",
+      "standard": "EIP3091",
+      "icon": "linea"
+    },
+    {
+      "name": "Codex Scan",
+      "url": "https://scan.codex.io/linea",
+      "standard": "EIP3091"
+    }
+  ],
+  "status": "active"
+}

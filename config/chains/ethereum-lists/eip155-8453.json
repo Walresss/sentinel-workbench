@@ -1,0 +1,34 @@
+{
+  "name": "Base",
+  "chain": "ETH",
+  "faucets": [],
+  "nativeCurrency": {
+    "name": "Ether",
+    "symbol": "ETH",
+    "decimals": 18
+  },
+  "infoURL": "https://base.org",
+  "shortName": "base",
+  "chainId": 8453,
+  "networkId": 8453,
+  "icon": "base",
+  "explorers": [
+    {
+      "name": "basescan",
+      "url": "https://basescan.org",
+      "standard": "EIP3091"
+    },
+    {
+      "name": "basescout",
+      "url": "https://base.blockscout.com",
+      "icon": "blockscout",
+      "standard": "EIP3091"
+    },
+    {
+      "name": "Codex Scan",
+      "url": "https://scan.codex.io/base",
+      "standard": "EIP3091"
+    }
+  ],
+  "status": "active"
+}

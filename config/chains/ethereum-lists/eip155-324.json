@@ -1,0 +1,37 @@
+{
+  "name": "zkSync Mainnet",
+  "chain": "ETH",
+  "faucets": [],
+  "nativeCurrency": {
+    "name": "Ether",
+    "symbol": "ETH",
+    "decimals": 18
+  },
+  "infoURL": "https://zksync.io/",
+  "shortName": "zksync",
+  "chainId": 324,
+  "networkId": 324,
+  "icon": "zksync-era",
+  "explorers": [
+    {
+      "name": "zkSync Era Block Explorer",
+      "url": "https://explorer.zksync.io",
+      "icon": "zksync-era",
+      "standard": "EIP3091"
+    },
+    {
+      "name": "Codex Scan",
+      "url": "https://scan.codex.io/zksync",
+      "standard": "EIP3091"
+    }
+  ],
+  "parent": {
+    "type": "L2",
+    "chain": "eip155-1",
+    "bridges": [
+      {
+        "url": "https://bridge.zksync.io/"
+      }
+    ]
+  }
+}

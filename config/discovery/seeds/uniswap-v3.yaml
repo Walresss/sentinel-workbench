@@ -1,0 +1,51 @@
+# Project-authored seed (compliance component data:sentinel-protocol-seeds). Facts only, each with a citation.
+# Addresses transcribed from the cited official page on the check date (table "Contract | Mainnet Ethereum |
+# Sepolia Addresses"); contracts listed there without a Sepolia address are seeded for mainnet only.
+schema_version: 1
+protocol:
+  slug: uniswap-v3
+  name: Uniswap v3
+  category: dex
+  docs_url: https://docs.uniswap.org/contracts/v3/reference/deployments/ethereum-deployments
+  tier: 1
+evidence:
+  v3_deployments:
+    kind: official_docs
+    url: https://docs.uniswap.org/contracts/v3/reference/deployments/ethereum-deployments
+    checked_at: 2026-12-15
+    note: "Table 'Contract | Mainnet Ethereum | Sepolia Addresses'"
+  v3_factory_interface:
+    kind: official_docs
+    url: https://github.com/Uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/contracts/interfaces/IUniswapV3Factory.sol
+    checked_at: 2026-12-15
+    note: "event PoolCreated(address indexed token0, address indexed token1, uint24 indexed fee, int24 tickSpacing, address pool)"
+deployments:
+  - chain_id: 1
+    contracts:
+      - {address: "0x1F98431c8aD98523631AE4a59f267346ea31F984", role: factory, evidence: [v3_deployments]}
+      - {address: "0xC36442b4a4522E871399CD717aBDD847Ab11FE88", role: nonfungible_position_manager, evidence: [v3_deployments]}
+      - {address: "0xE592427A0AEce92De3Edee1F18E0157C05861564", role: swap_router, evidence: [v3_deployments]}
+      - {address: "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45", role: swap_router02, evidence: [v3_deployments]}
+      - {address: "0x61fFE014bA17989E743c5F6cB21bF9697530B21e", role: quoter_v2, evidence: [v3_deployments]}
+      - {address: "0xB753548F6E010e7e680BA186F9Ca1BdAB2E90cf2", role: proxy_admin, evidence: [v3_deployments]}
+      - {address: "0x66a9893cc07d91d95644aedd05d03f95e1dba8af", role: universal_router, evidence: [v3_deployments]}
+    factories:
+      - address: "0x1F98431c8aD98523631AE4a59f267346ea31F984"
+        event: "PoolCreated(address,address,uint24,int24,address)"
+        child: {in: data, word: 1}
+        child_role: pool
+        evidence: [v3_deployments, v3_factory_interface]
+  - chain_id: 11155111
+    contracts:
+      - {address: "0x0227628f3F023bb0B980b67D528571c95c6DaC1c", role: factory, evidence: [v3_deployments]}
+      - {address: "0x1238536071E1c677A632429e3655c799b22cDA52", role: nonfungible_position_manager, evidence: [v3_deployments]}
+      - {address: "0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E", role: swap_router02, evidence: [v3_deployments]}
+      - {address: "0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3", role: quoter_v2, evidence: [v3_deployments]}
+      - {address: "0x5d3ceBAb8fbA22B48d725a40452e874F24E537f4", role: proxy_admin, evidence: [v3_deployments]}
+      - {address: "0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b", role: universal_router, evidence: [v3_deployments]}
+    factories:
+      - address: "0x0227628f3F023bb0B980b67D528571c95c6DaC1c"
+        event: "PoolCreated(address,address,uint24,int24,address)"
+        child: {in: data, word: 1}
+        child_role: pool
+        evidence: [v3_deployments, v3_factory_interface]

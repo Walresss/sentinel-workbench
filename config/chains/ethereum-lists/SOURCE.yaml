@@ -1,0 +1,89 @@
+# Provenance of the vendored ethereum-lists/chains data (compliance component data:ethereum-lists-chains, MIT).
+# Only the JSON chain records listed below and the upstream LICENSE are copied; icons are not imported.
+# Transform: the `rpc` array of every record is removed before vendoring. Those are third-party public endpoints
+# with unreviewed terms (some embed a provider API key); Sentinel never uses them. `upstream_sha256` is the hash
+# of the unmodified upstream file at the pinned commit, `sha256` the hash of the stored file (checked on import),
+# `upstream_rpc_count` the number of removed endpoints. MIT permits modification; LICENSE is kept unchanged.
+repository: https://github.com/ethereum-lists/chains
+commit: c9175920fc7aaed123de5b92b7975df01a82732f
+commit_date: '2026-12-14T05:34:50Z'
+fetched_at: '2026-12-15'
+fetched_from: https://raw.githubusercontent.com/ethereum-lists/chains/<commit>/_data/chains/<file>
+licence: MIT (see LICENSE; keep it with this data)
+transform: rpc arrays removed (json re-serialised with 2-space indent, UTF-8, trailing newline)
+files:
+  LICENSE:
+    sha256: 1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685
+    upstream_sha256: 1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685
+  eip155-1.json:
+    sha256: 7c4137cd8e44d5a1d2b7c81ab3b107b4d01f901c52a57263668ab90a78183466
+    upstream_sha256: 149dfffb159d0e0ea905daa98d596ad0ebc7ef1b8a45a1a22d32152e8defafaa
+    upstream_rpc_count: 24
+  eip155-10.json:
+    sha256: 6caf6765101f8cd0f091113b8b14da766e2ceeea5bce872f010ce9610b0d8a71
+    upstream_sha256: 57e3ae57a2712147a2de2feec9dd1d7f8355b51dd47684eb8747dbfa43c25d38
+    upstream_rpc_count: 11
+  eip155-100.json:
+    sha256: 3f8418087a9d914803c8941d54c92698c687f6b1b3a7db9363d508cf6cb49c2d
+    upstream_sha256: b21641ee2e545cad0ea589c5567243199f2cfd8b6ec5bae476d14ec130f55f00
+    upstream_rpc_count: 12
+  eip155-11155111.json:
+    sha256: 9e5203c7f7cf493a145e0ce1789c8b0922b506109b72607eff0e1253ffbe76f9
+    upstream_sha256: 67bb3d4dbe065e01c5c8df25be4b3bf11fc64bafc204f6988d1bfd5d6e6d57b0
+    upstream_rpc_count: 16
+  eip155-11155420.json:
+    sha256: 9ac651d155a9abc52633a15c20c01adde1bb4657d1fc27689380e3eb68aa6357
+    upstream_sha256: 2d59e1881fac7cfeff998517403caa9787c1873156144c725fd913ffd4a43bc1
+    upstream_rpc_count: 4
+  eip155-130.json:
+    sha256: c9e4e172b346e38cf6d69b2870011e8135c542304966d0610d40282ff8ad853d
+    upstream_sha256: 440ea81635d3117c9d2e58d9589c63f6e2fb29bd81622457c0cca9358551a23d
+    upstream_rpc_count: 6
+  eip155-137.json:
+    sha256: f56025fbce1f7cfa5c800c3ddd8f09d5a188cf6b046e598f945dc54b9096f7e7
+    upstream_sha256: a1e273124fc91b0f6053b87af48776bf54ac9032d9f93b78b7004b69a8548580
+    upstream_rpc_count: 15
+  eip155-17000.json:
+    sha256: 50adca474ac29fa6af3f33dd1f7b97bb4d6ed3d7c5d555901b69e00d35d1f0f8
+    upstream_sha256: 4eb1152eee9b57c24187fab82b4d7c333bdb484f3600b3a7fec5073bc3453fb4
+    upstream_rpc_count: 6
+  eip155-324.json:
+    sha256: 8d5b5e20d1502258e50c3298695ce99ad9b3b6fc2530ae43066993cbfe8019aa
+    upstream_sha256: 742cf06710912d43e926a1588d769f71f94155608e964f28830cb892274e733f
+    upstream_rpc_count: 4
+  eip155-42161.json:
+    sha256: c29dc166b51dfb7d4cb3a5aa60082b3607ee8fef93687bc478d38dc07cfb1805
+    upstream_sha256: 9b313713337f22214d4e23a6459470151dc9317d535afc43f5e2f7bec144b046
+    upstream_rpc_count: 12
+  eip155-421614.json:
+    sha256: 638fa105c7bad14b59e8f1f09e5fee6e83801caacb7b248f0576a2d2320e2959
+    upstream_sha256: 5460eec8e9f64179c831ce04b160bdb2fd880e5460195e454a974aba47a7dec8
+    upstream_rpc_count: 5
+  eip155-43114.json:
+    sha256: dd1314a07266b322554e23678f97b547d7e9eeb7f3fa422b901ae2d7475b14cd
+    upstream_sha256: 153c8e20f8dd26187f18aea1dbccadde0f0e9918ddce418430c062bf763a8c43
+    upstream_rpc_count: 7
+  eip155-534352.json:
+    sha256: 95de536e618d18f379597da1f91cf5e86be6b9b0efee59539e451c475a300d18
+    upstream_sha256: 08e2da5b6d2485cb1d138c6822d2df0484e557b5e8e2d60cd3deb47725b0a348
+    upstream_rpc_count: 7
+  eip155-56.json:
+    sha256: bc793d00f335174c67d639355db4aac6f2a22f16a16f4913145ff154b5b885c5
+    upstream_sha256: fba66750cb85d3068d8779d9fbbf6df2aea76f1a10c9c7220bcac078e6900c64
+    upstream_rpc_count: 21
+  eip155-560048.json:
+    sha256: 515b34487ef25908edd4e4ec8c5784b245fadd4a3bc3076bc4ed4caf3988da4a
+    upstream_sha256: 2c9399e9d972afe18fb312874e348fb767bf2f6fd620e8c9910c4a5a8bb0d5c9
+    upstream_rpc_count: 1
+  eip155-59144.json:
+    sha256: 6a984ec06647cf137d354eef4980e2b1ad43f10f1dededd74ae7c6be6a8f3734
+    upstream_sha256: 4c34bb22e96f329f18771f32fee88febea7fc6882e7e2825487e2b31184667ea
+    upstream_rpc_count: 8
+  eip155-8453.json:
+    sha256: 6a9e34b006d3bc7a45841a14085fc505b3c1989267e5d8beba383ec8e9786e0a
+    upstream_sha256: f5e678e7ce94c58cb928eb53ffead9e2f287720de1e2ed54ccee8d9098a86497
+    upstream_rpc_count: 14
+  eip155-84532.json:
+    sha256: 25c7ac4f33581b0742765192ecb882eebe5baad0e535acd0fee21c1ad8693eaf
+    upstream_sha256: c7b3b2a9095ac6b2b420f22e2d87f36000985b237d85da7e0dba36259ea355c1
+    upstream_rpc_count: 4

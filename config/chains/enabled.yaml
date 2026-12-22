@@ -1,0 +1,5 @@
+# Operator-curated initial enabled chain set. Importing chain metadata never enables a chain
+# by itself: this list is applied only when a chain is imported for the first time; afterwards the enabled flag
+# is changed through `PATCH /api/v1/chains/{id}` (admin, audited) and re-imports keep the operator's choice.
+schema_version: 1
+enabled: [1, 8453, 11155111]

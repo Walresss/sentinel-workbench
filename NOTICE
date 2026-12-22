@@ -1,0 +1,5 @@
+Sentinel
+Copyright 2026 Walresss
+
+Contains chain metadata of ethereum-lists/chains (MIT): config/chains/ethereum-lists/LICENSE.
+The demonstration contracts in fixtures/validation and backend/tests/fixtures/solidity are also available under MIT.

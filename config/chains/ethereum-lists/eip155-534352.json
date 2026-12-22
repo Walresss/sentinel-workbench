@@ -1,0 +1,36 @@
+{
+  "name": "Scroll",
+  "chain": "ETH",
+  "status": "active",
+  "faucets": [],
+  "nativeCurrency": {
+    "name": "Ether",
+    "symbol": "ETH",
+    "decimals": 18
+  },
+  "infoURL": "https://scroll.io",
+  "shortName": "scr",
+  "chainId": 534352,
+  "networkId": 534352,
+  "explorers": [
+    {
+      "name": "Scrollscan",
+      "url": "https://scrollscan.com",
+      "standard": "EIP3091"
+    },
+    {
+      "name": "Codex Scan",
+      "url": "https://scan.codex.io/scroll",
+      "standard": "EIP3091"
+    }
+  ],
+  "parent": {
+    "type": "L2",
+    "chain": "eip155-1",
+    "bridges": [
+      {
+        "url": "https://scroll.io/bridge"
+      }
+    ]
+  }
+}

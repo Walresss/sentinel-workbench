@@ -1,0 +1,277 @@
+# Tools that the Windows sandbox may run (ADR-045). Read by sentinel.sandbox.toolchain.
+# sha256: checksum of the download as its publisher states it. digest: over the names and contents of all files that
+# are installed from it. Both are checked at installation; the digest again before every run.
+schema_version: 1
+tools:
+  python:
+    version: "3.13.17"
+    license: PSF-2.0
+    digest: "a74d5c67a720951529809ac77c93711d53c5a32d2acbe905c70fb1668ccff777"
+    downloads:
+      - url: https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip
+        sha256: 9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38
+        published_by: python.org downloads API (sha256_sum), SPDX document and sigstore bundle of the same file
+        unpack: all
+  solc:
+    version: "0.8.30"
+    license: GPL-3.0-only
+    digest: "0b6b150db0afb95c71b91677dc5896509cf14af7b5062f3594d8b621b0b504f5"
+    downloads:
+      - url: https://binaries.soliditylang.org/windows-amd64/solc-windows-amd64-v0.8.30+commit.73712a01.exe
+        sha256: ccbd3ed44d5fbd26fe039702d403421f1212d2e8752e3cbe3bfd074986911586
+        published_by: binaries.soliditylang.org/windows-amd64/list.json
+        unpack: solc.exe
+  foundry:
+    version: "1.10.1"
+    license: MIT OR Apache-2.0
+    digest: "406c40ee49a61650326787c0cedff98f082bd53187a56e8b87ecbf7afbc23da7"
+    downloads:
+      - url: https://github.com/foundry-rs/foundry/releases/download/v1.10.1/foundry_v1.10.1_win32_amd64.zip
+        sha256: 997c006ff3ba51f685886c1cb4d4a81eae3643b531ede0a1b84b312507f46d8e
+        published_by: GitHub release digest and the file foundry_v1.10.1_win32_amd64.sha256 of the same release
+        unpack: [forge.exe]  # not anvil, cast or chisel
+  slither:
+    version: "0.11.6"
+    license: AGPL-3.0-only  # run unmodified as a separate program; never imported or distributed
+    digest: "1a474a1d5445a9a31f2e29e1e9d6f1dd859be3aa0f49e3c4d80fed67e70560b8"
+    downloads:  # the wheel of Slither first, then everything it requires, as resolved on 2026-12-22
+      - url: https://files.pythonhosted.org/packages/63/d2/967c616a6a9bed1a34c27165278efcfad79ae917e8f483a73c2013ee7bea/slither_analyzer-0.11.6-py3-none-any.whl
+        sha256: 01f809198d3f171e2d768569c0054c96af5736614e183c64f42c9b51636c33c1
+        published_by: pypi.org
+        unpack: all
+        into: site/slither_analyzer
+      - url: https://files.pythonhosted.org/packages/71/43/1947f06babed6b3f1d7f38b0c767f52df66bfb2bc10b468c4a7de9eceff2/aiohappyeyeballs-2.7.1-py3-none-any.whl
+        sha256: 9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472
+        published_by: pypi.org
+        unpack: all
+        into: site/aiohappyeyeballs
+      - url: https://files.pythonhosted.org/packages/8d/d0/8eca2c65aa467320990d78fb2005f38ed3588944280c39ff9deb6423fef1/aiohttp-3.14.5-cp313-cp313-win_amd64.whl
+        sha256: d05e94cdfe0d15d0206f970722d2554780ce562787b21b218b275447f8751319
+        published_by: pypi.org
+        unpack: all
+        into: site/aiohttp
+      - url: https://files.pythonhosted.org/packages/fb/76/641ae371508676492379f16e2fa48f4e2c11741bd63c48be4b12a6b09cba/aiosignal-1.4.0-py3-none-any.whl
+        sha256: 053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e
+        published_by: pypi.org
+        unpack: all
+        into: site/aiosignal
+      - url: https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl
+        sha256: f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0
+        published_by: pypi.org
+        unpack: all
+        into: site/annotated_types
+      - url: https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl
+        sha256: c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309
+        published_by: pypi.org
+        unpack: all
+        into: site/attrs
+      - url: https://files.pythonhosted.org/packages/34/75/f1f93200df5a298e78a657b5dc38e59d6f3ed85e30eed8c10c38a02d5f98/bitarray-3.12.5-cp313-cp313-win_amd64.whl
+        sha256: 53e2e0265c9db110eb76738c74e9455276716a9455f4df5918d4248ce72cd37d
+        published_by: pypi.org
+        unpack: all
+        into: site/bitarray
+      - url: https://files.pythonhosted.org/packages/ad/cf/d750512a4ad708e09e6f312fa9551b92103516e9fc76427ec0e80f232e85/cbor2-6.3.0-cp313-cp313-win_amd64.whl
+        sha256: 83511f59935b304169ef4c7b6a5ff36ef56514b72c6c6ec650aec4879e24f29a
+        published_by: pypi.org
+        unpack: all
+        into: site/cbor2
+      - url: https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl
+        sha256: 7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
+        published_by: pypi.org
+        unpack: all
+        into: site/certifi
+      - url: https://files.pythonhosted.org/packages/6c/53/c56cbbee8fc51fef0a8e775488c4ef5205047a190ad850c43ad4b2ae7b35/charset_normalizer-3.5.3-cp313-cp313-win_amd64.whl
+        sha256: cb18428af7399e0a6f7e3b45f110d57a1a47cf07fd4b3ce50e2366d99a38959a
+        published_by: pypi.org
+        unpack: all
+        into: site/charset_normalizer
+      - url: https://files.pythonhosted.org/packages/66/9a/b979219005a38fa172aaf811516913cda1386fb9c08017f9883ab710f009/ckzg-2.1.8-cp313-cp313-win_amd64.whl
+        sha256: 10b483ad6937878f03d556d120a43d323dcb3891eb83313aa71087b54559594b
+        published_by: pypi.org
+        unpack: all
+        into: site/ckzg
+      - url: https://files.pythonhosted.org/packages/0f/96/9be415870edb52acc5cc1fd04593196759d41c6ecf54b28d3032b35be4eb/crytic_compile-0.4.2-py3-none-any.whl
+        sha256: 18025359f0f615fac0ff10c706933860fdac12b5edd534ff6a47346a44ff9024
+        published_by: pypi.org
+        unpack: all
+        into: site/crytic_compile
+      - url: https://files.pythonhosted.org/packages/4f/a5/5afb6c254d8f2794a3511fd64396b330969d25c69a3960664eaa459c7472/cytoolz-1.2.0-cp313-cp313-win_amd64.whl
+        sha256: 6b17ac998160b59d9ad31f8337078c663971a473ac17b4570739a938b2b8b298
+        published_by: pypi.org
+        unpack: all
+        into: site/cytoolz
+      - url: https://files.pythonhosted.org/packages/d3/9d/1e28b566ec2da18fd3d8410731b551518333cdf66b7fbeb1ad87c64b8145/eth_account-0.14.0-py3-none-any.whl
+        sha256: efdcb57f32f133e9152510e44772a4bcfe519317dfd8f7e7c5ead8189f73a2b6
+        published_by: pypi.org
+        unpack: all
+        into: site/eth_account
+      - url: https://files.pythonhosted.org/packages/87/87/b36792150ca0b28e4df683a34be15a61461ca0e349e5b5cf3ec8f694edb9/eth_hash-0.8.0-py3-none-any.whl
+        sha256: 523718a51b369ab89866b929a5c93c52978cd866ea309192ad980dd8271f9fac
+        published_by: pypi.org
+        unpack: all
+        into: site/eth_hash
+      - url: https://files.pythonhosted.org/packages/5c/8d/3a4b86db08c99d0b43b2e4e37ddd658252fb8794e447eb64c9c84d2960dc/eth_keyfile-0.10.0-py3-none-any.whl
+        sha256: 6b8b1e2528ecd3c53f9f733c061a8ddc7aa40b689f15c2f38b73ee6fc5d274fd
+        published_by: pypi.org
+        unpack: all
+        into: site/eth_keyfile
+      - url: https://files.pythonhosted.org/packages/f9/f5/24806598664a2fbc65d5ed4f0e9e986e7f9061e3b43738412c8df7ba1cbd/eth_keys-0.8.0-py3-none-any.whl
+        sha256: a7b94222638cccbdf2b5dae5c365d883a96826d82bb0faeb56baa65375f514ae
+        published_by: pypi.org
+        unpack: all
+        into: site/eth_keys
+      - url: https://files.pythonhosted.org/packages/ab/35/a3071f2a7ee701f99c8562865edbc426991d0964543d2947901b4135f259/eth_rlp-3.0.0-py3-none-any.whl
+        sha256: 32f355261c36ad2c369db098170f873123795667e50d496b034f369e2c9d2346
+        published_by: pypi.org
+        unpack: all
+        into: site/eth_rlp
+      - url: https://files.pythonhosted.org/packages/aa/0d/e756622fab29f404d846d7464f929d642a7ee6eff5b38bcc79e7c64ac630/eth_typing-6.0.0-py3-none-any.whl
+        sha256: ee74fb641eb36dd885e1c42c2a3055314efa532b3e71480816df70a94d35cfb9
+        published_by: pypi.org
+        unpack: all
+        into: site/eth_typing
+      - url: https://files.pythonhosted.org/packages/53/45/a20b907227b9d1aea2e36f7b12818d055629ca9bc65fc282b45738f28ca3/eth_utils-6.0.0-py3-none-any.whl
+        sha256: 63cf48ee32c45541cb5748751909a8345c470432fb6f0fed4bd7c53fd6400469
+        published_by: pypi.org
+        unpack: all
+        into: site/eth_utils
+      - url: https://files.pythonhosted.org/packages/7d/ec/dd7efe731fb2b3bd22501b61af73d7f8c1076fbf0b4b81b1b283b0afca50/eth_abi-6.0.0-py3-none-any.whl
+        sha256: 05ad63b50bd5448cfac0079b3cc5464de7464b4336a2496bf368d5808c7f9e9f
+        published_by: pypi.org
+        unpack: all
+        into: site/eth_abi
+      - url: https://files.pythonhosted.org/packages/d8/cf/174c91dbc9cc49bc7b7aab74d8b734e974d1faa8f191c74af9b7e80848e6/frozenlist-1.8.0-cp313-cp313-win_amd64.whl
+        sha256: 878be833caa6a3821caf85eb39c5ba92d28e85df26d57afb06b35b2efd937231
+        published_by: pypi.org
+        unpack: all
+        into: site/frozenlist
+      - url: https://files.pythonhosted.org/packages/e8/72/c7049aabd9e05efebc29b10208b11e5ae5cf819f48685ffced6abf871d10/hexbytes-2.0.0-py3-none-any.whl
+        sha256: 5425bd7ac83cdd9791c13a5bf97cfe9b9609a304b1ef3ab146adfd50de06cf0e
+        published_by: pypi.org
+        unpack: all
+        into: site/hexbytes
+      - url: https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl
+        sha256: 31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4
+        published_by: pypi.org
+        unpack: all
+        into: site/idna
+      - url: https://files.pythonhosted.org/packages/74/6b/3f90a565e6eb94266d197d91cca5833b34ab89768a24f7f07b29bc186e09/multidict-7.2.1-cp313-cp313-win_amd64.whl
+        sha256: ce0f884408938fbd72e764031d0e23a8f5e438a7bf73641089c7a6465cb84456
+        published_by: pypi.org
+        unpack: all
+        into: site/multidict
+      - url: https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl
+        sha256: 81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2
+        published_by: pypi.org
+        unpack: all
+        into: site/packaging
+      - url: https://files.pythonhosted.org/packages/aa/0f/c8b64d9b54ea631fcad4e9e3c8dbe8c11bb32a623be94f22974c88e71eaf/parsimonious-0.10.0-py3-none-any.whl
+        sha256: 982ab435fabe86519b57f6b35610aa4e4e977e9f02a14353edf4bbc75369fc0f
+        published_by: pypi.org
+        unpack: all
+        into: site/parsimonious
+      - url: https://files.pythonhosted.org/packages/b8/d0/2d400c99b00d83b6aa7a1e595f1ad48fc62e888d5848e9ecbc70622cf067/prettytable-3.19.0-py3-none-any.whl
+        sha256: 66d0eaf75f21198e92ce09e59a12c140be76c78b8a89252e7e87ac8994f96383
+        published_by: pypi.org
+        unpack: all
+        into: site/prettytable
+      - url: https://files.pythonhosted.org/packages/01/bc/e0a7b84af04ec02d73a48aa71f091e1e4a2107e3074b7ce12195b66901f4/propcache-0.5.4-cp313-cp313-win_amd64.whl
+        sha256: 0c889f6fa84957bc7e8b4eab71fd16a0455068d5045e3aa40c733071d2b2fd77
+        published_by: pypi.org
+        unpack: all
+        into: site/propcache
+      - url: https://files.pythonhosted.org/packages/81/58/383335eac96d2f1aba78741c6ce128c54e7eba2ea1dc47408257d751d35c/py_ecc-8.0.0-py3-none-any.whl
+        sha256: c0b2dfc4bde67a55122a392591a10e851a986d5128f680628c80b405f7663e13
+        published_by: pypi.org
+        unpack: all
+        into: site/py_ecc
+      - url: https://files.pythonhosted.org/packages/8c/b1/f4b32febb3a88f73744deb4b5c8187e5e5ed5a24fd4ee54d965ccbc569cf/pycryptodome-3.24.1-cp37-abi3-win_amd64.whl
+        sha256: c00aa444033bac0379413728e92223c7e2f2b5b85fb3e9284fee19239b6ad8a4
+        published_by: pypi.org
+        unpack: all
+        into: site/pycryptodome
+      - url: https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl
+        sha256: 653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc
+        published_by: pypi.org
+        unpack: all
+        into: site/pydantic
+      - url: https://files.pythonhosted.org/packages/7b/08/2759efbffc5643787a5a0a6e19b98805d102346a8e52ad2a181a92bd55ea/pydantic_core-2.50.5-cp313-cp313-win_amd64.whl
+        sha256: d34c0d4dd4a318f2be788a60a972c3a1ed5da0155a7c06d6dd810dc5d60ad704
+        published_by: pypi.org
+        unpack: all
+        into: site/pydantic_core
+      - url: https://files.pythonhosted.org/packages/fb/0a/5370bd67bdfc4acf97f25b08cb6fbcb7e898fa391716535c60b4bd761492/pyunormalize-18.0.0-py3-none-any.whl
+        sha256: cdc571ab761c2bd905275c9f3e3cf386d10b4f9bc8d55b32d410cc635e684ba8
+        published_by: pypi.org
+        unpack: all
+        into: site/pyunormalize
+      - url: https://files.pythonhosted.org/packages/ba/db/36a78e3403099d31d9746d13fdcde5accc43c1155f375a34d15983a479a7/pywin32-312-cp313-cp313-win_amd64.whl
+        sha256: c53e878d15a1c44788082bfe712a905433473aa38f86375b7cf8b45e3acbaaf9
+        published_by: pypi.org
+        unpack: all
+        into: site/pywin32
+      - url: https://files.pythonhosted.org/packages/c9/76/4b7aa39f0db559d36db12f4b6d3683db08b46175b3a8e79d4ddc32ae705b/regex-2026.12.10-cp313-cp313-win_amd64.whl
+        sha256: 6cbdc1b48e94b6f419d1c075bd1f6bbe880c7256bd5fea66c50af6dc7fe767f3
+        published_by: pypi.org
+        unpack: all
+        into: site/regex
+      - url: https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl
+        sha256: 2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0
+        published_by: pypi.org
+        unpack: all
+        into: site/requests
+      - url: https://files.pythonhosted.org/packages/a7/35/26ea7adca149e506bb03c50ade0c4d96cf269e6fc13a2b3f726d65905ffb/rlp-5.0.0-py3-none-any.whl
+        sha256: 9525fb895d3a6540b7401eadd11c1b64740a5eccb82e543ac7e9735d319b0977
+        published_by: pypi.org
+        unpack: all
+        into: site/rlp
+      - url: https://files.pythonhosted.org/packages/68/ec/0d653030e519fa308e01978698289deb3e0a08adbed5df20a8b8a4884fcf/solc_select-1.2.0-py3-none-any.whl
+        sha256: dd00cab29229570c4399058852a4052f2120d87c7e341e35f04794a13cfdd1de
+        published_by: pypi.org
+        unpack: all
+        into: site/solc_select
+      - url: https://files.pythonhosted.org/packages/db/17/4c8beb6c8c4176c6bf143bfd7e1e4dd6719b00ced90738c7ac471b71c1df/toolz-1.2.0-py3-none-any.whl
+        sha256: 890f820b1cb8152785aaf9386d8707770110809035800985ca65cb24ce1120ef
+        published_by: pypi.org
+        unpack: all
+        into: site/toolz
+      - url: https://files.pythonhosted.org/packages/95/35/77ed86be430bd179d34905d62cdb5ba6747c635737092088fcf03c753c61/types_requests-2.33.0.20261030-py3-none-any.whl
+        sha256: 06cfc2e92399bf46eda78a65cd0e2203d29ebbeede78b4ab0a5922f749ce1492
+        published_by: pypi.org
+        unpack: all
+        into: site/types_requests
+      - url: https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl
+        sha256: bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39
+        published_by: pypi.org
+        unpack: all
+        into: site/typing_inspection
+      - url: https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl
+        sha256: 481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
+        published_by: pypi.org
+        unpack: all
+        into: site/typing_extensions
+      - url: https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl
+        sha256: 0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3
+        published_by: pypi.org
+        unpack: all
+        into: site/urllib3
+      - url: https://files.pythonhosted.org/packages/79/81/c60d05fc0430850c8d0c775aca04aec293c021ab072f7261337a64eeff8b/wcwidth-0.9.6-cp310-abi3-win_amd64.whl
+        sha256: b5ed974aa361ba250d70d00aa03d6d5ba3badfb3c966c9243cc10c3ef7e0621d
+        published_by: pypi.org
+        unpack: all
+        into: site/wcwidth
+      - url: https://files.pythonhosted.org/packages/2c/f9/5345c13f8469f3ce344b4d9934c0387b83a49420192482111e9c1fa95ec2/web3-7.16.0-py3-none-any.whl
+        sha256: 760b2718c473980d70708c3593d9d28395db4b482f45e38a63a36fa028178f51
+        published_by: pypi.org
+        unpack: all
+        into: site/web3
+      - url: https://files.pythonhosted.org/packages/1b/6c/c65773d6cab416a64d191d6ee8a8b1c68a09970ea6909d16965d26bfed1e/websockets-15.0.1-cp313-cp313-win_amd64.whl
+        sha256: e09473f095a819042ecb2ab9465aee615bd9c2028e4ef7d933600a8401c79561
+        published_by: pypi.org
+        unpack: all
+        into: site/websockets
+      - url: https://files.pythonhosted.org/packages/3a/8f/4db01cef62caff0d7a4593ed694fb8a41a27a11158cab80d290221f13e57/yarl-1.25.1-cp313-cp313-win_amd64.whl
+        sha256: 1f51020b2eb8a003c84925638ec63c21a750a4bddd3a22ec8eac6a742dadf1b9
+        published_by: pypi.org
+        unpack: all
+        into: site/yarl

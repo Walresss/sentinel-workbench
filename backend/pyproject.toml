@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel"
+dynamic = ["version"]
+description = "PROJECT SENTINEL: defensive smart-contract security research"
+requires-python = ">=3.13,<3.15"
+license = "Apache-2.0"
+# Exact versions used and tested are pinned in requirements.lock.txt.
+dependencies = [
+    "fastapi>=0.168",
+    "uvicorn>=0.57",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+    "sqlalchemy>=2.1",
+    "alembic>=1.20",
+    "psycopg[binary]>=3.3",
+    "psycopg-pool>=3.3",
+    "procrastinate>=3.12,<3.13",
+    "pwdlib[argon2]>=0.4",
+    "pyyaml>=6.0",
+    "anthropic>=2.24,<3",
+    "httpx2>=2.18,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2", "httpx>=0.29", "ruff>=0.17", "mypy>=2.4", "types-PyYAML"]
+
+[tool.setuptools.dynamic]
+version = {attr = "sentinel.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = [
+    "error::DeprecationWarning",
+    # Third-party notice from Starlette's test client (dev-only).
+    "ignore:Using .httpx. with .starlette.testclient. is deprecated",
+]
+markers = [
+    "integration: needs the development PostgreSQL server (scripts/dev/Start-DevDatabase.ps1)",
+    "live: contacts a real, operator-authorized RPC provider; skipped unless SENTINEL_LIVE_PROVIDER_ID is set",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "C4", "SIM", "RUF", "PT", "N"]
+ignore = ["S101"]  # assert is fine in tests; production code does not rely on assert
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S311", "S603", "S607", "PT018"]  # PT018: compound asserts are fine in tests
+"migrations/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+mypy_path = "src"
+packages = ["sentinel"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["procrastinate.*"]
+follow_imports = "silent"

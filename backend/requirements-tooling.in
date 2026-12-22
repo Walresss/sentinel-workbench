@@ -1,0 +1,7 @@
+# Packaging tools pinned in requirements.lock.txt so a fresh venv is identical to the tested one.
+# pip: the installer itself (not a project dependency, so pip-compile would otherwise omit it).
+# setuptools: build backend for the editable install (pyproject [build-system] requires setuptools>=75),
+#             installed from the lock so the --no-build-isolation install never fetches an unverified backend.
+# Input to pip-compile only; never install this file directly.
+pip==26.3.1
+setuptools==84.2.1

@@ -1,0 +1,11 @@
+# Normalise text to LF in the repository and working tree (host has core.autocrlf=true).
+* text=auto eol=lf
+
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary

@@ -1,0 +1,43 @@
+{
+  "name": "Avalanche C-Chain",
+  "chain": "AVAX",
+  "icon": "avax",
+  "features": [
+    {
+      "name": "EIP1559"
+    }
+  ],
+  "faucets": [],
+  "nativeCurrency": {
+    "name": "Avalanche",
+    "symbol": "AVAX",
+    "decimals": 18
+  },
+  "infoURL": "https://www.avax.network/",
+  "shortName": "avax",
+  "chainId": 43114,
+  "networkId": 43114,
+  "slip44": 9005,
+  "explorers": [
+    {
+      "name": "Etherscan",
+      "url": "https://snowscan.xyz",
+      "standard": "EIP3091"
+    },
+    {
+      "name": "Routescan",
+      "url": "https://snowtrace.io",
+      "standard": "EIP3091"
+    },
+    {
+      "name": "Avascan",
+      "url": "https://avascan.info",
+      "standard": "EIP3091"
+    },
+    {
+      "name": "Codex Scan",
+      "url": "https://scan.codex.io/avax",
+      "standard": "EIP3091"
+    }
+  ]
+}
