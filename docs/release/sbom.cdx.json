@@ -1,14 +1,14 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:fd5c1af1-64af-562b-beaf-3d61cdbabd34",
+ "serialNumber": "urn:uuid:c2d93168-0d50-572d-8c98-d9cad4221aad",
  "version": 1,
  "metadata": {
   "component": {
    "type": "application",
    "bom-ref": "sentinel",
    "name": "project-sentinel",
-   "version": "0.11.0"
+   "version": "0.1.0"
   }
  },
  "components": [

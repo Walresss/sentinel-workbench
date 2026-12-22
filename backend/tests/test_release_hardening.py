@@ -287,4 +287,4 @@ def test_the_endpoint_table_is_current_and_every_route_is_guarded(settings: Sett
 def test_one_version_number() -> None:
     package = json.loads((REPO_ROOT / "frontend" / "package.json").read_text(encoding="utf-8"))
     contract = json.loads((REPO_ROOT / "frontend" / "openapi" / "openapi.json").read_text(encoding="utf-8"))
-    assert {__version__, package["version"], contract["info"]["version"]} == {"0.11.0"}
+    assert {__version__, package["version"], contract["info"]["version"]} == {"0.1.0"}

@@ -4,13 +4,14 @@
 
 .DESCRIPTION
   What it does, in this order:
-    1. looks for Python 3.13 or 3.14 (64 bit) and Node.js 24 or newer. If one is missing, it says how to get it and stops.
+    1. looks for Python 3.13 or 3.14 (64 bit). Without a finished interface in the package it needs Node.js 24 or newer too.
+       If something is missing, it says how to get it and stops.
     2. downloads the PostgreSQL 18.7 files from EnterpriseDB (about 390 MB) and compares their SHA-256 with the value below.
        Only the server is unpacked. It is not a Windows service and listens on 127.0.0.1 only.
     3. creates the database with random passwords and writes `.env` (git-ignored, readable for you only)
     4. creates backend\.venv and installs the pinned packages; pip refuses a file with another hash
     5. applies the database migrations
-    6. installs the pinned npm packages without their install scripts and builds the interface
+    6. only without a finished interface: installs the pinned npm packages without their install scripts and builds it
   Safe to run again: finished steps are recognised, and an existing database or `.env` is never overwritten.
   It changes no system setting, no PATH and no registry key. To remove Sentinel, stop it and delete this folder and the data folder.
 
@@ -84,12 +85,16 @@ function Expand-Server([string]$Zip, [string]$Target) {
 try {
     if (-not [Environment]::Is64BitOperatingSystem) { throw 'Sentinel needs 64-bit Windows.' }
 
-    Write-Host '1/6  Looking for Python and Node.js...'
+    # A release package holds the finished interface; a copy of the repository does not.
+    $prebuilt = Test-Path (Join-Path $repo 'frontend\dist\prebuilt.txt')
+    Write-Host '1/6  Looking for the programs that Sentinel needs...'
     $python = Find-Python
     if (-not $python) { throw 'Python 3.13 or 3.14 (64 bit) was not found. Get it with: winget install Python.Python.3.13' }
-    $node = Get-Command node -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-    if (-not $node -or -not ((& $node.Source --version) -match '^v(\d+)\.') -or [int]$Matches[1] -lt 24) {
-        throw 'Node.js 24 or newer was not found. Get it with: winget install OpenJS.NodeJS.LTS'
+    if (-not $prebuilt) {
+        $node = Get-Command node -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $node -or -not ((& $node.Source --version) -match '^v(\d+)\.') -or [int]$Matches[1] -lt 24) {
+            throw 'Node.js 24 or newer was not found. Get it with: winget install OpenJS.NodeJS.LTS'
+        }
     }
 
     if ($DataFolder) {
@@ -165,10 +170,14 @@ try {
     Push-Location $repo
     try { Invoke-Step 'Updating the database' { & $venv -m sentinel.cli prepare } } finally { Pop-Location }
 
-    Write-Host '6/6  Building the interface...'
-    $frontend = Join-Path $repo 'frontend'
-    Invoke-Step 'Installing the npm packages' { & cmd /c "cd /d `"$frontend`" && npm ci --ignore-scripts --no-audit --no-fund" }
-    Invoke-Step 'Building the interface' { & cmd /c "cd /d `"$frontend`" && npm run build" }
+    if ($prebuilt) {
+        Write-Host '6/6  The interface is part of the package.'
+    } else {
+        Write-Host '6/6  Building the interface...'
+        $frontend = Join-Path $repo 'frontend'
+        Invoke-Step 'Installing the npm packages' { & cmd /c "cd /d `"$frontend`" && npm ci --ignore-scripts --no-audit --no-fund" }
+        Invoke-Step 'Building the interface' { & cmd /c "cd /d `"$frontend`" && npm run build" }
+    }
 
     & (Join-Path $PSScriptRoot 'dev\Stop-DevDatabase.ps1') *>&1 | Out-File $log -Append -Encoding utf8
     if ($Shortcut) { & (Join-Path $PSScriptRoot 'Start-Sentinel.ps1') -Shortcut }

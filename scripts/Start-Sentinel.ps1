@@ -142,7 +142,8 @@ try {
     $frontend = Join-Path $repo 'frontend'
     $page = Get-Item (Join-Path $frontend 'dist\index.html') -ErrorAction SilentlyContinue
     $newest = Get-ChildItem (Join-Path $frontend 'src') -Recurse -File | Sort-Object LastWriteTime | Select-Object -Last 1
-    if (-not $NoBuild -and (-not $page -or $page.LastWriteTime -lt $newest.LastWriteTime)) {
+    $prebuilt = Test-Path (Join-Path $frontend 'dist\prebuilt.txt')   # from a release package; the next build removes it
+    if (-not $NoBuild -and -not $prebuilt -and (-not $page -or $page.LastWriteTime -lt $newest.LastWriteTime)) {
         Write-Host '     Building the interface...'
         $log = Join-Path $LogDir 'build.log'
         & cmd /c "cd /d `"$frontend`" && npm run build > `"$log`" 2>&1"

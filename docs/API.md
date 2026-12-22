@@ -1,6 +1,6 @@
 # API
 
-Version 0.11.0. The API serves one operator and their colleagues on this machine (`http://127.0.0.1:8000`). It is not a public service: in personal research mode it refuses to listen on another address (ADR-036).
+Version 0.1.0. The API serves one operator and their colleagues on this machine (`http://127.0.0.1:8000`). It is not a public service: in personal research mode it refuses to listen on another address (ADR-036).
 
 The full contract with every field is [`frontend/openapi/openapi.json`](../frontend/openapi/openapi.json) (OpenAPI 3.1). With `SENTINEL_ENVIRONMENT=development` the running API also serves it at `/openapi.json`. There is no `/docs` page, because it would load scripts from another site into the application (ADR-044). Any local OpenAPI viewer can open the file.
 

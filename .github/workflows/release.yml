@@ -1,0 +1,45 @@
+name: Release
+
+# A tag such as v0.1.0 builds the package from exactly that commit and puts it into a draft. A person publishes the draft.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # the draft
+      id-token: write # the signed statement that this workflow built the package
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Build the interface
+        working-directory: frontend
+        shell: powershell
+        run: |
+          npm ci --ignore-scripts; if ($LASTEXITCODE) { exit 1 }
+          npm run build; if ($LASTEXITCODE) { exit 1 }
+      - name: Make the package
+        shell: powershell
+        run: scripts\dev\Build-Release.ps1 -Target release -Tag $env:GITHUB_REF_NAME
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: release/*.zip
+      - name: Draft
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = (Get-ChildItem release -File).FullName
+          gh release create $env:GITHUB_REF_NAME @files --draft --verify-tag --title "Sentinel $env:GITHUB_REF_NAME" --notes "See CHANGELOG.md."
+          if ($LASTEXITCODE) { exit 1 }

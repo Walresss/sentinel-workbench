@@ -4,9 +4,9 @@
 
 Sentinel is a local workbench for reading Solidity contracts and keeping track of what you find. Slither, solc and Foundry run in a Windows AppContainer: no network, no access to your files, limits for memory and time. Before the first run a program inside the sandbox tries to get out, and one successful attempt closes it.
 
-![The overview page](docs/images/overview.png)
+![The sandbox demo, then a finding of Slither in the interface](docs/images/demo.gif)
 
-> **Status: research preview, 0.11.** Developed and tested on Windows 11, with about 900 automatic tests. There has been no independent security review yet. See [what it cannot do](#what-it-cannot-do).
+> **Status: research preview, 0.1.0.** Developed and tested on Windows 11, with about 900 automatic tests. There has been no independent security review yet. See [what it cannot do](#what-it-cannot-do).
 
 ## See it work
 
@@ -31,23 +31,23 @@ After the installation, double-click `Demo.cmd`. This is its real output, shorte
 
 ## Install
 
-You need 64-bit Windows 11, about 1.5 GB of space, and these two programs:
+You need 64-bit Windows 11, about 1.5 GB of space, and Python:
 
 ```powershell
 winget install Python.Python.3.13
 ```
 
+1. Download `sentinel-workbench-….zip` from the [latest release](https://github.com/Walresss/sentinel-workbench/releases/latest).
+2. Unpack all of it into a folder of your own.
+3. Double-click **`Install.cmd`**, then `Demo.cmd` or `Sentinel.cmd`.
+
+The files are not signed, so Windows may ask before it starts them. The release page shows the SHA-256 of the package. With the GitHub CLI you can also check that GitHub built it from this repository:
+
 ```powershell
-winget install OpenJS.NodeJS.LTS
+gh attestation verify sentinel-workbench-0.1.0.zip --repo Walresss/sentinel-workbench
 ```
 
-Then download this repository and double-click **`Install.cmd`**, or run:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\Install-Sentinel.ps1
-```
-
-It fetches PostgreSQL (390 MB, checked against a fixed SHA-256), installs pinned packages, creates a database that only listens on your own computer, and builds the interface. It changes no system setting. Your data goes to `%LOCALAPPDATA%\Sentinel`; choose another place with `-DataFolder D:\Sentinel`.
+The installer fetches PostgreSQL (390 MB, checked against a fixed SHA-256), installs pinned packages and creates a database that only listens on your own computer. With a clone of the repository it also builds the interface; that needs [Node.js](https://nodejs.org) 24 or newer. It changes no system setting. Your data goes to `%LOCALAPPDATA%\Sentinel`; choose another place with `-DataFolder D:\Sentinel`.
 
 | Double-click | What it does |
 |---|---|
@@ -57,6 +57,8 @@ It fetches PostgreSQL (390 MB, checked against a fixed SHA-256), installs pinned
 | `Sentinel.cmd` | Starts everything and opens the browser. The first start asks for a password |
 
 ## What it does
+
+![The overview page](docs/images/overview.png)
 
 - **Keeps source versions.** Upload the source of a contract, or fetch published source from Etherscan with your own free key. Every version is stored by its hash and never changed.
 - **Scans.** A small text scanner runs on every version. Slither runs in the sandbox.
